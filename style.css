@@ -152,7 +152,7 @@ main{position:relative}
 .work.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .work h3,.wide h3{font-size:50px;color:var(--duck);margin-bottom:8px}
 .work p+p,.wide p+p{margin-top:14px}
-.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.boards{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;margin-top:32px}
 .boards li{background:#f4f8fb;color:var(--ink);border:8px solid #aeb9c6;border-bottom-width:16px;padding:clamp(18px,2.4vw,30px)}
 .boards h3{font-size:40px;color:#17618a}.boards p{margin-top:12px}
 .task{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-left:8px solid var(--orange);padding-left:14px;font-weight:600}
@@ -274,6 +274,6 @@ main{position:relative}
   .water{margin-top:130px;padding-top:84px}.float{width:172px;height:120px;top:-108px}
   .people>:nth-child(n+4){display:none}.desk .people{flex-wrap:wrap}.desk .people>.parked{display:flex;order:-1;flex-basis:100%}
 }
-@media(min-width:761px) and (max-width:1100px){.ctl{gap:12px}.ctl button{width:38px;height:38px;border-width:3px}.ctl svg{width:20px;height:20px}}
+@media(min-width:761px) and (max-width:1100px){.led{font-size:14px;border-width:0 4px}.boards h3{font-size:30px}.ctl{gap:12px}.ctl button{width:38px;height:38px;border-width:3px}.ctl svg{width:20px;height:20px}}
 @media(min-width:761px) and (max-height:720px){.cabin{height:124px}.cabin img{width:64px;height:99px;margin-left:-32px}.keys a{min-height:33px}.keys b{height:30px}.shaft,.rail{top:60px}.lift{top:8px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}html{scroll-behavior:auto}.road img,.water,.float{animation:none}.road img{left:46%}}
