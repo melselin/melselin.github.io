@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Melisa Selin Welfringer: web apps and games, from the interface to the database. 42 Luxembourg student with a background in graphic design.">
+<meta name="theme-color" content="#003f83">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a href="#debait">debait</a>
+    <a href="#int">INT++</a>
+    <a href="#jam">Dice Crawler</a>
+    <a href="#school">Work at 42</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <img class="art" src="img/hero.webp" width="1500" height="1026" alt="My title drawing for INT++: a girl with a yellow duck on her head and a plain black shirt, in front of a wall of binary code">
+  <div class="wrap intro">
+    <h1>Melisa Selin Welfringer</h1>
+    <p class="lead">I build web apps and games, and I draw for them too.</p>
+    <p>42 Luxembourg student with a background in graphic design. I am looking for a web development internship from January 2027.</p>
+    <p class="acts"><a class="btn" href="#work">See my projects</a> <a class="btn line" href="mailto:melisamusellim@gmail.com">Write to me</a></p>
+  </div>
+</header>
+
+<main id="work">
+
+<section class="debait" id="debait">
+  <div class="wrap">
+    <div class="head">
+      <h2><img src="img/debait-logo.svg" alt="debait" class="logo"></h2>
+      <p class="lead">Ask a question, pick your debaters, and watch AI characters argue it out live, with sources and fact-checks.</p>
+    </div>
+    <div class="shots">
+      <img class="wide" src="img/debait-stage.webp" width="1280" height="720" loading="lazy" alt="The debate stage: a cat moderator opens the debate, with Socrates, Nietzsche and Ada seated around it">
+      <img class="phone" src="img/debait-mobile.webp" width="432" height="880" loading="lazy" alt="The debait home page on a phone">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>The interface</h3>
+        <p>I led the front end: the live debate stage, profiles, community pages, animated themes, and a design system of 15 reusable components.</p>
+      </div>
+      <div>
+        <h3>Behind it</h3>
+        <p>I also built features down to the database: friend requests, direct messages, and a search with filters, sorting and pages.</p>
+      </div>
+      <div>
+        <h3>Safe and tested</h3>
+        <p>Rate limits on AI requests, HTTPS with Docker Compose, and automated tests in three browser engines and on a mobile screen.</p>
+      </div>
+    </div>
+    <p class="meta">Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, Docker. Final project at 42, made by a team of five and validated with bonus in December 2026. A public version is coming soon.</p>
+  </div>
+</section>
+
+<section class="game" id="int">
+  <div class="wrap">
+    <div class="head">
+      <h2>INT++</h2>
+      <p class="lead">A story game about a coding school with a secret. You explore, make friends, make choices, and learn real C on the way.</p>
+    </div>
+    <div class="tiles">
+      <figure class="big"><img src="img/game-town.webp" width="1280" height="720" loading="lazy" alt="Pixel art town from above: a red school building with a round tower, a library, wide stairs, trees, and old blast furnaces at the top"><figcaption>The town around the school, with the old blast furnaces at the top</figcaption></figure>
+      <figure><img src="img/game-lesson.webp" width="1152" height="586" loading="lazy" alt="A coding lesson: the task on the left, a C editor with test and hint buttons on the right"><figcaption>Lessons where the player writes and runs C, with a cat for hints</figcaption></figure>
+      <figure><img src="img/game-class.webp" width="1024" height="576" loading="lazy" alt="Pixel art entrance hall with a neon sign that says universe_IT, a girl in a duck hat, and other students"><figcaption>The entrance hall of universe_IT. Everybody has their own routines and conversations</figcaption></figure>
+    </div>
+
+    <figure class="logos">
+      <div class="row"><img src="img/logo-uit.svg" width="400" height="400" loading="lazy" alt="Logo: the letters u, _, I and T in a square"><img src="img/logo-power.svg" width="400" height="400" loading="lazy" alt="Logo: a power button with IT inside, and a small yellow duck where the button has its line"><img class="px" src="img/game-shirts.webp" width="984" height="272" loading="lazy" alt="Seven pixel art students in a row, wearing shirts and a green hoodie with the two logos"></div>
+      <figcaption>The logos of universe_IT, on its students</figcaption>
+    </figure>
+
+    <div class="cols two">
+      <div>
+        <h3>Why a duck, and why INT++?</h3>
+        <p>Mouli, the main character, is known for her duck hat. Programmers know the rubber duck: you explain your code to it, line by line, until you find the bug yourself.</p>
+        <p>The name says it in two languages. In C, <code>int</code> is a whole number, one of the first words a beginner types. In Luxembourgish, <span lang="lb">Int</span> means duck. And <code>++</code> adds one: a little more learned every day.</p>
+        <p>The school is called universe_IT, and its slogan is “for human_IT”. Its quests and badges play the same game: Simplic_IT, Curios_IT, Solidar_IT.</p>
+      </div>
+      <div>
+        <h3>Inspired by Belval</h3>
+        <p>The game takes place in a town modelled on Belval, in the south of Luxembourg, where a former steelworks became a place to study and work. Its blast furnaces still stand between the new buildings.</p>
+        <p>I wanted that contrast in the game: old steel outside, neon and code inside. The students walk past the furnaces every day, and one of the quests is about the people who worked there.</p>
+      </div>
+    </div>
+
+    <div class="play">
+      <div class="say">
+        <h3>Play a bug hunt from the game</h3>
+        <p>In INT++ you review other students' code. One line in each function is wrong. Can you find it?</p>
+        <p class="score" id="score" aria-live="polite"></p>
+      </div>
+      <div class="term">
+        <p class="sym" id="symptom"></p>
+        <ol id="code"></ol>
+        <p class="ans" id="answer" aria-live="polite"></p>
+        <button id="next" type="button" hidden>Next bug</button>
+      </div>
+      <noscript>This mini-game needs JavaScript.</noscript>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Made to be played</h3>
+        <p>Quests with choices and several endings, mini-games, hidden collectibles, achievements, and exams that unlock rank by rank.</p>
+      </div>
+      <div>
+        <h3>Made to teach</h3>
+        <p>Eleven small projects take a beginner from a first printf to pointers and recursion. A challenge mode is there for people who already code.</p>
+      </div>
+      <div>
+        <h3>How it is made</h3>
+        <p>It began in a small game jam team, and that first version was picked to be shown at the LGX convention at Luxexpo. I have since continued it on my own, from story and art to design and code, with Claude as my coding assistant.</p>
+      </div>
+    </div>
+    <p class="meta">Godot, GDScript. In progress.</p>
+  </div>
+</section>
+
+<section class="jam" id="jam">
+  <div class="wrap">
+    <div class="jamtop">
+      <div>
+        <h2>Dice Crawler</h2>
+        <p class="lead">A beetle knight fights its way through a cave full of insects, one roll of the dice at a time.</p>
+        <p>Made by a team for the 42 GameJam 2026. It finished third and was picked to be shown at the LGX convention at Luxexpo.</p>
+        <p>I was on the art side. The armoured beetle, our main character, and the splash art are mine. I shared the rest of the drawings with a friend.</p>
+      </div>
+      <img src="img/jam-knight.webp" width="640" height="815" loading="lazy" alt="My splash art: a beetle in golden armour sits on a giant dark die, arms crossed">
+    </div>
+    <div class="frames">
+      <figure><img src="img/jam-boss.webp" width="1200" height="670" loading="lazy" alt="A fight on a dark cave wall: the golden beetle knight swings a flail, a red die shows 2, and a huge orange spider waits in its web"><figcaption>The boss on the last floor</figcaption></figure>
+      <figure><img src="img/jam-map.webp" width="1200" height="670" loading="lazy" alt="A cave map with a yellow line through four lit red fight rooms; the rooms still locked are grey"><figcaption>The map, with the way so far lit up</figcaption></figure>
+      <figure><img src="img/jam-dice.webp" width="1200" height="670" loading="lazy" alt="The knight faces a blue butterfly. Two buttons below, Loaded Dice and Steady Dice, with the second one lit in orange"><figcaption>Choosing a die against the butterfly</figcaption></figure>
+      <figure><img src="img/jam-swing.webp" width="1200" height="670" loading="lazy" alt="The knight swings a flail at a black horned beetle standing on a carved ball; the die between them shows 3"><figcaption>The die shows three, and the knight attacks</figcaption></figure>
+    </div>
+    <div class="cols">
+      <div><h3>Every turn is a bet</h3><p>You pick a spell and a die, then roll. Twelve dice bend the odds: one hits harder the lower your health is, one doubles its damage when you repeat a number.</p></div>
+      <div><h3>A new cave each time</h3><p>The map grows outwards from the centre and is different in every run. Fights, rests and surprises lead to the boss on the last floor.</p></div>
+      <div><h3>The team</h3><p>Programmers and artists working on one Unity project under a deadline. My drawings had to be ready to drop into the game, including every frame of the attack.</p></div>
+    </div>
+    <p class="meta">Unity, C#. Team project, 2026.</p>
+  </div>
+</section>
+
+<section class="school" id="school">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I built at 42</h2>
+      <p class="lead">No teachers and very few ready-made parts: you build the thing, then explain it to other students.</p>
+    </div>
+
+    <article class="proj" id="webserv">
+      <div class="facts">
+        <h3>webserv</h3>
+        <p>A web server written from scratch</p>
+        <dl><dt>Made with</dt><dd>C++98, epoll, POSIX sockets</dd><dt>Team</dt><dd>Three people. I took the network layer.</dd><dt>Year</dt><dd>2026</dd></dl>
+      </div>
+      <div class="body">
+        <p>It does the job of a small NGINX: it reads a similar configuration file, serves websites, takes file uploads, and runs Python and PHP scripts. You open it in a normal browser.</p>
+        <ol class="flow">
+          <li><b>Listen</b> One loop watches every connection with epoll, so a slow visitor never blocks the others.</li>
+          <li><b>Read</b> Requests arrive in pieces. They are kept in a buffer until the last byte is there.</li>
+          <li><b>Decide</b> The right site and route are picked, with their own limits, methods and redirects.</li>
+          <li><b>Answer</b> A file, a folder list, an error page, or the output of a script that has five seconds to finish.</li>
+        </ol>
+        <p>It also remembers visitors with cookies and sessions, and refuses paths that try to leave the website's folder.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="cub3d">
+      <div class="facts">
+        <h3>cub3D</h3>
+        <p>A 3D maze without a game engine</p>
+        <dl><dt>Made with</dt><dd>C, MiniLibX</dd><dt>Team</dt><dd>Two people. I wrote the 3D view, the movement and the extras. My partner wrote the map checks.</dd><dt>Year</dt><dd>2025, with bonus</dd></dl>
+      </div>
+      <div class="body">
+        <p>The map is a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks from the player through the grid until it hits a wall. The distance decides how tall that column is drawn.</p>
+        <pre tabindex="0" aria-label="C code from cub3D: one step of a ray through the grid"><code>if (side_dist_x &lt; side_dist_y)   // the next grid line is a vertical one
+{
+    side_dist_x += delta_dist-&gt;x;
+    map_pos-&gt;x += step_x;
+}
+else                             // or a horizontal one
+{
+    side_dist_y += delta_dist-&gt;y;
+    map_pos-&gt;y += step_y;
+}</code></pre>
+        <p>On top of that: sliding doors, a round minimap, an animated hand, and characters that wander, follow you when you come close, and disappear correctly behind walls.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="minishell">
+      <div class="facts">
+        <h3>minishell</h3>
+        <p>A small version of bash</p>
+        <dl><dt>Made with</dt><dd>C, readline, Unix processes</dd><dt>Team</dt><dd>Two people. Among my parts: the built-in commands, the signals and the redirections.</dd><dt>Year</dt><dd>2025</dd></dl>
+      </div>
+      <div class="body">
+        <p>You type a command, and the shell cuts it into words, respects quotes, fills in variables, and starts the programs. Pipes connect one program to the next, and redirections send the text to a file or read from one.</p>
+        <p>It has its own <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> and <code>exit</code>. It also has <code>nya</code>, which answers “Meow”. That one was not in the assignment.</p>
+      </div>
+    </article>
+
+    <article class="proj" id="inception">
+      <div class="facts">
+        <h3>Inception</h3>
+        <p>A website and everything behind it</p>
+        <dl><dt>Made with</dt><dd>Docker Compose, NGINX, WordPress, MariaDB</dd><dt>Team</dt><dd>On my own</dd><dt>Year</dt><dd>2026</dd></dl>
+      </div>
+      <div class="body">
+        <p>Four containers, each with its own Dockerfile. NGINX is the only way in to the WordPress site, over HTTPS with TLS 1.2 or 1.3. The fourth container is a bonus: a small static site.</p>
+        <p>The services wait for each other: WordPress starts once the database answers its health check, and NGINX once WordPress is ready. The data stays on disk when the containers are rebuilt.</p>
+      </div>
+    </article>
+
+    <h3 class="sub">Smaller ones</h3>
+    <ul class="list">
+      <li><h3>C++ modules</h3><p>Ten sets of exercises, from first classes to inheritance, exceptions, templates and the standard containers. The last ones include a calculator for reverse Polish notation and one sorting method timed on two containers.</p><span>C++98</span></li>
+      <li><h3>Philosophers</h3><p>Each philosopher is a thread and each fork is a lock. Everybody has to eat in time, and nobody may grab a fork that is taken.</p><span>C, threads</span></li>
+      <li><h3>push_swap</h3><p>Sorts numbers with two stacks and very few allowed moves. Before each move it works out which number is the cheapest to bring home.</p><span>C</span></li>
+      <li><h3>so_long</h3><p>A small 2D tile game with an enemy, and a check that refuses broken maps.</p><span>C, MiniLibX</span></li>
+      <li><h3>minitalk</h3><p>Two programs that chat using only two signals: every letter is sent as eight zeros and ones, and each one is confirmed.</p><span>C, signals</span></li>
+      <li><h3>libft</h3><p>My own C library, with printf and a line reader. The later C projects build on it.</p><span>C</span></li>
+    </ul>
+
+    <h3 class="sub">Outside 42</h3>
+    <ul class="list">
+      <li><h3>Rent a Car</h3><p>A full stack car rental app: React front end, Java back end, PostgreSQL database.</p><span>2023 – 2024</span></li>
+    </ul>
+    <p><a href="https://github.com/melselin">More on my GitHub</a></p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="img/melisa.webp" width="520" height="520" loading="lazy" alt="Portrait of Melisa">
+    <div>
+      <h2>About me</h2>
+      <p>I studied American culture and literature, worked as a graphic designer, and then moved to code. So I care about how a thing works, how it looks, and what story it tells.</p>
+      <p>I live in France, near the Luxembourg border. I finished the 42 Common Core in December 2026 with 25 validated projects, 9 of them with bonus.</p>
+    </div>
+    <dl>
+      <dt>Languages</dt><dd>Turkish (native), English (C2), French (B1), Japanese (N5)</dd>
+      <dt>Studies</dt><dd>42 Luxembourg, since 2024<br>B.A. American Culture and Literature, Dokuz Eylül University, Izmir</dd>
+      <dt>Certificates</dt><dd>Java and React full stack developer, Istanbul Kodluyor<br>12 courses at Digital Learning Hub Luxembourg, most of them in security</dd>
+      <dt>Design tools</dt><dd>Figma, Photoshop, Illustrator, InDesign</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's make something people enjoy using.</h2>
+    <p class="mail"><a href="mailto:melisamusellim@gmail.com">melisamusellim@gmail.com</a></p>
+    <p><a href="https://github.com/melselin">GitHub</a> <a href="https://www.linkedin.com/in/melisa-selin-welfringer">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script src="bughunt.js"></script>
+</body>
+</html>
