@@ -52,6 +52,9 @@ code{font:.92em "Geist Mono",Consolas,monospace;color:var(--green)}
 .shots{display:grid;grid-template-columns:minmax(0,1fr) 23.5%;gap:20px;align-items:stretch}
 .shots img{border-radius:10px;border:1px solid #2b3354;width:100%}
 .shots .phone{height:100%;object-fit:cover;object-position:50% 40%}
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.clips video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #2b3354;background:#0b0d18}
+.clips figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#c5cdea}
 
 .game{background:var(--slate);color:#f3f7f8;border-top:14px solid var(--orange)}
 .game h2{font-size:clamp(64px,10vw,128px);color:var(--green)}
@@ -135,7 +138,7 @@ dt{font-weight:650}dd{margin-bottom:16px}
   .hero nav{gap:0 18px;font-size:15px}
   .art{position:static;width:100%;height:auto;aspect-ratio:1.25;object-position:78% 0;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
   .intro{padding-block:0 48px;margin-top:-24px}
-  .cols,.tiles,.frames,.shots,.jamtop,.flow{grid-template-columns:minmax(0,1fr)}
+  .cols,.tiles,.frames,.shots,.clips,.jamtop,.flow{grid-template-columns:minmax(0,1fr)}
   .logos .row{grid-template-columns:repeat(2,minmax(0,1fr))}.logos .px{grid-column:1/-1}
   .school pre{padding:16px;font-size:13px}
   .shots .phone{height:auto;width:62%;margin-inline:auto}
