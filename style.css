@@ -36,14 +36,15 @@ main{position:relative}
 .led{display:block;width:100%;background:#120c10;color:var(--orange);text-align:center;padding:9px 2px 7px;font:400 20px/1 "Mouli Pixel",monospace;border:solid #707a8c;border-width:0 8px;white-space:nowrap;overflow:hidden}
 .door{position:absolute;top:0;bottom:0;left:0;width:50%;background:#9fd8ee66;border:solid var(--red);border-width:6px 5px;box-shadow:inset 0 0 0 2px #6d1420,inset 10px 0 #ffffff30;transform:translateX(calc((1 - var(--door,0))*-101%));transition:transform .35s linear}
 .door.r{left:50%;transform:translateX(calc((1 - var(--door,0))*101%))}
-.ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#aeb9c6;border:solid #707a8c;border-width:8px 8px 0;padding:8px 6px 0}
-.ctl button{display:grid;justify-items:center;gap:4px;min-height:52px;padding:7px 0 5px;border:4px solid #525c6c;background:#f4f6f8;color:var(--ink);font-size:11px;line-height:1.1}
-.ctl button:hover{border-color:var(--ink)}.ctl svg{width:24px;height:24px;fill:currentColor;shape-rendering:crispEdges}
-.ctl .halt,.ctl .cross{display:none}
-.panel:is([data-state=ride],[data-state=wait]) #liftStop{background:var(--red);border-color:#6d1420;color:#fff}
+.ctl{display:flex;justify-content:center;gap:14px;background:#aeb9c6;border:solid #707a8c;border-width:8px 8px 0;padding:12px 0 4px}
+.ctl button{display:grid;place-items:center;width:50px;height:50px;padding:0;border:5px solid #dfe6ec;border-radius:50%;background:#f4f6f8;color:var(--ink);box-shadow:0 0 0 4px #525c6c}
+.ctl button:hover{border-color:#fff;background:#fff}.ctl button:focus-visible{outline-offset:6px}
+.ctl svg{width:24px;height:24px;fill:currentColor;shape-rendering:crispEdges}
+.ctl .halt,.ctl .cross{display:none}.ctl .cross{fill:var(--red)}
+.panel:is([data-state=ride],[data-state=wait]) #liftStop{background:var(--red);border-color:#8f1a27;color:#fff;box-shadow:0 0 0 4px var(--duck),0 0 0 6px #525c6c}
 .panel:is([data-state=ride],[data-state=wait]) .halt,.panel[data-sound=off] .cross{display:inline}.panel:is([data-state=ride],[data-state=wait]) .go,.panel[data-sound=off] .wave{display:none}
 .panel[data-state=stopped] #liftStop{background:var(--duck);border-color:var(--orange)}
-.panel[data-sound=off] #liftSound{background:#525c6c;color:#fff}
+.panel[data-sound=off] #liftSound{background:#c5ced8;border-color:#aeb9c6}
 .keys{background:#aeb9c6;border:8px solid #707a8c;border-top:0;padding:8px;display:grid;gap:4px}
 .keys a{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;min-height:36px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.1}
 .keys b{display:grid;place-items:center;height:32px;background:#f4f6f8;border:4px solid #525c6c;font:400 20px/1 "Mouli Pixel",monospace}
@@ -249,7 +250,7 @@ main{position:relative}
   .cabin{height:92px;border-width:4px 4px 8px;background-size:16px 100%}.cabin img{width:48px;height:74px;margin-left:-24px;bottom:0}
   .panel{position:fixed;z-index:8;left:0;right:0;bottom:0;background:#aeb9c6;border-top:4px solid #707a8c;padding-bottom:env(safe-area-inset-bottom,0)}
   .panel{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;background:#120c10}.keys{grid-column:1/-1}.led{border:0;grid-area:1/2;align-self:center;padding:10px 2px 8px}
-  .ctl{display:contents}.ctl button{min-height:46px;padding:3px 0 1px;gap:1px;border-width:3px;font-size:11px}.ctl svg{width:20px;height:20px}#liftStop{grid-area:1/1}#liftSound{grid-area:1/3}
+  .ctl{display:contents}.ctl button{width:44px;height:44px;margin:8px auto;border-width:4px}.ctl svg{width:22px;height:22px}#liftStop{grid-area:1/1}#liftSound{grid-area:1/3}
   .door{border-width:3px;box-shadow:inset 0 0 0 1px #6d1420}
   .keys{grid-template-columns:repeat(7,minmax(0,1fr));border:0;padding:4px}.keys a{grid-template-columns:minmax(0,1fr);justify-content:stretch;min-height:44px}.keys b{height:40px}
   .no{font-size:30px;top:10px}
@@ -273,6 +274,6 @@ main{position:relative}
   .water{margin-top:130px;padding-top:84px}.float{width:172px;height:120px;top:-108px}
   .people>:nth-child(n+4){display:none}.desk .people{flex-wrap:wrap}.desk .people>.parked{display:flex;order:-1;flex-basis:100%}
 }
-@media(min-width:761px) and (max-width:1100px){.ctl{grid-template-columns:1fr}.ctl button{min-height:44px;padding:4px 0 3px;gap:2px}.lift{top:max(8px,calc(50vh - 330px))}}
+@media(min-width:761px) and (max-width:1100px){.ctl{gap:12px}.ctl button{width:38px;height:38px;border-width:3px}.ctl svg{width:20px;height:20px}}
 @media(min-width:761px) and (max-height:720px){.cabin{height:124px}.cabin img{width:64px;height:99px;margin-left:-32px}.keys a{min-height:33px}.keys b{height:30px}.shaft,.rail{top:60px}.lift{top:8px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}html{scroll-behavior:auto}.road img,.water,.float{animation:none}.road img{left:46%}}

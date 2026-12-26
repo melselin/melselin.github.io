@@ -90,8 +90,8 @@
     const show = (s) => {
       state = s; panel.dataset.state = s;
       const moving = s === "ride" || s === "wait";
-      stopBtn.querySelector("span").textContent = moving ? "Stop" : s === "stopped" ? "Go on" : "Ride";
-      stopBtn.setAttribute("aria-label", moving ? "Stop the lift" : "Ride the lift down, floor by floor");
+      stopBtn.title = moving ? "Stop the lift" : s === "stopped" ? "Go on down" : "Ride the lift down, floor by floor";
+      stopBtn.setAttribute("aria-label", stopBtn.title);
       door(s === "ride" ? 1 : 0);
     };
     // what a stop shows, and for how many seconds
@@ -176,8 +176,8 @@
     soundBtn.addEventListener("click", () => {
       sound = !sound;
       panel.dataset.sound = sound ? "on" : "off";
-      soundBtn.querySelector("span").textContent = sound ? "Sound on" : "Sound off";
-      soundBtn.setAttribute("aria-label", sound ? "The sound is on. Turn it off" : "The sound is off. Turn it on");
+      soundBtn.title = sound ? "The sound is on. Turn it off" : "The sound is off. Turn it on";
+      soundBtn.setAttribute("aria-label", soundBtn.title);
       if (sound) wake();
       if (out) out.gain.value = sound ? 1 : 0;
       if (state === "wait" && at.kind === "trailer") trailer.muted = !sound;

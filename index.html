@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17336b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#debait">Skip to the projects</a>
@@ -19,8 +19,8 @@
   <nav class="panel" aria-label="Lift: choose a floor">
     <p class="led" id="led" aria-hidden="true">Roof</p>
     <div class="ctl">
-      <button type="button" id="liftStop" aria-label="Ride the lift down, floor by floor"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="go" d="M1 3h10v2H9v2H7v2H5V7H3V5H1z"/><path class="halt" d="M2 2h8v8H2z"/></svg><span>Ride</span></button>
-      <button type="button" id="liftSound" aria-label="The sound is on. Turn it off"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 4h2V3h1V2h1V1h2v10H4v-1H3V9H2V8H0z"/><path class="wave" d="M7 4h1v4H7zM9 2h1v8H9z"/><path class="cross" d="M7 4h1v1h1v1h1V5h1V4h1v1h-1v1h-1v1h1v1h1v1h-1V8h-1V7H9v1H8v1H7V8h1V7h1V6H8V5H7z"/></svg><span>Sound on</span></button>
+      <button type="button" id="liftStop" title="Ride the lift down, floor by floor" aria-label="Ride the lift down, floor by floor"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M6 2h4v6h4v2h-2v2h-2v2H6v-2H4v-2H2V8h4z"/><path class="halt" d="M3 3h10v10H3z"/></svg></button>
+      <button type="button" id="liftSound" title="The sound is on. Turn it off" aria-label="The sound is on. Turn it off"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/><path class="wave" d="M10 6h1v4h-1zM12 4h1v1h1v6h-1v1h-1v-1h1V5h-1z"/><path class="cross" d="M1 1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v-1H8V9H7V8H6V7H5V6H4V5H3V4H2V3H1z"/></svg></button>
     </div>
     <div class="keys">
       <a href="#roof" aria-current="true"><b>R</b><span>Roof</span></a>
@@ -256,6 +256,6 @@
 </div></footer>
 </main>
 <script src="bughunt.js"></script>
-<script src="tower.js?v=8"></script>
+<script src="tower.js?v=9"></script>
 </body>
 </html>
