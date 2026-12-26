@@ -266,7 +266,7 @@ main{position:relative}
   .talk .who{left:auto;right:8px}.talk .box{padding:26px 20px 30px}
   .tv .wood{width:100%}
   .merch{flex-wrap:wrap;gap:16px}.flag{width:112px}.merch figure{flex:1 0 100%}
-  .work,.work.flip{grid-template-columns:minmax(0,1fr)}.work.flip>:first-child{order:2}
+  .work,.work.flip{grid-template-columns:minmax(0,1fr)}.work.flip>:first-child{order:0}.work>.maze,.work>.stack{order:2}.work>.stack{margin-top:52px}
   .work h3,.wide h3{font-size:40px}.boards{grid-template-columns:minmax(0,1fr);gap:20px}.boards h3{font-size:30px}
   .belt{padding-left:0}.belt ol{grid-template-columns:minmax(0,1fr);gap:20px}.belt li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px}.belt .rk{height:auto;grid-row:span 2;align-items:flex-start}.belt .rk img{max-width:64px;height:auto}.belt b{margin:4px 0 6px}.road{display:none}
   .lockers{grid-template-columns:repeat(2,minmax(0,1fr))}.lockers li{padding-inline:8px}.wide .lockers h3{letter-spacing:-.5px;white-space:nowrap}
