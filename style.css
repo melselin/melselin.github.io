@@ -55,13 +55,15 @@ code{font:.92em "Geist Mono",Consolas,monospace;color:var(--green)}
 
 .game{background:var(--slate);color:#f3f7f8;border-top:14px solid var(--orange)}
 .game h2{font-size:clamp(64px,10vw,128px);color:var(--green)}
+.film{margin-bottom:28px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;background:#14121c}
 .tiles{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(0,1fr);gap:20px}
 .tiles .big{grid-row:span 2}
 .tiles img{width:100%;border-radius:4px}
 .logos{margin-top:clamp(28px,4vw,44px)}
 .logos .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,5fr);gap:20px clamp(16px,3vw,40px);align-items:center}
 .logos img{width:100%;height:auto}.logos .px{image-rendering:pixelated}
-.tiles figcaption,.logos figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#c9d6db}
+.tiles figcaption,.film figcaption,.logos figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#c9d6db}
 
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 40px;margin-top:clamp(36px,5vw,60px);align-items:start}
 .play h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12}
