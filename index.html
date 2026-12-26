@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17336b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#debait">Skip to the projects</a>
@@ -17,7 +17,7 @@
 <div class="rail"><div class="lift">
   <div class="cabin"><img class="px" src="img/px/mouli.png" width="96" height="148" alt="Mouli, the heroine of my game, in a duck hat, riding the lift"></div>
   <nav class="panel" aria-label="Lift: choose a floor">
-    <p class="led pix" id="led" aria-hidden="true">Roof</p>
+    <button type="button" class="led" id="led" aria-label="Ride the lift down, floor by floor">Roof</button>
     <div class="keys">
       <a href="#roof" aria-current="true"><b>R</b><span>Roof</span></a>
       <a href="#debait"><b>5</b><span>debait</span></a>
@@ -251,12 +251,7 @@
   <p><a class="btn" href="https://github.com/melselin">GitHub</a> <a class="btn b" href="https://www.linkedin.com/in/melisa-selin-welfringer">LinkedIn</a> <a class="btn b" href="#roof">Back up to the roof</a></p>
 </div></footer>
 </main>
-<div class="tour" id="tour" role="group" aria-label="Lift ride" hidden>
-  <p id="tourSay" role="status"></p>
-  <button type="button" id="tourGo">Stop</button><button type="button" id="tourSound" aria-pressed="true">Sound on</button><button type="button" id="tourOut">Get out</button>
-  <i id="tourBar"></i>
-</div>
 <script src="bughunt.js"></script>
-<script src="tower.js?v=6"></script>
+<script src="tower.js?v=7"></script>
 </body>
 </html>
