@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>INT++: play the first chapter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The first chapter of INT++, a story game about a coding school with a secret. Plays in the browser.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="../img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../img/icon.svg" sizes="any" type="image/svg+xml">
+
+<style>
+@font-face{font-family:"Mouli Pixel";src:url(../fonts/mouli-pixel.ttf);font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0d10;color:#f0f4ea;font:400 20px/1.5 "Mouli Pixel",Consolas,monospace}
+#canvas{position:fixed;inset:0;display:block;outline:0}
+body:not(.on) #canvas{visibility:hidden}
+main{min-height:100%;display:grid;place-content:center;justify-items:start;gap:22px;max-width:760px;margin:auto;padding:32px 24px}
+.on main{display:none}
+h1{font-size:clamp(52px,12vw,104px);line-height:1;font-weight:400;color:#2bf07a}
+p{max-width:34em}
+.soft,.soft a{color:#a8b0b8}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 26px}
+kbd{font:inherit;display:inline-block;padding:2px 10px 0;margin-right:8px;background:#e9eef2;color:#12161a;border:solid #8b96a3;border-width:0 0 4px}
+button,a.back{font:inherit;color:#12161a;background:#ffd52e;border:0;border-bottom:6px solid #c99700;padding:12px 24px 8px;cursor:pointer;text-decoration:none}
+button:hover{background:#ffe066}button:focus-visible,a:focus-visible{outline:4px solid #5ad8e8;outline-offset:3px}
+a.back{background:#5a6480;color:#fff;border-color:#3a4258}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#lake{position:relative;width:min(100%,560px);height:62px;border-bottom:10px solid #1f7f8c;display:none}
+#lake img{position:absolute;bottom:-6px;left:0;width:48px;height:48px;image-rendering:pixelated;transform:scaleX(-1)}
+#lake i{position:absolute;left:0;bottom:-10px;height:10px;width:0;background:#9fe8e0}
+.load #lake{display:block}.load #go{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser cannot show this game.</canvas>
+<main>
+  <h1>INT++;</h1>
+  <p id="about">The first chapter: a new school, a cat with opinions, and somebody who needs you to say nothing at the right moment. About 15 minutes.</p>
+  <ul aria-label="Keys">
+    <li><kbd>W A S D</kbd>walk</li><li><kbd>E</kbd>talk, look, open</li><li><kbd>Shift</kbd>run</li><li><kbd>Tab</kbd>your tablet</li><li><kbd>Esc</kbd>menu, saves</li>
+  </ul>
+  <div id="lake" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100"><i></i><img src="../img/icon.svg" alt=""></div>
+  <div class="row"><button id="go" type="button">Play</button><a class="back" href="../#int">Back to the portfolio</a></div>
+  <p class="soft" id="note" role="status">Loads about 95 MB once. It needs a keyboard, and it has sound.</p>
+  <p class="soft"><a href="LICENSES.txt">Made with Godot and Dialogic: licences</a></p>
+</main>
+<script src="index.js"></script>
+<script>
+const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":63585328,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const $ = (id) => document.getElementById(id), body = document.body, go = $("go"), note = $("note");
+const small = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
+if (small) { note.textContent = "This one needs a keyboard, so it is better on a computer. It loads about 95 MB."; go.textContent = "Load it anyway"; }
+const fail = (why) => { body.classList.remove("load", "on"); note.textContent = why; go.textContent = "Try again"; go.onclick = () => location.reload(); };
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) { fail("This browser cannot run the game: " + missing.join(", ")); go.hidden = true; }
+else go.addEventListener("click", () => {
+  body.classList.add("load");
+  const lake = $("lake"), bar = lake.querySelector("i"), duck = lake.querySelector("img");
+  new Engine(CONFIG).startGame({ onProgress(now, all) {
+    if (!(now > 0 && all > 0)) return;
+    const part = Math.min(1, now / all);
+    lake.setAttribute("aria-valuenow", Math.round(part * 100));
+    bar.style.width = part * 100 + "%"; duck.style.left = "calc(" + part + " * (100% - 48px))";
+    note.textContent = part < 1 ? Math.round(now / 1e6) + " of " + Math.round(all / 1e6) + " MB" : "Opening the school ...";
+  } }).then(() => { body.classList.remove("load"); body.classList.add("on"); $("canvas").focus(); }, (e) => fail("The game did not start: " + (e.message || e)));
+}, { once: true });
+</script>
+</body>
+</html>
+
