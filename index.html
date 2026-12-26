@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17336b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#debait">Skip to the projects</a>
@@ -171,12 +171,13 @@
     <p class="tag">C++98, epoll, POSIX sockets. Three people, 2026: I took the network layer. It also remembers visitors with cookies and sessions, and refuses paths that try to leave the website's folder.</p>
   </article>
   <article class="work" id="cub3d">
-    <div class="maze"><canvas id="maze" width="320" height="180" tabindex="0" role="img" aria-label="A small 3D maze. Use the arrow keys or the buttons below to walk."></canvas>
+    <div class="maze"><canvas id="maze" width="640" height="360" tabindex="0" role="img" aria-label="A small 3D maze in the rooms of my game's school, with sliding doors, a cat and giant rubber ducks. Use the arrow keys or the buttons below to walk."></canvas>
       <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Turn left">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Walk forward">^</button><button type="button" data-k="ArrowDown" aria-label="Walk back">v</button><button type="button" data-k="ArrowRight" aria-label="Turn right">&gt;</button><span>Walk around with the buttons, or click the maze and use the arrow keys.</span></div></div>
     <div><h3>cub3D</h3>
       <p class="task"><b>The task</b> Show a 3D world with only a small library that opens a window and fills it with pixels.</p>
       <p>A 3D maze without a game engine. The map is flat, only a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks through it until it hits a wall. Near walls are drawn tall and far ones short, and your eye does the rest.</p>
-      <p>The maze here is a small web copy of that idea. The original is written in C, with sliding doors, a round minimap, your own two hands on the screen, and characters that wander and follow you when you come close.</p>
+      <p>The maze here is a small web copy, dressed in the drawings of my game INT++. The doors slide open, the map is round, and the rubber ducks follow you when you come close.</p>
+      <p>The original is written in C. It has the same sliding doors and round map, other characters who follow you, and your own two hands on the screen.</p>
       <p class="tag">C, MiniLibX. Two people, 2025, with bonus: I wrote the 3D view, the movement and the extras. My partner wrote the map checks.</p></div>
   </article>
   <article class="work flip" id="minishell">
@@ -250,12 +251,12 @@
 </section>
 <footer class="lake" id="contact"><div class="water">
   <img class="px float" src="img/px/duck-orbit.png" width="258" height="180" alt="A yellow duck afloat in a green ring, the emblem of the school in my game">
-  <h2>Let's make something people enjoy using.</h2>
+  <h2>The rubber duck only listens.<br>I also write back.</h2>
   <p class="mail"><a href="mailto:melisamusellim@gmail.com">melisamusellim@gmail.com</a></p>
   <p><a class="btn" href="https://github.com/melselin">GitHub</a> <a class="btn b" href="https://www.linkedin.com/in/melisa-selin-welfringer">LinkedIn</a> <a class="btn b" href="#roof">Back up to the roof</a></p>
 </div></footer>
 </main>
 <script src="bughunt.js"></script>
-<script src="tower.js?v=10"></script>
+<script src="tower.js?v=11"></script>
 </body>
 </html>

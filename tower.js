@@ -227,52 +227,97 @@
     if (!calm) film.play().catch(() => {});
   });
 
-  // ---- cub3D: one ray per column walks through the grid until it meets a wall
+  // ---- cub3D: one ray per column walks through the grid until it meets a wall or a door
   {
-    const map = ["1111111111111", "1000001000001", "1011101011101", "1010000000101", "1010111110101", "1000100010001", "1110101011101", "1000001000001", "1011111011101", "1000000000001", "1111111111111"];
-    const cv = $("maze"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
-    const me = { x: 1.5, y: 1.5, a: 0.3 }, held = new Set();
-    const wall = (x, y) => map[Math.floor(y)]?.[Math.floor(x)] !== "0";
-    const tex = new Image();
-    let seen = false, touched = false, last = 0;
+    const LOOK = {
+      sky: "#2a2f4a", ground: "#5a738c", shade: true, mapBack: "#101820", mapFloor: "#c5d2dc", mapDoor: "#8d5a9e", mapWalker: "#ffd52e",
+      pics: { north: "north", south: "south", east: "east", west: "west", door: "door", duck: "duck", duckNear: "duck-near", cat: "cat" },
+      walkers: [{ x: 6.4, y: 3.2, walk: ["duck"], near: "duckNear" }, { x: 2.4, y: 1.9, walk: ["cat"], near: "cat" }, { x: 9.6, y: 7.6, walk: ["duck"], near: "duckNear" }],
+    };
+    const map = ["1111111111111", "1000100000001", "1000100000001", "1000D00010001", "1000100000001", "1111111D11111", "1000001000001", "1000001000001", "1000000010001", "1000001000001", "1111111111111"];
+    const cv = $("maze"), g = cv.getContext("2d"), W = cv.width, H = cv.height, deep = new Float32Array(W);
+    const me = { x: 1.6, y: 3.5, a: 0 }, held = new Set(), pics = {};
+    const doors = new Map();
+    map.forEach((r, y) => [...r].forEach((v, x) => { if (v === "D") doors.set(x + "," + y, { x, y, open: 0 }); }));
+    const walkers = LOOK.walkers.map((w) => ({ ...w, a: 0, pic: w.walk[0] }));
+    const at = (x, y) => map[Math.floor(y)]?.[Math.floor(x)] ?? "1";
+    const shut = (x, y) => at(x, y) === "1" || (at(x, y) === "D" && doors.get(Math.floor(x) + "," + Math.floor(y)).open < 1);
+    let seen = false, touched = false, last = 0, clock = 0, left = Object.keys(LOOK.pics).length;
+
     const draw = () => {
+      const dirX = Math.cos(me.a), dirY = Math.sin(me.a), wide = 0.75;
       g.imageSmoothingEnabled = false;
-      g.fillStyle = "#2a2f4a"; g.fillRect(0, 0, W, H / 2);
-      g.fillStyle = "#8a6a4c"; g.fillRect(0, H / 2, W, H / 2);
+      g.fillStyle = LOOK.sky; g.fillRect(0, 0, W, H / 2);
+      g.fillStyle = LOOK.ground; g.fillRect(0, H / 2, W, H / 2);
       for (let c = 0; c < W; c++) {
-        const k = (2 * c) / W - 1, dx = Math.cos(me.a) - Math.sin(me.a) * 0.75 * k, dy = Math.sin(me.a) + Math.cos(me.a) * 0.75 * k;
+        const k = (2 * c) / W - 1, dx = dirX - dirY * wide * k, dy = dirY + dirX * wide * k;
         const ddx = Math.abs(1 / dx), ddy = Math.abs(1 / dy);
-        let mx = Math.floor(me.x), my = Math.floor(me.y), side = 0;
+        let mx = Math.floor(me.x), my = Math.floor(me.y), side = 0, far = 0, hit = 0, name = "";
         let sx = (dx < 0 ? me.x - mx : mx + 1 - me.x) * ddx, sy = (dy < 0 ? me.y - my : my + 1 - me.y) * ddy;
-        do {
+        while (!name) {
           if (sx < sy) { sx += ddx; mx += Math.sign(dx); side = 0; }
           else { sy += ddy; my += Math.sign(dy); side = 1; }
-        } while (map[my][mx] === "0");
-        const far = Math.max(0.05, side ? sy - ddy : sx - ddx), h = H / far;
-        const hit = side ? me.x + far * dx : me.y + far * dy;
-        if (tex.naturalWidth) g.drawImage(tex, Math.floor((hit - Math.floor(hit)) * 64), 0, 1, 64, c, (H - h) / 2, 1, h);
-        g.fillStyle = `rgba(20,16,40,${Math.min(0.78, far / 9 + (side ? 0.22 : 0))})`;
-        g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1);
+          far = Math.max(0.05, side ? sy - ddy : sx - ddx);
+          hit = side ? me.x + far * dx : me.y + far * dy;
+          hit -= Math.floor(hit);
+          const cell = map[my][mx];
+          // a door slides into the wall: the ray passes where it is already open
+          if (cell === "D" && hit > doors.get(mx + "," + my).open) name = "door";
+          else if (cell === "1") name = side ? (dy > 0 ? "south" : "north") : dx > 0 ? "east" : "west";
+        }
+        const h = H / far, u = Math.min(63, Math.floor(hit * 64));
+        const flip = side ? dy < 0 : dx < 0;
+        g.drawImage(pics[name], flip ? 63 - u : u, 0, 1, 64, c, (H - h) / 2, 1, h);
+        if (LOOK.shade) { g.fillStyle = `rgba(20,16,40,${Math.min(0.6, far / 14 + (side ? 0.16 : 0))})`; g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1); }
+        deep[c] = far;
       }
-      map.forEach((r, y) => [...r].forEach((v, x) => { g.fillStyle = v === "1" ? "#12303f" : "#c5d2dc"; g.fillRect(6 + x * 4, 6 + y * 4, 4, 4); }));
-      g.fillStyle = "#ff6a13"; g.fillRect(4 + me.x * 4, 4 + me.y * 4, 4, 4);
-      g.fillRect(5 + (me.x + Math.cos(me.a) * 0.9) * 4, 5 + (me.y + Math.sin(me.a) * 0.9) * 4, 2, 2);
+      // the characters: always turned towards you, and hidden column by column behind the walls
+      const seenBy = walkers.map((w) => { const x = w.x - me.x, y = w.y - me.y; return { w, z: x * dirX + y * dirY, s: (y * dirX - x * dirY) / wide }; }).filter((v) => v.z > 0.2).sort((a, b) => b.z - a.z);
+      for (const { w, z, s } of seenBy) {
+        const pic = pics[w.pic], size = H / z, x0 = (W / 2) * (1 + s / z) - size / 2;
+        for (let c = Math.max(0, Math.ceil(x0)); c < Math.min(W, x0 + size); c++) if (z < deep[c]) g.drawImage(pic, Math.floor(((c - x0) / size) * pic.width), 0, 1, pic.height, c, (H - size) / 2, 1, size);
+      }
+      if (LOOK.hands) g.drawImage(pics[LOOK.hands], 0, H - W, W, W);
+      // the round map, with you in the middle
+      const R = 60, cx = 74, cy = 74, cell = 12;
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = LOOK.mapBack; g.fill(); g.clip();
+      map.forEach((r, y) => [...r].forEach((v, x) => { if (v !== "1") { g.fillStyle = v === "D" ? LOOK.mapDoor : LOOK.mapFloor; g.fillRect(cx + (x - me.x) * cell, cy + (y - me.y) * cell, cell + 0.5, cell + 0.5); } }));
+      g.fillStyle = LOOK.mapWalker; for (const w of walkers) g.fillRect(cx + (w.x - me.x) * cell - 3, cy + (w.y - me.y) * cell - 3, 6, 6);
+      g.fillStyle = "#e0202c"; g.fillRect(cx - 4, cy - 4, 8, 8); g.fillRect(cx + dirX * 9 - 2, cy + dirY * 9 - 2, 4, 4);
+      g.restore(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.strokeStyle = "#fff"; g.lineWidth = 3; g.stroke();
+    };
+
+    // speeds are the original's, which moves 60 times a second
+    const live = (s) => {
+      clock += s;
+      for (const d of doors.values()) {
+        const x = Math.abs(Math.floor(me.x) - d.x), y = Math.abs(Math.floor(me.y) - d.y);
+        d.open = Math.max(0, Math.min(1, d.open + (x + y <= 1 ? 3 : -3) * s));
+      }
+      for (const w of walkers) {
+        const dx = me.x - w.x, dy = me.y - w.y, len = Math.hypot(dx, dy);
+        const go = (nx, ny) => { if ([[0.4, 0.4], [-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4]].some(([a, b]) => at(nx + a, ny + b) !== "0")) return false; w.x = nx; w.y = ny; return true; };
+        if (len < 1.5) { w.pic = w.near; continue; }
+        if (!(len < 3 && go(w.x + (dx / len) * 1.8 * s, w.y + (dy / len) * 1.8 * s))) { w.a += 1.8 * s; go(w.x + Math.cos(w.a) * 1.2 * s, w.y + Math.sin(w.a) * 1.2 * s); }
+        w.pic = w.walk[Math.floor(clock * 3) % w.walk.length];
+      }
     };
     const step = (t) => {
       if (!seen) return;
       const s = Math.min(0.05, (t - last) / 1000); last = t;
       const turn = held.has("ArrowRight") - held.has("ArrowLeft"), go = held.has("ArrowUp") - held.has("ArrowDown");
       if (turn || go) touched = true;
-      me.a += turn * 2.4 * s + (touched || calm ? 0 : 0.25 * s);
-      const nx = Math.cos(me.a) * go * 2.2 * s, ny = Math.sin(me.a) * go * 2.2 * s, pad = 0.2;
-      if (!wall(me.x + nx + Math.sign(nx) * pad, me.y)) me.x += nx;
-      if (!wall(me.x, me.y + ny + Math.sign(ny) * pad)) me.y += ny;
+      me.a += turn * 2.4 * s;
+      if (!touched && !calm) me.a = Math.sin(clock * 0.5) * 0.5;
+      const nx = Math.cos(me.a) * go * 2.4 * s, ny = Math.sin(me.a) * go * 2.4 * s, pad = 0.25;
+      if (!shut(me.x + nx + Math.sign(nx) * pad, me.y)) me.x += nx;
+      if (!shut(me.x, me.y + ny + Math.sign(ny) * pad)) me.y += ny;
+      if (!calm || touched) live(s);
       draw();
       requestAnimationFrame(step);
     };
-    tex.onload = draw;
-    tex.src = "img/px/planks.png";
-    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame((t) => { last = t; step(t); }); }).observe(cv);
+    const watch = () => new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame((t) => { last = t; step(t); }); }).observe(cv);
+    for (const [n, src] of Object.entries(LOOK.pics)) { pics[n] = new Image(); pics[n].onload = () => { if (!--left) { draw(); watch(); } }; pics[n].src = "img/cub/" + src + ".png"; }
     cv.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) { e.preventDefault(); held.add(e.key); } });
     cv.addEventListener("keyup", (e) => held.delete(e.key));
     cv.addEventListener("blur", () => held.clear());

@@ -230,7 +230,7 @@ main{position:relative}
 @keyframes lap{to{background-position:64px 0,222px 56px,-146px 430px,0 0}}
 .float{position:absolute;right:max(6vw,24px);top:-164px;animation:bob 3s steps(4) infinite alternate;width:258px;height:180px}
 @keyframes bob{to{transform:translateY(8px)}}
-.water h2{max-width:13em;line-height:1.02}
+.water h2{max-width:18em;line-height:1.02;text-wrap:balance}
 .mail{margin-top:26px;font-size:clamp(17px,2.6vw,30px);font-weight:700;overflow-wrap:anywhere}
 .water p+p{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
 
