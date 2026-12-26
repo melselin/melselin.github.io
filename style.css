@@ -41,6 +41,11 @@ main{position:relative}
 .keys a[aria-current] b{background:var(--duck);border-color:var(--orange)}
 
 /* ---- floors ---- */
+.tour{position:fixed;z-index:9;left:calc(var(--shaft) + 16px);bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 16px;background:#120c10;border:4px solid #707a8c;max-width:calc(100vw - var(--shaft) - 40px)}
+.tour p{min-width:232px;margin:0 8px 0 0;font:400 20px/1.1 "Mouli Pixel",monospace;color:var(--orange);white-space:pre-wrap}
+.tour button{min-height:44px;padding:4px 12px 0;border:0;background:#aeb9c6;color:var(--ink);font:400 20px/1 "Mouli Pixel",monospace;box-shadow:inset 0 -5px #707a8c;cursor:pointer}
+.tour #tourGo{background:var(--duck);box-shadow:inset 0 -5px #d99a00}.tour button:hover{background:#fff}
+.tour i{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--duck)}
 .floor{position:relative;padding-left:var(--shaft)}
 .in{padding:clamp(48px,6vw,88px) var(--gut);max-width:1320px}
 .slab{height:96px;background:url(img/px/facade.png) 0 0/96px 48px;image-rendering:pixelated;border-block:12px solid var(--dred)}
@@ -141,6 +146,11 @@ main{position:relative}
 .work.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .work h3,.wide h3{font-size:50px;color:var(--duck);margin-bottom:8px}
 .work p+p,.wide p+p{margin-top:14px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.boards li{background:#f4f8fb;color:var(--ink);border:8px solid #aeb9c6;border-bottom-width:16px;padding:clamp(18px,2.4vw,30px)}
+.boards h3{font-size:40px;color:#17618a}.boards p{margin-top:12px}
+.task{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-left:8px solid var(--orange);padding-left:14px;font-weight:600}
+.task b{font:400 20px/1.2 "Mouli Pixel",monospace;color:var(--duck)}
 .tag{display:inline-block;background:#12303f;padding:10px 14px;margin-top:20px;font-size:14px;line-height:1.55;max-width:52ch}
 .belt{margin-top:32px;position:relative}
 .belt ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -234,6 +244,7 @@ main{position:relative}
   .cabin{height:92px;border-width:4px 4px 8px;background-size:16px 100%}.cabin img{width:48px;height:74px;margin-left:-24px;bottom:0}
   .panel{position:fixed;z-index:8;left:0;right:0;bottom:0;background:#aeb9c6;border-top:4px solid #707a8c;padding-bottom:env(safe-area-inset-bottom,0)}
   .led{border:0;padding:6px 2px 3px}
+  .tour{left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-width:none;border-width:4px 0;padding:10px 12px 14px}.tour p{min-width:0;flex:1 0 100%;margin:0}.tour button{flex:1}
   .keys{grid-template-columns:repeat(7,minmax(0,1fr));border:0;padding:4px}.keys a{grid-template-columns:minmax(0,1fr);justify-content:stretch;min-height:44px}.keys b{height:40px}
   .no{font-size:30px;top:10px}
   .slab{height:60px;border-width:8px}
@@ -247,7 +258,7 @@ main{position:relative}
   .tv .wood{width:100%}
   .merch{flex-wrap:wrap;gap:16px}.flag{width:112px}.merch figure{flex:1 0 100%}
   .work,.work.flip{grid-template-columns:minmax(0,1fr)}.work.flip>:first-child{order:2}
-  .work h3,.wide h3{font-size:40px}
+  .work h3,.wide h3{font-size:40px}.boards{grid-template-columns:minmax(0,1fr);gap:20px}.boards h3{font-size:30px}
   .belt{padding-left:0}.belt ol{grid-template-columns:minmax(0,1fr);gap:20px}.belt li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px}.belt .rk{height:auto;grid-row:span 2;align-items:flex-start}.belt .rk img{max-width:64px;height:auto}.belt b{margin:4px 0 6px}.road{display:none}
   .lockers{grid-template-columns:repeat(2,minmax(0,1fr))}.lockers li{padding-inline:8px}.wide .lockers h3{letter-spacing:-.5px;white-space:nowrap}
   .card{grid-template-columns:minmax(0,1fr);padding:20px}.card img{width:170px}.card dl{grid-template-columns:minmax(0,1fr)}.badge h2{padding:20px 18px 12px;font-size:40px}.bars{margin-inline:20px}

@@ -21,6 +21,86 @@
   addEventListener("resize", ride);
   ride();
 
+  // ---- "Take the lift down": a slow ride that stops at every floor, rings, waits, and goes on.
+  // Touching the page stops the lift, so nobody is carried away from what they are reading.
+  {
+    const box = $("tour"), say = $("tourSay"), bar = $("tourBar"), goBtn = $("tourGo"), soundBtn = $("tourSound"), cabin = document.querySelector(".cabin");
+    const WAIT = 5, SPEED = 600;
+    let state = "off", to = 0, from = 0, span = 1, t = 0, last = 0, ctx = null, sound = true;
+    const goal = (i) => Math.min(Math.round(stops[i].getBoundingClientRect().top + scrollY), document.documentElement.scrollHeight - innerHeight);
+    const name = (i) => keys[i].querySelector("b").textContent + "  " + keys[i].querySelector("span").textContent;
+
+    // the arrival tune: four small bells and a low one, a step deeper on every floor down
+    const ring = (i) => {
+      if (!sound || !ctx) return;
+      const scale = [0, 2, 4, 7, 9], low = i === stops.length - 1;
+      const pitch = (n) => 392 * 2 ** ((scale[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
+      const tune = low ? [[4, 0], [2, 0.16], [1, 0.32], [0, 0.5], [2, 0.5], [5, 0.72]] : [[5, 0], [3, 0.16], [4, 0.32], [2, 0.52], [-3, 0.52]];
+      for (const [n, at] of tune) {
+        const f = pitch(n + 3 - i), start = ctx.currentTime + 0.03 + at, long = at > 0.4 ? 1.5 : 0.8;
+        for (const [k, loud] of [[1, 0.11], [4, 0.018]]) {
+          const o = ctx.createOscillator(), v = ctx.createGain();
+          o.type = k === 1 ? "triangle" : "sine"; o.frequency.value = f * k;
+          v.gain.setValueAtTime(0, start); v.gain.linearRampToValueAtTime(loud, start + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, start + long / k ** 0.5);
+          o.connect(v).connect(ctx.destination); o.start(start); o.stop(start + long + 0.05);
+        }
+      }
+      box.dataset.rang = i;
+    };
+    const show = (s) => {
+      state = s; box.dataset.state = s; box.hidden = s === "off";
+      goBtn.textContent = s === "stopped" ? "Go on" : "Stop";
+      if (s === "ride") say.textContent = "Going to " + name(to);
+      if (s === "wait") say.textContent = "Next stop: " + name(to + 1);
+      if (s === "stopped") say.textContent = "The lift is waiting";
+      if (s !== "wait") bar.style.width = "0";
+    };
+    const leave = () => {
+      to = stops.findIndex((s, i) => goal(i) > scrollY + 8);
+      if (to < 0) return show("off");
+      from = scrollY; t = 0; span = Math.max(2.5, Math.min(9, (goal(to) - from) / SPEED));
+      show("ride"); last = performance.now(); requestAnimationFrame(tick);
+    };
+    const tick = (at) => {
+      if (state !== "ride" && state !== "wait") return;
+      t += Math.min(0.1, Math.max(0, at - last) / 1000); last = at;
+      if (state === "ride") {
+        // a lift starts softly, keeps its speed, and brakes softly
+        const k = Math.min(1, t / span), e = 0.2, v = 1 / (1 - e);
+        const way = k < e ? (v * k * k) / (2 * e) : k > 1 - e ? 1 - (v * (1 - k) ** 2) / (2 * e) : v * (k - e / 2);
+        scrollTo({ top: from + (goal(to) - from) * way, behavior: "instant" });
+        if (k === 1) {
+          ring(to); t = 0;
+          cabin.animate([{ transform: "none" }, { transform: "translateY(5px)" }, { transform: "none" }], { duration: 260 });
+          if (to === stops.length - 1) return show("off");
+          show("wait");
+        }
+      } else {
+        bar.style.width = Math.min(100, (t / WAIT) * 100) + "%";
+        if (t >= WAIT) return leave();
+      }
+      requestAnimationFrame(tick);
+    };
+    const halt = () => { if (state === "ride" || state === "wait") show("stopped"); };
+    $("ride").addEventListener("click", (e) => {
+      if (calm) return;   // no moving page for visitors who asked for less motion: the link jumps to the first floor
+      e.preventDefault();
+      try { ctx ??= new AudioContext(); ctx.resume(); } catch {}
+      leave(); goBtn.focus({ preventScroll: true });
+    });
+    goBtn.addEventListener("click", () => (state === "stopped" ? leave() : halt()));
+    soundBtn.addEventListener("click", () => { sound = !sound; soundBtn.textContent = sound ? "Sound on" : "Sound off"; soundBtn.setAttribute("aria-pressed", sound); });
+    $("tourOut").addEventListener("click", () => show("off"));
+    const outside = (e) => { if (!box.contains(e.target)) halt(); };
+    addEventListener("wheel", halt, { passive: true });
+    addEventListener("touchstart", outside, { passive: true });
+    addEventListener("mousedown", outside);
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape") return halt();
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key) || (e.key === " " && !box.contains(e.target))) halt();
+    });
+  }
+
   // ---- the silent clip plays while it is on the screen, unless the visitor has paused it
   const film = $("film"), still = $("still");
   if (!calm) {

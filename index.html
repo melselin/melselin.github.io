@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17336b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#debait">Skip to the projects</a>
@@ -36,7 +36,7 @@
     <h1><span>Melisa</span> <span>Selin</span> <span>Welfringer</span></h1>
     <p class="lead">I build web apps and games, and I draw for them too.</p>
     <p>42 Luxembourg student with a background in graphic design. I am looking for a web development internship from January 2027.</p>
-    <p class="acts"><a class="btn" href="#debait">Take the lift down</a> <a class="btn b" href="mailto:melisamusellim@gmail.com">Write to me</a></p>
+    <p class="acts"><a class="btn" id="ride" href="#debait">Take the lift down</a> <a class="btn b" href="mailto:melisamusellim@gmail.com">Write to me</a></p>
   </div>
   <div class="legs"></div>
   <img class="px cat" src="img/px/cat.png" width="60" height="46" alt="">
@@ -148,10 +148,15 @@
 <b class="no pix" aria-hidden="true">3</b>
 <div class="slab"></div>
 <div class="in">
-  <div><h2>What I built at 42</h2><p class="lead" style="margin-top:16px">There are no teachers and very few ready-made parts. You build the thing yourself, then explain it to other students until it convinces them.</p></div>
+  <div><h2>What I built at 42</h2><p class="lead" style="margin-top:16px">42 is a coding school without teachers and without lessons. You get a project, its rules, and a room full of other students. You find out the rest together.</p>
+    <ul class="boards">
+      <li><h3>Peer to peer</h3><p>Students teach each other, and they also grade each other. When my project is ready, other students sit down next to me. They read my code, try to break it, and ask why I wrote it that way.</p><p>If I can't explain it, it doesn't pass. Another day I sit in their chair and check somebody else's project.</p></li>
+      <li><h3>Everything from zero</h3><p>Most projects take a tool that programmers use every day and ask you to write your own: a web server, a command line, even the basic functions of C.</p><p>The ready-made version is not allowed. That is how you learn what happens inside it.</p></li>
+    </ul></div>
   <article class="wide" id="webserv">
     <h3>webserv</h3>
-    <p>A web server written from scratch: the program on the other end when you open a page. Like a small NGINX, it reads a configuration file, serves websites, takes file uploads, and runs Python and PHP scripts. Follow one request through it:</p>
+      <p class="task"><b>The task</b> Write your own web server. NGINX and the others may only be used to compare.</p>
+    <p>A web server is the program on the other end when you open a page. Mine reads a configuration file, serves websites, takes file uploads, and runs Python and PHP scripts. Follow one request through it:</p>
     <div class="belt"><div class="road" aria-hidden="true"><img class="px" src="img/px/duck.png" width="122" height="90" alt=""></div>
       <ol>
         <li><span class="rk"><img class="px" src="img/px/panel.png" width="114" height="50" alt=""></span><b>Listen</b><p>One loop watches every connection with epoll, so a slow visitor never blocks the others.</p></li>
@@ -165,14 +170,16 @@
     <div class="maze"><canvas id="maze" width="320" height="180" tabindex="0" role="img" aria-label="A small 3D maze. Use the arrow keys or the buttons below to walk."></canvas>
       <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Turn left">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Walk forward">^</button><button type="button" data-k="ArrowDown" aria-label="Walk back">v</button><button type="button" data-k="ArrowRight" aria-label="Turn right">&gt;</button><span>Walk around with the buttons, or click the maze and use the arrow keys.</span></div></div>
     <div><h3>cub3D</h3>
+      <p class="task"><b>The task</b> Show a 3D world with only a small library that opens a window and fills it with pixels.</p>
       <p>A 3D maze without a game engine. The map is flat, only a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks through it until it hits a wall. Near walls are drawn tall and far ones short, and your eye does the rest.</p>
-      <p>The maze here is a small web copy of that idea. The original is written in C, with sliding doors, a round minimap, an animated hand, and characters that wander and follow you when you come close.</p>
+      <p>The maze here is a small web copy of that idea. The original is written in C, with sliding doors, a round minimap, your own two hands on the screen, and characters that wander and follow you when you come close.</p>
       <p class="tag">C, MiniLibX. Two people, 2025, with bonus: I wrote the 3D view, the movement and the extras. My partner wrote the map checks.</p></div>
   </article>
   <article class="work flip" id="minishell">
     <div><h3>minishell</h3>
+      <p class="task"><b>The task</b> Write your own command line, the black window where programmers type.</p>
       <p>A small version of bash. You type a command, and the shell cuts it into words, respects quotes, fills in variables, and starts the programs. Pipes connect one program to the next, and redirections send the text to a file or read from one.</p>
-      <p>It has its own <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> and <code>exit</code>. It also has <code>nya</code>, which nobody asked for. Try it in this web copy.</p>
+      <p>It has its own <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> and <code>exit</code>. It also has <code>nya</code>, which was not in the task. Try it in this web copy.</p>
       <p class="tag">C, readline, Unix processes. Two people, 2025. Among my parts: the built-in commands, the signals and the redirections.</p></div>
     <div class="term shell" id="shell"><output id="out" for="cmd">minishell, web copy. Type "help" to see what it knows.
 </output><label><span id="ps">~ $</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></label></div>
@@ -180,6 +187,7 @@
   <article class="work" id="inception">
     <ol class="stack"><li><b>NGINX</b> the only way in, over HTTPS</li><li><b>WordPress</b> starts once the database is healthy</li><li><b>MariaDB</b> its data stays on disk</li><li><b>Bonus</b> a small static site</li></ol>
     <div><h3>Inception</h3>
+      <p class="task"><b>The task</b> Set up a whole website from bare Debian systems. Ready-made images are not allowed.</p>
       <p>A website and everything behind it, packed into four containers that I set up one by one. NGINX is the only door to the WordPress site, over HTTPS with TLS 1.2 or 1.3.</p>
       <p>They wait for each other: WordPress starts once the database says it is healthy, and NGINX once WordPress is ready. Rebuild the containers, and the data is still there.</p>
       <p class="tag">Docker Compose, NGINX, WordPress, MariaDB. On my own, 2026.</p></div>
@@ -191,7 +199,7 @@
       <li><h3>push_swap</h3><p>Sorts numbers with two stacks and very few allowed moves. It always works out the cheapest next move.</p><i>C</i></li>
       <li><h3>so_long</h3><p>A small 2D tile game with an enemy, and a check that refuses broken maps.</p><i>C, MiniLibX</i></li>
       <li><h3>minitalk</h3><p>Two programs that chat using only two signals: every letter is eight zeros and ones, each one confirmed.</p><i>C, signals</i></li>
-      <li><h3>libft</h3><p>My own C library, with printf and a line reader. The later C projects build on it.</p><i>C</i></li>
+      <li><h3>libft</h3><p>The first project: rewrite the basic functions of C, then printf and a line reader. My later C projects are built on it.</p><i>C</i></li>
     </ul></div>
 </div>
 <div class="people" aria-hidden="true"><img class="px" src="img/px/ava.png" width="70" height="116" alt=""><img class="px" src="img/px/bean.png" width="90" height="70" alt=""><img class="px" src="img/px/theo.png" width="56" height="126" alt=""><img class="px" src="img/px/cooler.png" width="34" height="50" alt=""><img class="px" src="img/px/bean-o.png" width="90" height="70" alt=""><img class="px" src="img/px/jamal.png" width="54" height="132" alt=""><img class="px" src="img/px/rack.png" width="56" height="92" alt=""></div>
@@ -243,7 +251,12 @@
   <p><a class="btn" href="https://github.com/melselin">GitHub</a> <a class="btn b" href="https://www.linkedin.com/in/melisa-selin-welfringer">LinkedIn</a> <a class="btn b" href="#roof">Back up to the roof</a></p>
 </div></footer>
 </main>
+<div class="tour" id="tour" role="group" aria-label="Lift ride" hidden>
+  <p id="tourSay" role="status"></p>
+  <button type="button" id="tourGo">Stop</button><button type="button" id="tourSound" aria-pressed="true">Sound on</button><button type="button" id="tourOut">Get out</button>
+  <i id="tourBar"></i>
+</div>
 <script src="bughunt.js"></script>
-<script src="tower.js?v=5"></script>
+<script src="tower.js?v=6"></script>
 </body>
 </html>
