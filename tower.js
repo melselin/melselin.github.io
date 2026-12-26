@@ -36,7 +36,8 @@
     let sound = true, out = null, doors = 0;
     let state = "off", at = null, only = false, part = 0, from = 0, span = 1, t = 0, long = 5, slow = 0, last = 0, waiting = false, ctx = null;
 
-    // the stops: a screen alone, or as many neighbours as fit into the window together
+    // the stops: a screen alone, or as many neighbours as fit into the window together.
+    // A floor with a screen begins at the screen, right in the middle of the window.
     const plan = () => {
       const all = [], free = room();
       stops.forEach((s, floor) => {
@@ -45,7 +46,10 @@
         for (const b of s.querySelectorAll(".in > *")) {
           if (!b.offsetHeight || b.matches(".no, .in, .hall")) continue;
           const kind = b.matches(".show") ? "film" : b.matches(".tv") ? "trailer" : "";
-          if (kind) { all.push({ floor, kind, boxes: [kind === "film" ? b.firstElementChild : b.querySelector(".film")] }); open = null; continue; }
+          if (kind) {
+            while (all.at(-1).floor === floor) all.pop();
+            all.push({ floor, kind, boxes: [b.querySelector(kind === "film" ? ".screen" : "video")] }); open = null; continue;
+          }
           if (open && low(b) - high(open.boxes[0]) <= free - 24) { open.boxes.push(b); continue; }
           all.push(open = { floor, boxes: [b], first: !all.some((o) => o.floor === floor) });
         }
@@ -184,7 +188,11 @@
       bell(5, 0);
     });
     keys.forEach((a, i) => a.addEventListener("click", (e) => {
-      if (state !== "ride" && state !== "wait") return;
+      if (state !== "ride" && state !== "wait") {
+        const s = plan().find((o) => o.floor === i);
+        if (s.kind) { e.preventDefault(); history.pushState(null, "", a.hash); scrollTo({ top: place(s)[0] }); }   // floors with a screen: the screen in the middle
+        return;
+      }
       e.preventDefault();
       if (state === "wait" && i === at.floor) halt(); else go(plan().find((s) => s.floor === i), true);
     }));
