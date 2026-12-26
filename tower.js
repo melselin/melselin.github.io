@@ -2,6 +2,7 @@
 {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const air = {};   // the sound of the building: one button in the lift turns all of it off
 
   // ---- the lift's panel shows the floor you are on
   const keys = [...document.querySelectorAll(".keys a")];
@@ -85,9 +86,26 @@
     };
     const wake = () => {
       try {
-        if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.connect(ctx.destination); }
+        if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = sound ? 1 : 0; out.connect(ctx.destination); }
         ctx.resume();
       } catch {}
+    };
+    // old fluorescent lamps, buzzing at twice the speed of the mains
+    let lamps = null;
+    air.wake = wake;
+    air.hum = (level) => {
+      if (!level && lamps) { lamps.vol.gain.setTargetAtTime(0, ctx.currentTime, 0.05); for (const o of lamps.all) o.stop(ctx.currentTime + 0.4); lamps = null; }
+      if (!level) return;
+      if (!ctx) wake();
+      if (!ctx) return;
+      if (!lamps) {
+        const vol = ctx.createGain(), thin = ctx.createBiquadFilter(), soft = ctx.createBiquadFilter();
+        vol.gain.value = 0; thin.type = "highpass"; thin.frequency.value = 260; soft.type = "lowpass"; soft.frequency.value = 2600;
+        thin.connect(soft).connect(vol).connect(out);
+        const all = [["sawtooth", 100, thin], ["sawtooth", 100.6, thin], ["sine", 100, vol]].map(([type, f, to]) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; });
+        lamps = { vol, all };
+      }
+      lamps.vol.gain.setTargetAtTime(level * 0.035, ctx.currentTime, 0.02);
     };
     const door = (v) => { if (Math.abs(v - doors) > 0.01 || v === 0 || v === 1) { doors = v; cabin.style.setProperty("--door", v); } };
 
@@ -250,9 +268,21 @@
     let seen = false, touched = false, last = 0, clock = 0, left = Object.keys(LOOK.pics).length;
 
     const hunter = { x: 0, y: 0, pic: "duck" }, hint = $("mazeHint"), help = hint.textContent;
-    let fell = 99, words = [];
+    let fell = 99, words = [], glow = 1, buzz = 0;
+    // the lamps fail in a pattern of 11 seconds: [from, to, light left]. Never more than two dips in a second, and never
+    // for visitors who asked for less motion: fast flashes can make people ill.
+    const faults = [[2.4, 2.55, 0.45], [3.1, 3.2, 0.6], [5.6, 7.3, 0.14], [9.2, 9.35, 0.4]];
+    const flicker = (s) => {
+      const now = fell % 11, bad = !calm && faults.find(([a, b]) => now > a && now < b), want = bad ? bad[2] : 1;
+      glow += (want - glow) * Math.min(1, s * 22);
+      const level = glow < 0.3 ? 0.12 : glow < 0.8 ? 1.7 : 1;
+      if (level !== buzz) air.hum((buzz = level));
+    };
+    const quiet = () => { if (buzz) air.hum((buzz = 0)); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) quiet(); });
     const fall = (down) => {
-      lost = down; fell = 0;
+      lost = down; fell = 0; glow = 1;
+      if (!down) quiet();
       if (down) { me.x = 2.5; me.y = 3.5; me.a = 0; hunter.x = 7.5; hunter.y = 3.5; words = ["Welcome to the Backrooms.", "Look for the purple door."]; }
       else { me.x = 1.6; me.y = 3.5; me.a = 0; words = ["You found the way out.", "The duck says goodbye."]; }
       hint.textContent = down ? words.join(" ") : words[0] + " " + help;
@@ -266,7 +296,8 @@
       }
       hunter.pic = len < 1.5 ? "duckNear" : "duck";
       if (len < 1.3) return;
-      dx = (dx / len) * 0.8 * s; dy = (dy / len) * 0.8 * s;
+      const pace = glow < 0.5 ? 2.6 : 0.25;   // it hardly moves while you can see it, and runs when the light is gone
+      dx = (dx / len) * pace * s; dy = (dy / len) * pace * s;
       if (at(hunter.x + dx, hunter.y) === "0") hunter.x += dx;
       if (at(hunter.x, hunter.y + dy) === "0") hunter.y += dy;
     };
@@ -275,12 +306,12 @@
     const lg = low.getContext("2d"), px = lg.createImageData(160, 90);
     const tiles = (dirX, dirY, wide) => {
       for (let y = 0; y < 90; y++) {
-        const up = y < 45, far = 45 / Math.max(0.5, Math.abs(y + 0.5 - 45)), dim = 1 / (1 + far * 0.13);
+        const up = y < 45, far = 45 / Math.max(0.5, Math.abs(y + 0.5 - 45)), dim = 1 / (1 + far * 0.2);
         for (let x = 0; x < 160; x++) {
           const k = (2 * x) / 160 - 1, wx = me.x + far * (dirX - dirY * wide * k), wy = me.y + far * (dirY + dirX * wide * k);
           const u = wx - Math.floor(wx), v = wy - Math.floor(wy), o = (y * 160 + x) * 4;
           let c = up ? [205, 192, 128] : [158, 138, 72];
-          if (up && u > 0.2 && u < 0.8 && v > 0.32 && v < 0.68 && (Math.floor(wx) + Math.floor(wy)) % 2 === 0) c = [255, 252, 226];
+          if (up && u > 0.2 && u < 0.8 && v > 0.32 && v < 0.68 && (Math.floor(wx) + Math.floor(wy)) % 2 === 0) c = turn(Math.floor(wx) * 5 + Math.floor(wy) * 3, 7) === 1 ? [112, 104, 74] : [255, 252, 226];   // some are dead
           else if (up && (u < 0.04 || v < 0.04)) c = [168, 154, 92];
           else if (!up && (Math.floor(wx * 8) * 7 + Math.floor(wy * 8) * 13) % 5 === 0) c = [148, 128, 64];
           px.data[o] = c[0] * dim; px.data[o + 1] = c[1] * dim; px.data[o + 2] = c[2] * dim; px.data[o + 3] = 255;
@@ -289,7 +320,7 @@
       lg.putImageData(px, 0, 0); g.drawImage(low, 0, 0, W, H);
     };
     const subtitle = () => {
-      if (fell > 7) return;
+      if (fell > 5) return;
       if (fell < 0.8 && !calm) { g.fillStyle = `rgba(208,188,97,${1 - fell / 0.8})`; g.fillRect(0, 0, W, H); }
       g.fillStyle = "#120c10"; g.fillRect(70, H - 98, W - 140, 82); g.strokeStyle = "#f4f6f8"; g.lineWidth = 4; g.strokeRect(76, H - 92, W - 152, 70);
       g.textAlign = "center"; g.font = '30px "Mouli Pixel",monospace';
@@ -322,7 +353,7 @@
         const h = H / far, u = Math.min(63, Math.floor(hit * 64));
         const flip = side ? dy < 0 : dx < 0;
         g.drawImage(pics[name], flip ? 63 - u : u, 0, 1, 64, c, (H - h) / 2, 1, h);
-        if (LOOK.shade) { g.fillStyle = lost ? `rgba(66,54,14,${Math.min(0.85, far / 13 + (side ? 0.12 : 0))})` : `rgba(20,16,40,${Math.min(0.6, far / 14 + (side ? 0.16 : 0))})`; g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1); }
+        if (LOOK.shade) { g.fillStyle = lost ? `rgba(26,20,4,${Math.min(0.94, far / 11 + (side ? 0.12 : 0))})` : `rgba(20,16,40,${Math.min(0.6, far / 14 + (side ? 0.16 : 0))})`; g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1); }
         deep[c] = far;
       }
       // the characters: always turned towards you, and hidden column by column behind the walls
@@ -331,6 +362,7 @@
         const pic = pics[w.pic], size = H / z, x0 = (W / 2) * (1 + s / z) - size / 2;
         for (let c = Math.max(0, Math.ceil(x0)); c < Math.min(W, x0 + size); c++) if (z < deep[c]) g.drawImage(pic, Math.floor(((c - x0) / size) * pic.width), 0, 1, pic.height, c, (H - size) / 2, 1, size);
       }
+      if (lost && glow < 0.99) { g.fillStyle = `rgba(8,6,2,${(1 - glow) * 0.95})`; g.fillRect(0, 0, W, H); }
       if (LOOK.hands) g.drawImage(pics[LOOK.hands], 0, H - W, W, W);
       // the round map, with you in the middle
       const R = 60, cx = 74, cy = 74, cell = 12;
@@ -347,7 +379,7 @@
     const live = (s) => {
       clock += s;
       fell += s;
-      if (lost) return follow(s);
+      if (lost) { flicker(s); return follow(s); }
       for (const d of doors.values()) {
         const x = Math.abs(Math.floor(me.x) - d.x), y = Math.abs(Math.floor(me.y) - d.y);
         d.open = Math.max(0, Math.min(1, d.open + (x + y <= 1 ? 3 : -3) * s));
@@ -376,13 +408,14 @@
       draw();
       requestAnimationFrame(step);
     };
-    const watch = () => new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame((t) => { last = t; step(t); }); }).observe(cv);
+    const watch = () => new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (!seen) quiet(); if (seen && !was) requestAnimationFrame((t) => { last = t; step(t); }); }).observe(cv);
     for (const [n, src] of Object.entries(LOOK.pics)) { pics[n] = new Image(); pics[n].onload = () => { if (!--left) { draw(); watch(); } }; pics[n].src = "img/cub/" + src + ".png"; }
-    cv.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) { e.preventDefault(); held.add(e.key); } });
+    cv.addEventListener("keydown", (e) => { if (e.key.startsWith("Arrow")) { e.preventDefault(); held.add(e.key); if (!e.repeat) air.wake(); } });
     cv.addEventListener("keyup", (e) => held.delete(e.key));
     cv.addEventListener("blur", () => held.clear());
     for (const b of document.querySelectorAll(".pad button")) {
       b.addEventListener("pointerdown", () => held.add(b.dataset.k));
+      b.addEventListener("click", () => air.wake());   // phones allow sound only after a finished tap
       for (const off of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(off, () => held.delete(b.dataset.k));
       b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); held.add(b.dataset.k); } });
       b.addEventListener("keyup", () => held.delete(b.dataset.k));
