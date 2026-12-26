@@ -174,7 +174,7 @@
   </article>
   <article class="work" id="cub3d">
     <div class="maze"><canvas id="maze" width="640" height="360" tabindex="0" role="img" aria-label="A small 3D maze in the rooms of my game's school, with sliding doors, a cat and giant rubber ducks. Use the arrow keys or the buttons below to walk."></canvas>
-      <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Turn left">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Walk forward">^</button><button type="button" data-k="ArrowDown" aria-label="Walk back">v</button><button type="button" data-k="ArrowRight" aria-label="Turn right">&gt;</button><span>Walk around with the buttons, or click the maze and use the arrow keys.</span></div></div>
+      <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Turn left">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Walk forward">^</button><button type="button" data-k="ArrowDown" aria-label="Walk back">v</button><button type="button" data-k="ArrowRight" aria-label="Turn right">&gt;</button><span id="mazeHint" role="status">Walk around with the buttons, or click the maze and use the arrow keys. One of the walls is not real.</span></div></div>
     <div><h3>cub3D</h3>
       <p class="task"><b>The task</b> Show a 3D world with only a small library that opens a window and fills it with pixels.</p>
       <p>A 3D maze without a game engine. The map is flat, only a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks through it until it hits a wall. Near walls are drawn tall and far ones short, and your eye does the rest.</p>
@@ -259,6 +259,6 @@
 </div></footer>
 </main>
 <script src="bughunt.js"></script>
-<script src="tower.js?v=11"></script>
+<script src="tower.js?v=12"></script>
 </body>
 </html>

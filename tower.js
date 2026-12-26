@@ -231,24 +231,75 @@
   {
     const LOOK = {
       sky: "#2a2f4a", ground: "#5a738c", shade: true, mapBack: "#101820", mapFloor: "#c5d2dc", mapDoor: "#8d5a9e", mapWalker: "#ffd52e",
-      pics: { north: "north", south: "south", east: "east", west: "west", door: "door", duck: "duck", duckNear: "duck-near", cat: "cat" },
+      pics: { north: "north", south: "south", east: "east", west: "west", door: "door", duck: "duck", duckNear: "duck-near", cat: "cat", yellow: "back-wall", exit: "back-door" },
       walkers: [{ x: 6.4, y: 3.2, walk: ["duck"], near: "duckNear" }, { x: 2.4, y: 1.9, walk: ["cat"], near: "cat" }, { x: 9.6, y: 7.6, walk: ["duck"], near: "duckNear" }],
     };
-    const map = ["1111111111111", "1000100000001", "1000100000001", "1000D00010001", "1000100000001", "1111111D11111", "1000001000001", "1000001000001", "1000000010001", "1000001000001", "1111111111111"];
+    // "F" is a wall that is not there: whoever walks into it falls into the Backrooms
+    const school = ["1111111111111", "1000100000001", "1000100000001", "1000D00010001", "1000100000001", "11F1111D11111", "1000001000001", "1000001000001", "1000000010001", "1000001000001", "1111111111111"];
+    // the Backrooms have no edge: the same rooms come back again and again, in every direction
+    const yellow = ["0000100000000", "0000100111000", "0110000100000", "0100000000110", "0100111000010", "0000001000000", "0010001001100", "0010000000100", "0001D10000000", "0000000001110", "0000010001000"];
+    let map = school, lost = false;
     const cv = $("maze"), g = cv.getContext("2d"), W = cv.width, H = cv.height, deep = new Float32Array(W);
     const me = { x: 1.6, y: 3.5, a: 0 }, held = new Set(), pics = {};
     const doors = new Map();
     map.forEach((r, y) => [...r].forEach((v, x) => { if (v === "D") doors.set(x + "," + y, { x, y, open: 0 }); }));
     const walkers = LOOK.walkers.map((w) => ({ ...w, a: 0, pic: w.walk[0] }));
-    const at = (x, y) => map[Math.floor(y)]?.[Math.floor(x)] ?? "1";
-    const shut = (x, y) => at(x, y) === "1" || (at(x, y) === "D" && doors.get(Math.floor(x) + "," + Math.floor(y)).open < 1);
+    const turn = (v, n) => ((v % n) + n) % n;
+    const at = (x, y) => (lost ? yellow[turn(Math.floor(y), yellow.length)][turn(Math.floor(x), yellow[0].length)] : map[Math.floor(y)]?.[Math.floor(x)] ?? "1");
+    const shut = (x, y) => at(x, y) === "1" || (!lost && at(x, y) === "D" && doors.get(Math.floor(x) + "," + Math.floor(y)).open < 1);
     let seen = false, touched = false, last = 0, clock = 0, left = Object.keys(LOOK.pics).length;
 
+    const hunter = { x: 0, y: 0, pic: "duck" }, hint = $("mazeHint"), help = hint.textContent;
+    let fell = 99, words = [];
+    const fall = (down) => {
+      lost = down; fell = 0;
+      if (down) { me.x = 2.5; me.y = 3.5; me.a = 0; hunter.x = 7.5; hunter.y = 3.5; words = ["Welcome to the Backrooms.", "Look for the purple door."]; }
+      else { me.x = 1.6; me.y = 3.5; me.a = 0; words = ["You found the way out.", "The duck says goodbye."]; }
+      hint.textContent = down ? words.join(" ") : words[0] + " " + help;
+    };
+    // the duck is in there too: always somewhere near, always coming, never saying a word
+    const follow = (s) => {
+      let dx = me.x - hunter.x, dy = me.y - hunter.y, len = Math.hypot(dx, dy);
+      if (len > 9 || at(hunter.x, hunter.y) !== "0") {
+        for (let k = 0; k < 12; k++) { const a = me.a + 0.5 * k; hunter.x = me.x + Math.cos(a) * 7; hunter.y = me.y + Math.sin(a) * 7; if (at(hunter.x, hunter.y) === "0") break; }
+        return;
+      }
+      hunter.pic = len < 1.5 ? "duckNear" : "duck";
+      if (len < 1.3) return;
+      dx = (dx / len) * 0.8 * s; dy = (dy / len) * 0.8 * s;
+      if (at(hunter.x + dx, hunter.y) === "0") hunter.x += dx;
+      if (at(hunter.x, hunter.y + dy) === "0") hunter.y += dy;
+    };
+    // carpet and ceiling lights, worked out on a small picture and drawn large
+    const low = document.createElement("canvas"); low.width = 160; low.height = 90;
+    const lg = low.getContext("2d"), px = lg.createImageData(160, 90);
+    const tiles = (dirX, dirY, wide) => {
+      for (let y = 0; y < 90; y++) {
+        const up = y < 45, far = 45 / Math.max(0.5, Math.abs(y + 0.5 - 45)), dim = 1 / (1 + far * 0.13);
+        for (let x = 0; x < 160; x++) {
+          const k = (2 * x) / 160 - 1, wx = me.x + far * (dirX - dirY * wide * k), wy = me.y + far * (dirY + dirX * wide * k);
+          const u = wx - Math.floor(wx), v = wy - Math.floor(wy), o = (y * 160 + x) * 4;
+          let c = up ? [205, 192, 128] : [158, 138, 72];
+          if (up && u > 0.2 && u < 0.8 && v > 0.32 && v < 0.68 && (Math.floor(wx) + Math.floor(wy)) % 2 === 0) c = [255, 252, 226];
+          else if (up && (u < 0.04 || v < 0.04)) c = [168, 154, 92];
+          else if (!up && (Math.floor(wx * 8) * 7 + Math.floor(wy * 8) * 13) % 5 === 0) c = [148, 128, 64];
+          px.data[o] = c[0] * dim; px.data[o + 1] = c[1] * dim; px.data[o + 2] = c[2] * dim; px.data[o + 3] = 255;
+        }
+      }
+      lg.putImageData(px, 0, 0); g.drawImage(low, 0, 0, W, H);
+    };
+    const subtitle = () => {
+      if (fell > 7) return;
+      if (fell < 0.8 && !calm) { g.fillStyle = `rgba(208,188,97,${1 - fell / 0.8})`; g.fillRect(0, 0, W, H); }
+      g.fillStyle = "#120c10"; g.fillRect(70, H - 98, W - 140, 82); g.strokeStyle = "#f4f6f8"; g.lineWidth = 4; g.strokeRect(76, H - 92, W - 152, 70);
+      g.textAlign = "center"; g.font = '30px "Mouli Pixel",monospace';
+      g.fillStyle = "#ffd52e"; g.fillText(words[0], W / 2, H - 62); g.fillStyle = "#f4f6f8"; g.fillText(words[1], W / 2, H - 32);
+    };
     const draw = () => {
       const dirX = Math.cos(me.a), dirY = Math.sin(me.a), wide = 0.75;
       g.imageSmoothingEnabled = false;
-      g.fillStyle = LOOK.sky; g.fillRect(0, 0, W, H / 2);
-      g.fillStyle = LOOK.ground; g.fillRect(0, H / 2, W, H / 2);
+      if (lost) tiles(dirX, dirY, wide);
+      else { g.fillStyle = LOOK.sky; g.fillRect(0, 0, W, H / 2); g.fillStyle = LOOK.ground; g.fillRect(0, H / 2, W, H / 2); }
       for (let c = 0; c < W; c++) {
         const k = (2 * c) / W - 1, dx = dirX - dirY * wide * k, dy = dirY + dirX * wide * k;
         const ddx = Math.abs(1 / dx), ddy = Math.abs(1 / dy);
@@ -260,19 +311,22 @@
           far = Math.max(0.05, side ? sy - ddy : sx - ddx);
           hit = side ? me.x + far * dx : me.y + far * dy;
           hit -= Math.floor(hit);
-          const cell = map[my][mx];
+          const cell = at(mx, my);
+          if (lost) { if (cell !== "0" || far > 24) name = cell === "D" ? "exit" : "yellow"; continue; }
           // a door slides into the wall: the ray passes where it is already open
           if (cell === "D" && hit > doors.get(mx + "," + my).open) name = "door";
-          else if (cell === "1") name = side ? (dy > 0 ? "south" : "north") : dx > 0 ? "east" : "west";
+          // now and then the false wall shows what is behind it
+          else if (cell === "F" && clock % 4 > 3.2 && !calm) name = "yellow";
+          else if (cell !== "0" && cell !== "D") name = side ? (dy > 0 ? "south" : "north") : dx > 0 ? "east" : "west";
         }
         const h = H / far, u = Math.min(63, Math.floor(hit * 64));
         const flip = side ? dy < 0 : dx < 0;
         g.drawImage(pics[name], flip ? 63 - u : u, 0, 1, 64, c, (H - h) / 2, 1, h);
-        if (LOOK.shade) { g.fillStyle = `rgba(20,16,40,${Math.min(0.6, far / 14 + (side ? 0.16 : 0))})`; g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1); }
+        if (LOOK.shade) { g.fillStyle = lost ? `rgba(66,54,14,${Math.min(0.85, far / 13 + (side ? 0.12 : 0))})` : `rgba(20,16,40,${Math.min(0.6, far / 14 + (side ? 0.16 : 0))})`; g.fillRect(c, Math.floor((H - h) / 2), 1, Math.ceil(h) + 1); }
         deep[c] = far;
       }
       // the characters: always turned towards you, and hidden column by column behind the walls
-      const seenBy = walkers.map((w) => { const x = w.x - me.x, y = w.y - me.y; return { w, z: x * dirX + y * dirY, s: (y * dirX - x * dirY) / wide }; }).filter((v) => v.z > 0.2).sort((a, b) => b.z - a.z);
+      const seenBy = (lost ? [hunter] : walkers).map((w) => { const x = w.x - me.x, y = w.y - me.y; return { w, z: x * dirX + y * dirY, s: (y * dirX - x * dirY) / wide }; }).filter((v) => v.z > 0.2).sort((a, b) => b.z - a.z);
       for (const { w, z, s } of seenBy) {
         const pic = pics[w.pic], size = H / z, x0 = (W / 2) * (1 + s / z) - size / 2;
         for (let c = Math.max(0, Math.ceil(x0)); c < Math.min(W, x0 + size); c++) if (z < deep[c]) g.drawImage(pic, Math.floor(((c - x0) / size) * pic.width), 0, 1, pic.height, c, (H - size) / 2, 1, size);
@@ -280,16 +334,20 @@
       if (LOOK.hands) g.drawImage(pics[LOOK.hands], 0, H - W, W, W);
       // the round map, with you in the middle
       const R = 60, cx = 74, cy = 74, cell = 12;
-      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = LOOK.mapBack; g.fill(); g.clip();
-      map.forEach((r, y) => [...r].forEach((v, x) => { if (v !== "1") { g.fillStyle = v === "D" ? LOOK.mapDoor : LOOK.mapFloor; g.fillRect(cx + (x - me.x) * cell, cy + (y - me.y) * cell, cell + 0.5, cell + 0.5); } }));
-      g.fillStyle = LOOK.mapWalker; for (const w of walkers) g.fillRect(cx + (w.x - me.x) * cell - 3, cy + (w.y - me.y) * cell - 3, 6, 6);
-      g.fillStyle = "#e0202c"; g.fillRect(cx - 4, cy - 4, 8, 8); g.fillRect(cx + dirX * 9 - 2, cy + dirY * 9 - 2, 4, 4);
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = lost ? "#8d7a33" : LOOK.mapBack; g.fill(); g.clip();
+      if (lost) { g.fillStyle = "#d0bc61"; g.font = '80px "Mouli Pixel",monospace'; g.textAlign = "center"; g.fillText("?", cx + 2, cy + 28); }
+      else map.forEach((r, y) => [...r].forEach((v, x) => { if (v !== "1") { g.fillStyle = v === "D" ? LOOK.mapDoor : LOOK.mapFloor; g.fillRect(cx + (x - me.x) * cell, cy + (y - me.y) * cell, cell + 0.5, cell + 0.5); } }));
+      g.fillStyle = LOOK.mapWalker; if (!lost) for (const w of walkers) g.fillRect(cx + (w.x - me.x) * cell - 3, cy + (w.y - me.y) * cell - 3, 6, 6);
+      if (!lost) { g.fillStyle = "#e0202c"; g.fillRect(cx - 4, cy - 4, 8, 8); g.fillRect(cx + dirX * 9 - 2, cy + dirY * 9 - 2, 4, 4); }
       g.restore(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.strokeStyle = "#fff"; g.lineWidth = 3; g.stroke();
+      subtitle();
     };
 
     // speeds are the original's, which moves 60 times a second
     const live = (s) => {
       clock += s;
+      fell += s;
+      if (lost) return follow(s);
       for (const d of doors.values()) {
         const x = Math.abs(Math.floor(me.x) - d.x), y = Math.abs(Math.floor(me.y) - d.y);
         d.open = Math.max(0, Math.min(1, d.open + (x + y <= 1 ? 3 : -3) * s));
@@ -312,6 +370,8 @@
       const nx = Math.cos(me.a) * go * 2.4 * s, ny = Math.sin(me.a) * go * 2.4 * s, pad = 0.25;
       if (!shut(me.x + nx + Math.sign(nx) * pad, me.y)) me.x += nx;
       if (!shut(me.x, me.y + ny + Math.sign(ny) * pad)) me.y += ny;
+      const here = at(me.x, me.y);
+      if (!lost && here === "F") fall(true); else if (lost && here === "D") fall(false);
       if (!calm || touched) live(s);
       draw();
       requestAnimationFrame(step);
