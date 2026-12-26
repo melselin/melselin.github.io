@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17336b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23003f83'/%3E%3Cpath d='M4 3h7v2h2v6h-2v2H5v-2H3V5h1z' fill='%23e6ff3a'/%3E%3Cpath d='M6 6h1v2H6zm3 0h1v2H9z' fill='%232f0b13'/%3E%3Cpath d='M5 9h6v2H5z' fill='%23f59b0b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#debait">Skip to the projects</a>
@@ -48,7 +48,7 @@
 <div class="in">
   <div class="top">
     <h2><img class="logo" src="img/debait-logo.svg" alt="debait"></h2>
-    <p class="lead">Ask a question, pick your debaters, and watch AI characters argue it out live, with sources and fact-checks.</p>
+    <p class="lead">A debate with AI in the middle, right down to the name. Ask a question, pick who sits at the table, and watch the characters argue it out live. They have to show their sources, and the moderator checks their facts.</p>
   </div>
   <div class="show">
     <div>
@@ -57,11 +57,11 @@
         <img id="still" src="img/debait-stage.webp" width="1280" height="720" loading="lazy" hidden alt="The debate stage: a cat moderator opens the debate, with Socrates, Nietzsche and Ada seated around it">
       </div>
       <div class="remote" role="group" aria-label="What the screen shows">
-        <button type="button" aria-pressed="true" data-film="live" data-cap="The characters answer each other live, with their sources in the text.">The debate</button>
-        <button type="button" aria-pressed="false" data-film="ask" data-cap="Ask a question, set the time, pick the debaters.">Starting one</button>
-        <button type="button" aria-pressed="false" data-film="" data-cap="The stage, with a cat as the moderator and a seat for you.">The stage</button>
+        <button type="button" aria-pressed="true" data-film="live" data-cap="Two characters answer each other. Their sources appear inside the text while they speak.">The debate</button>
+        <button type="button" aria-pressed="false" data-film="ask" data-cap="Type a question, set the time, choose the debaters, and it begins.">Starting one</button>
+        <button type="button" aria-pressed="false" data-film="" data-cap="The stage. A cat keeps order, and you can ask to speak too.">The stage</button>
       </div>
-      <p class="cap" id="cap" aria-live="polite">The characters answer each other live, with their sources in the text.</p>
+      <p class="cap" id="cap" aria-live="polite">Two characters answer each other. Their sources appear inside the text while they speak.</p>
     </div>
     <figure class="sheet"><img src="img/debait-mobile.webp" width="432" height="880" loading="lazy" alt="The debait home page on a phone"></figure>
   </div>
@@ -71,9 +71,9 @@
   <div class="programme">
     <div><h3>Tonight's programme</h3><p style="margin-top:14px">Final project at 42, made by a team of five and validated with bonus in December 2026. A public version is coming soon.</p></div>
     <dl class="cast">
-      <div><dt>The interface</dt><dd>I led the front end: the live debate stage, profiles, community pages, animated themes, and a design system of 15 reusable components.</dd></div>
-      <div><dt>Behind it</dt><dd>I also built features down to the database: friend requests, direct messages, and a search with filters, sorting and pages.</dd></div>
-      <div><dt>Safety</dt><dd>Rate limits on AI requests, HTTPS with Docker Compose, and automated tests in three browser engines and on a mobile screen.</dd></div>
+      <div><dt>The interface</dt><dd>I led the front end: the live debate stage, the profiles, the community pages and the animated themes. A design system of 15 reusable components keeps them all in one style.</dd></div>
+      <div><dt>Behind it</dt><dd>I followed some features all the way down to the database: friend requests, direct messages, and a search with filters, sorting and pages.</dd></div>
+      <div><dt>Safety</dt><dd>AI requests have a limit, the site runs over HTTPS, and automated tests run in three browser engines and on a mobile screen.</dd></div>
       <div><dt>Made with</dt><dd>Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, Docker.</dd></div>
     </dl>
   </div>
@@ -84,39 +84,61 @@
 <b class="no pix" aria-hidden="true">4</b>
 <div class="slab"></div>
 <div class="hall"><div class="in">
-  <div class="neon"><h2>INT++;</h2><p class="lead">A story game about a coding school with a secret. You explore, make friends, make choices, and learn real C on the way.</p></div>
+  <div class="neon"><h2>INT++;</h2><p class="lead">A story game about a coding school with a secret. You explore it, make friends, make choices you have to live with, and learn to write real C on the way.</p></div>
   <div class="tv">
     <figure class="frame film"><video src="video/int-trailer.mp4" poster="img/game-video.webp" width="1152" height="648" controls playsinline preload="none" aria-label="Trailer of INT++, 42 seconds with music and no speech: the title screen, a walk through the school, a talk with Georges of IT, a C exercise that passes its test, two minigames, the town, the park, the library and a snowy night"></video><figcaption>42 seconds of INT++, with its own music</figcaption></figure>
     <figure class="frame wood"><img src="img/hero.webp" width="1500" height="1026" loading="lazy" alt="My title drawing for INT++: a girl with a yellow duck on her head and a plain black shirt, in front of a wall of binary code"><figcaption>My title drawing for the game</figcaption></figure>
   </div>
   <div class="talk"><img class="px" src="img/px/p-mouli.png" width="312" height="368" alt="Mouli, a girl with a yellow duck hat">
     <div class="box"><h3 class="who">Mouli</h3>
-      <p>Why the duck? Programmers know the rubber duck: you explain your code to it, line by line, until you find the bug yourself.</p>
-      <p>The name says it in two languages. In C, <code>int</code> is a whole number, one of the first words a beginner types. In Luxembourgish, <span lang="lb">Int</span> means duck. And <code>++</code> adds one: a little more learned every day.</p></div></div>
+      <p>Hi, I'm Mouli. Yes, that is a duck on my head.</p>
+      <p>Programmers keep a rubber duck next to the keyboard. When something breaks, they explain their code to it, line by line, and somewhere in the middle of a sentence they find the mistake themselves. The duck never says a word.</p>
+      <p>So this isn't a hat. It's a debugging tool.</p></div></div>
+  <div class="board"><h3>One name, four meanings</h3>
+    <dl>
+      <div><dt>int</dt><dd><b>In C, a whole number.</b> It is also the word at the door: every program a beginner writes starts running at <code>int main(void)</code>.</dd></div>
+      <div><dt lang="lb">Int</dt><dd><b>In Luxembourgish, a duck.</b> The game takes place in Luxembourg, and the duck is on Mouli's head.</dd></div>
+      <div><dt>INT</dt><dd><b>In role-playing games, intelligence.</b> It is the number on your character sheet that goes up when you learn.</dd></div>
+      <div><dt>++</dt><dd><b>In C, “add one”.</b> Not a big jump, just one step more than yesterday.</dd></div>
+    </dl>
+    <p class="sum">Read together: a little smarter every day, with a duck to help.</p>
+  </div>
   <div class="views">
-    <figure class="frame"><img src="img/game-town.webp" width="1280" height="720" loading="lazy" alt="Pixel art town from above: a red school building with a round tower, a library, wide stairs, trees, and old blast furnaces at the top"><figcaption>The town around the school, with the old blast furnaces at the top</figcaption></figure>
-    <figure class="frame wood"><img src="img/game-class.webp" width="1024" height="576" loading="lazy" alt="Pixel art school hall with a neon sign that says universe_IT, lockers, benches, drinking fountains under a painting of a great wave with a rubber duck, a girl in a duck hat, a postman, a cat and other students"><figcaption>The entrance hall of universe_IT. Everybody has their own routines and conversations</figcaption></figure>
+    <figure class="frame"><img src="img/game-town.webp" width="1280" height="720" loading="lazy" alt="Pixel art town from above: a red school building with a round tower, a library, wide stairs, trees, and old blast furnaces at the top"><figcaption>The town around the school. The old blast furnaces are at the top</figcaption></figure>
+    <figure class="frame wood"><img src="img/game-class.webp" width="1024" height="576" loading="lazy" alt="Pixel art school hall with a neon sign that says universe_IT, lockers, benches, drinking fountains under a painting of a great wave with a rubber duck, a girl in a duck hat, a postman, a cat and other students"><figcaption>The entrance hall. Everybody here has a routine of their own, and something to talk about</figcaption></figure>
   </div>
   <div class="talk r"><img class="px" src="img/px/p-georges.png" width="208" height="368" alt="Georges, a man with grey hair and a moustache, in a shirt with a terminal prompt">
     <div class="box"><h3 class="who">Georges (IT)</h3>
-      <p>The town is modelled on Belval, in the south of Luxembourg, where a former steelworks became a place to study and work. Its blast furnaces still stand between the new buildings.</p>
-      <p>Old steel outside, neon and code inside. The students walk past the furnaces every day, and one of the quests is about the people who worked there.</p></div></div>
+      <p>You know this town if you know Belval, in the south of Luxembourg. They used to make steel there. Now people study and work between the blast furnaces, and the furnaces are still standing.</p>
+      <p>That is the whole game in one picture: old steel outside, neon and code inside. Our students walk past it every day. One quest asks who worked there before them.</p></div></div>
   <div class="merch">
     <div class="flag"><img src="img/logo-uit.svg" width="400" height="400" alt="Logo: the letters u, _, I and T in a square"></div>
     <div class="flag" style="background:#1b1420"><img src="img/logo-power.svg" width="400" height="400" alt="Logo: a power button with IT inside, and a small yellow duck where the button has its line"></div>
-    <figure><img src="img/game-shirts.webp" width="984" height="272" loading="lazy" alt="Seven pixel art students in a row, wearing shirts and a green hoodie with the two logos"><figcaption>The school is called universe_IT, and its slogan is “for human_IT”. These are its logos, on banners and on its students.</figcaption></figure>
+    <figure><img src="img/game-shirts.webp" width="984" height="272" loading="lazy" alt="Seven pixel art students in a row, wearing shirts and a green hoodie with the two logos"><figcaption>The school's two logos: its short name, u_IT, and a power button whose line is a duck.</figcaption></figure>
+  </div>
+  <div class="names">
+    <div><h3>universe<em>_IT</em></h3><p>Three words fit in the school's name: university, universe, and IT. The underscore is there because programmers can't put a space in a name.</p>
+      <p>Its slogan is “for human_IT”: technology, but for people. After that the joke got out of hand. The student card is an ident_IT, and every badge in the game ends the same way.</p></div>
+    <ul>
+      <li><b>Curios_IT</b> Find five rubber ducks</li>
+      <li><b>Affin_IT</b> Pet the cat ten times</li>
+      <li><b>Humil_IT</b> Apologize to somebody</li>
+      <li><b>Obscur_IT</b> Still be at school after dark</li>
+      <li><b>Prosper_IT</b> Save 404 euros</li>
+      <li><b>Matur_IT</b> Pass all four exams</li>
+    </ul>
   </div>
   <div class="hunt">
-    <div class="note"><h3>Play a bug hunt from the game</h3><p>In INT++ you review other students' code. One line in each function is wrong. Can you find it?</p><p class="score" id="score" aria-live="polite"></p></div>
+    <div class="note"><h3>Play a bug hunt from the game</h3><p>At this school, students check each other's code. Each of these functions has one wrong line. The orange text says what goes wrong. Can you find out why?</p><p class="score" id="score" aria-live="polite"></p></div>
     <div class="term"><p class="sym" id="symptom"></p><ol id="code"></ol><p class="ans" id="answer" aria-live="polite"></p><button class="btn" id="next" type="button" hidden>Next bug</button><noscript>This mini-game needs JavaScript.</noscript></div>
   </div>
   <div class="views">
-    <div class="quests"><h3>Quest log</h3><ul>
-      <li><b>Curios_IT</b><p>Quests with choices and several endings, mini-games, hidden collectibles, achievements, and exams that unlock rank by rank.</p></li>
-      <li><b>Simplic_IT</b><p>Eleven small projects take a beginner from a first printf to pointers and recursion. A challenge mode is there for people who already code.</p></li>
-      <li><b>Continu_IT</b><p>It began in a small game jam team, and that first version was picked to be shown at the LGX convention at Luxexpo. I have since continued it on my own, from story and art to design and code, with Claude as my coding assistant.</p></li>
+    <div class="quests"><h3>What is inside</h3><ul>
+      <li><b>To play</b><p>Quests where your choices count, several endings, mini-games, hidden things to collect, and exams that open the next rank.</p></li>
+      <li><b>To learn</b><p>Eleven small projects lead from a first printf to pointers and recursion. If you already code, there is a challenge mode.</p></li>
+      <li><b>The story behind it</b><p>It began in a small game jam team, and that first version was picked to be shown at the LGX convention at Luxexpo. I have carried it on alone since then: story, art, design and code, with Claude as my coding assistant.</p></li>
     </ul></div>
-    <figure class="frame"><img src="img/game-lesson.webp" width="1152" height="586" loading="lazy" alt="A coding lesson: the task on the left, a C editor with test and hint buttons on the right"><figcaption>Lessons where the player writes and runs C, with a cat for hints. Made with Godot and GDScript, still in progress.</figcaption></figure>
+    <figure class="frame"><img src="img/game-lesson.webp" width="1152" height="586" loading="lazy" alt="A coding lesson: the task on the left, a C editor with test and hint buttons on the right"><figcaption>A lesson: you write C and run it, and a cat gives hints. Made with Godot and GDScript, still in progress.</figcaption></figure>
   </div>
 </div><div class="people" aria-hidden="true"><img class="px" src="img/px/ottilie.png" width="60" height="126" alt=""><img class="px" src="img/px/vending.png" width="48" height="78" alt=""><img class="px" src="img/px/felix.png" width="54" height="126" alt=""><img class="px" src="img/px/noor.png" width="52" height="126" alt=""><img class="px" src="img/px/jukebox.png" width="56" height="96" alt=""><img class="px" src="img/px/ella.png" width="56" height="136" alt=""><img class="px" src="img/px/plant.png" width="28" height="52" alt=""></div></div>
 <div class="ground"></div>
@@ -126,10 +148,10 @@
 <b class="no pix" aria-hidden="true">3</b>
 <div class="slab"></div>
 <div class="in">
-  <div><h2>What I built at 42</h2><p class="lead" style="margin-top:16px">No teachers and very few ready-made parts: you build the thing, then explain it to other students.</p></div>
+  <div><h2>What I built at 42</h2><p class="lead" style="margin-top:16px">There are no teachers and very few ready-made parts. You build the thing yourself, then explain it to other students until it convinces them.</p></div>
   <article class="wide" id="webserv">
     <h3>webserv</h3>
-    <p>A web server written from scratch. It does the job of a small NGINX: it reads a similar configuration file, serves websites, takes file uploads, and runs Python and PHP scripts. You open it in a normal browser. Follow a request:</p>
+    <p>A web server written from scratch: the program on the other end when you open a page. Like a small NGINX, it reads a configuration file, serves websites, takes file uploads, and runs Python and PHP scripts. Follow one request through it:</p>
     <div class="belt"><div class="road" aria-hidden="true"><img class="px" src="img/px/duck.png" width="122" height="90" alt=""></div>
       <ol>
         <li><span class="rk"><img class="px" src="img/px/panel.png" width="114" height="50" alt=""></span><b>Listen</b><p>One loop watches every connection with epoll, so a slow visitor never blocks the others.</p></li>
@@ -143,14 +165,14 @@
     <div class="maze"><canvas id="maze" width="320" height="180" tabindex="0" role="img" aria-label="A small 3D maze. Use the arrow keys or the buttons below to walk."></canvas>
       <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Turn left">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Walk forward">^</button><button type="button" data-k="ArrowDown" aria-label="Walk back">v</button><button type="button" data-k="ArrowRight" aria-label="Turn right">&gt;</button><span>Walk around with the buttons, or click the maze and use the arrow keys.</span></div></div>
     <div><h3>cub3D</h3>
-      <p>A 3D maze without a game engine. The map is a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks from the player through the grid until it hits a wall. The distance decides how tall that column is drawn.</p>
+      <p>A 3D maze without a game engine. The map is flat, only a text file of ones and zeros. For each of the 1920 columns on screen, one ray walks through it until it hits a wall. Near walls are drawn tall and far ones short, and your eye does the rest.</p>
       <p>The maze here is a small web copy of that idea. The original is written in C, with sliding doors, a round minimap, an animated hand, and characters that wander and follow you when you come close.</p>
       <p class="tag">C, MiniLibX. Two people, 2025, with bonus: I wrote the 3D view, the movement and the extras. My partner wrote the map checks.</p></div>
   </article>
   <article class="work flip" id="minishell">
     <div><h3>minishell</h3>
       <p>A small version of bash. You type a command, and the shell cuts it into words, respects quotes, fills in variables, and starts the programs. Pipes connect one program to the next, and redirections send the text to a file or read from one.</p>
-      <p>It has its own <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> and <code>exit</code>. It also has <code>nya</code>. That one was not in the assignment. Try it in this web copy.</p>
+      <p>It has its own <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> and <code>exit</code>. It also has <code>nya</code>, which nobody asked for. Try it in this web copy.</p>
       <p class="tag">C, readline, Unix processes. Two people, 2025. Among my parts: the built-in commands, the signals and the redirections.</p></div>
     <div class="term shell" id="shell"><output id="out" for="cmd">minishell, web copy. Type "help" to see what it knows.
 </output><label><span id="ps">~ $</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></label></div>
@@ -158,8 +180,8 @@
   <article class="work" id="inception">
     <ol class="stack"><li><b>NGINX</b> the only way in, over HTTPS</li><li><b>WordPress</b> starts once the database is healthy</li><li><b>MariaDB</b> its data stays on disk</li><li><b>Bonus</b> a small static site</li></ol>
     <div><h3>Inception</h3>
-      <p>A website and everything behind it: four containers, each with its own Dockerfile. NGINX is the only way in to the WordPress site, over HTTPS with TLS 1.2 or 1.3.</p>
-      <p>The services wait for each other: WordPress starts once the database answers its health check, and NGINX once WordPress is ready. The data stays when the containers are rebuilt.</p>
+      <p>A website and everything behind it, packed into four containers that I set up one by one. NGINX is the only door to the WordPress site, over HTTPS with TLS 1.2 or 1.3.</p>
+      <p>They wait for each other: WordPress starts once the database says it is healthy, and NGINX once WordPress is ready. Rebuild the containers, and the data is still there.</p>
       <p class="tag">Docker Compose, NGINX, WordPress, MariaDB. On my own, 2026.</p></div>
   </article>
   <div class="wide"><h3>In the lockers</h3>
@@ -182,7 +204,7 @@
 <div class="in">
   <div class="badge"><h2>ident<em>_IT</em></h2>
     <div class="card"><img src="img/ident-photo.webp" width="600" height="800" loading="lazy" alt="Portrait of Melisa">
-      <div><p class="lead">I studied American culture and literature, worked as a graphic designer, and then moved to code. So I care about how a thing works, how it looks, and what story it tells.</p>
+      <div><p class="lead">I studied American culture and literature, worked as a graphic designer, and then moved to code. That is why I care about three things at once: how something works, how it looks, and what story it tells.</p>
       <p>I live in France, near the Luxembourg border. I finished the 42 Common Core in December 2026 with 25 validated projects, 9 of them with bonus.</p></div>
       <dl><div><dt>Languages</dt><dd>Turkish (native), English (C2), French (B1), Japanese (N5)</dd></div>
         <div><dt>Design tools</dt><dd>Figma, Photoshop, Illustrator, InDesign</dd></div>
@@ -198,7 +220,7 @@
 <b class="no pix" aria-hidden="true">-1</b>
 <div class="in">
   <div class="boss"><div><h2>Dice Crawler</h2>
-      <p class="lead">A beetle knight fights its way through a cave full of insects, one roll of the dice at a time.</p>
+      <p class="lead">A dungeon crawler whose hero really crawls: a beetle knight fights through a cave full of insects, one roll of the dice at a time.</p>
       <p>Made by a team for the 42 GameJam 2026. It finished third and was picked to be shown at the LGX convention at Luxexpo.</p>
       <p>I was on the art side. The armoured beetle, our main character, and the splash art are mine. I shared the rest of the drawings with a friend.</p></div>
     <img src="img/jam-knight.webp" width="640" height="815" loading="lazy" alt="My splash art: a beetle in golden armour sits on a giant dark die, arms crossed"></div>

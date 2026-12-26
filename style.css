@@ -100,6 +100,16 @@ main{position:relative}
 .talk .who{position:absolute;left:24px;bottom:100%;background:#0c0c10;color:var(--green);padding:12px 16px 6px;font-size:20px}
 .talk p+p{margin-top:12px}.talk code{color:var(--green)}
 .talk.r{grid-template-columns:minmax(0,1fr) 230px}.talk.r .px{order:2;justify-self:end}
+.board{background:#1d4a3c;color:#f4f8f0;border:16px solid #6b3f28;padding:clamp(20px,3vw,40px)}
+.board h3{font-size:40px}
+.board dl{margin-top:12px}.board dl div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 32px;align-items:center;padding:16px 0;border-bottom:2px dashed #6f9a88}
+.board dt{font:400 80px/1 "Mouli Pixel",monospace;color:var(--duck)}.board dd b{display:block;font-size:18px}
+.board code{color:var(--duck)}.board .sum{margin-top:24px;font:400 30px/1.15 "Mouli Pixel",monospace;max-width:none;text-wrap:balance}
+.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.names>div{background:var(--paper);padding:clamp(20px,3vw,32px)}.names h3{font-size:50px}.names em{font-style:normal;color:#0f6a3c}.names p{margin-top:14px}
+.names ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.names li{background:#101820;color:#fff;border:4px solid #3ef08a;padding:14px 16px;font-size:14px;line-height:1.5}
+.names li b{display:block;font:400 30px/1.1 "Mouli Pixel",monospace;color:var(--duck);margin-bottom:4px}
 .views{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
 .merch{display:flex;gap:28px;align-items:flex-end}
 .flag{width:150px;flex:none;background:#0f5c3a;padding:14px 14px 34px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
@@ -212,7 +222,7 @@ main{position:relative}
   :root{--shaft:128px}
   .keys a{grid-template-columns:32px;justify-content:center}.keys a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .lockers{grid-template-columns:repeat(3,minmax(0,1fr))}.sign h1{font-size:80px}
-  .neon,.tv,.views,.hunt,.programme{grid-template-columns:minmax(0,1fr)}
+  .neon,.tv,.views,.hunt,.names,.programme{grid-template-columns:minmax(0,1fr)}
   .tv .wood{width:62%}
 }
 @media(max-width:760px){
@@ -231,7 +241,7 @@ main{position:relative}
   .roof{min-height:0;padding-top:20px}.works{right:-24px;bottom:auto;top:36px;width:828px;height:390px}
   .sign{padding:22px 16px 20px;border-width:6px;margin-top:216px;max-width:none;width:auto}.sign h1{font-size:50px}.legs{height:56px}
   .show{grid-template-columns:minmax(0,1fr)}.sheet{width:210px}.screen,.frame,.term{border-width:6px}.term,.maze canvas{border-bottom-width:16px}
-  .cast div,.quests li{grid-template-columns:minmax(0,1fr)}
+  .cast div,.quests li,.board dl div{grid-template-columns:minmax(0,1fr)}.board{border-width:8px}.board h3{font-size:30px}.board dt{font-size:60px}.board .sum{font-size:20px}.names h3{font-size:40px}.names li{padding:12px 10px}.names li b{font-size:20px}
   .talk,.talk.r{grid-template-columns:minmax(0,1fr)}.talk .px{width:156px;height:auto;order:0!important;justify-self:start!important;margin-left:8px}.talk .px+.box{margin:0}.talk.r .px{width:104px}
   .talk .who{left:auto;right:8px}.talk .box{padding:26px 20px 30px}
   .tv .wood{width:100%}
