@@ -22,36 +22,56 @@
   addEventListener("resize", ride);
   ride();
 
-  // ---- "Take the lift down": a slow ride that rings, waits and goes on, floor by floor.
+  // ---- "Take the lift down": a slow ride that rings on every floor and stops at every piece of it,
+  // for as long as its text takes to read.
   // Where there is a screen it stops with the screen in the middle, and shows its channels one after the other.
-  // The lift's own panel stops it: a floor's button, or the display. Touching the page stops it too.
+  // The panel has a stop button and a sound button; a floor's button or touching the page stops the lift too.
+  // The doors tell the time: they open on arrival, slide shut while you read, and once shut the lift leaves.
   {
-    const led = $("led"), panel = document.querySelector(".panel"), cabin = document.querySelector(".cabin");
+    const stopBtn = $("liftStop"), soundBtn = $("liftSound"), panel = document.querySelector(".panel"), cabin = document.querySelector(".cabin");
     const trailer = document.querySelector("#int .film video"), channels = [...document.querySelectorAll(".remote button")];
-    const SPEED = 600;
-    const middle = { "#debait": document.querySelector(".show > div"), "#int": document.querySelector("#int .film") };
-    let state = "off", to = 0, only = false, part = 0, from = 0, span = 1, t = 0, slow = 0, last = 0, waiting = false, ctx = null;
+    const SPEED = 350, WORDS = 5;   // pixels and words a second
+    const high = (e) => e.getBoundingClientRect().top + scrollY, low = (e) => e.getBoundingClientRect().bottom + scrollY;
+    const room = () => innerHeight - (getComputedStyle(panel).position === "fixed" ? panel.offsetHeight : 0);
+    let sound = true, out = null, doors = 0;
+    let state = "off", at = null, only = false, part = 0, from = 0, span = 1, t = 0, long = 5, slow = 0, last = 0, waiting = false, ctx = null;
 
-    const goal = (i) => {
-      const box = middle[keys[i].hash], edge = (e) => e.getBoundingClientRect().top + scrollY;
-      let y = edge(stops[i]);
-      if (box) {
-        const free = innerHeight - (getComputedStyle(panel).position === "fixed" ? panel.offsetHeight : 0);
-        y = edge(box) - Math.max(0, (free - box.offsetHeight) / 2);
-      }
-      return Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight);
+    // the stops: a screen alone, or as many neighbours as fit into the window together
+    const plan = () => {
+      const all = [], free = room();
+      stops.forEach((s, floor) => {
+        if (floor === 0 || floor === stops.length - 1) return all.push({ floor, boxes: [s], first: true });
+        let open = null;
+        for (const b of s.querySelectorAll(".in > *")) {
+          if (!b.offsetHeight || b.matches(".no, .in, .hall")) continue;
+          const kind = b.matches(".show") ? "film" : b.matches(".tv") ? "trailer" : "";
+          if (kind) { all.push({ floor, kind, boxes: [kind === "film" ? b.firstElementChild : b.querySelector(".film")] }); open = null; continue; }
+          if (open && low(b) - high(open.boxes[0]) <= free - 24) { open.boxes.push(b); continue; }
+          all.push(open = { floor, boxes: [b], first: !all.some((o) => o.floor === floor) });
+        }
+      });
+      return all;
     };
+    // where the page stands at a stop; a piece taller than the window is read from its top to its end
+    const place = ({ floor, boxes, first }) => {
+      const a = high(boxes[0]), b = low(boxes.at(-1)), free = room(), top = high(stops[floor]);
+      const fit = (y) => Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
+      if (floor === stops.length - 1 || (first && b - top <= free)) return [fit(top), fit(top)];
+      if (b - a <= free) return [fit(a - (free - (b - a)) / 2), fit(a - (free - (b - a)) / 2)];
+      return [fit(a - 16), fit(b - free + 16)];
+    };
+    const next = () => plan().find((s) => place(s)[0] > scrollY + 8);
 
     // the arrival tune: four small bells and a low one, a step deeper on every floor down
     const bell = (n, at) => {
-      if (!ctx) return;
+      if (!ctx || !sound) return;
       const scale = [0, 2, 4, 7, 9], f = 392 * 2 ** ((scale[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12);
       const start = ctx.currentTime + 0.03 + at, long = at > 0.4 ? 1.5 : 0.8;
       for (const [k, loud] of [[1, 0.27], [4, 0.045]]) {
         const o = ctx.createOscillator(), v = ctx.createGain();
         o.type = k === 1 ? "triangle" : "sine"; o.frequency.value = f * k;
         v.gain.setValueAtTime(0, start); v.gain.linearRampToValueAtTime(loud, start + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, start + long / k ** 0.5);
-        o.connect(v).connect(ctx.destination); o.start(start); o.stop(start + long + 0.05);
+        o.connect(v).connect(out); o.start(start); o.stop(start + long + 0.05);
       }
     };
     const ring = (i) => {
@@ -59,62 +79,79 @@
       for (const [n, at] of tune) bell(n + 3 - i, at);
       panel.dataset.rang = i;
     };
-    const wake = () => { try { ctx ??= new AudioContext(); ctx.resume(); } catch {} };
+    const wake = () => {
+      try {
+        if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.connect(ctx.destination); }
+        ctx.resume();
+      } catch {}
+    };
+    const door = (v) => { if (Math.abs(v - doors) > 0.01 || v === 0 || v === 1) { doors = v; cabin.style.setProperty("--door", v); } };
 
     const show = (s) => {
       state = s; panel.dataset.state = s;
-      led.textContent = s === "stopped" ? "Go on" : keys[Math.max(0, now)].querySelector("span").textContent;
-      led.setAttribute("aria-label", s === "ride" || s === "wait" ? "Stop the lift" : "Ride the lift down, floor by floor");
-      if (s !== "wait") led.style.setProperty("--wait", "0%");
+      const moving = s === "ride" || s === "wait";
+      stopBtn.querySelector("span").textContent = moving ? "Stop" : s === "stopped" ? "Go on" : "Ride";
+      stopBtn.setAttribute("aria-label", moving ? "Stop the lift" : "Ride the lift down, floor by floor");
+      door(s === "ride" ? 1 : 0);
     };
     // what a stop shows, and for how many seconds
-    const clip = () => (keys[to].hash === "#int" ? trailer : keys[to].hash === "#debait" && channels[part].dataset.film ? film : null);
+    const clip = () => (at.kind === "trailer" ? trailer : at.kind === "film" && channels[part].dataset.film ? film : null);
     const dwell = () => {
-      if (keys[to].hash === "#int") return 16;
-      if (keys[to].hash !== "#debait") return 5;
-      return !channels[part].dataset.film ? 6 : Number.isFinite(film.duration) ? Math.max(6, film.duration) : 12;
+      if (at.kind === "trailer") return 16;
+      if (at.kind === "film") return !channels[part].dataset.film ? 7 : Number.isFinite(film.duration) ? Math.max(7, film.duration) : 12;
+      const words = at.boxes.reduce((n, b) => n + (b.innerText.match(/\S+/g) || []).length, 0);
+      return Math.max(4, 1.5 + words / WORDS);
     };
     const present = () => {
       t = 0; slow = 0;
-      if (keys[to].hash === "#debait") channels[part].click();
-      if (keys[to].hash === "#int") {
-        trailer.currentTime = 0; trailer.volume = 1;
-        setTimeout(() => { if (state === "wait" && clip() === trailer) trailer.play().catch(() => { trailer.muted = true; trailer.play().catch(() => {}); }); }, 1300);
+      if (at.kind === "film") channels[part].click();
+      if (at.kind === "trailer") {
+        trailer.currentTime = 0; trailer.volume = 1; trailer.muted = !sound;
+        setTimeout(() => { if (state === "wait" && clip() === trailer) trailer.play().catch(() => { trailer.muted = true; trailer.play().catch(() => {}); }); }, 600);
       }
+      long = dwell();
     };
     const hush = () => { if (!trailer.paused) trailer.pause(); trailer.volume = 1; };
-    const go = (i, stay = false) => {
-      to = i ?? stops.findIndex((s, k) => goal(k) > scrollY + 8);
-      if (to < 0) return show("off");
+    const go = (stop, stay = false) => {
+      const before = at?.floor;
+      if (!stop) return show("off");
       hush();
-      only = stay; part = 0; from = scrollY; t = 0; waiting = false;
-      const way = Math.abs(goal(to) - from);
-      span = stay ? Math.max(1, Math.min(3, way / 2000)) : Math.max(2.5, Math.min(9, way / SPEED));
+      at = stop; only = stay; part = 0; from = scrollY; t = 0; waiting = false;
+      at.rings = stay || at.floor !== before || state !== "wait";
+      const way = Math.abs(place(at)[0] - from);
+      span = stay ? Math.max(1, Math.min(3, way / 2000)) : Math.max(1.8, way / SPEED);
       show("ride"); last = performance.now(); requestAnimationFrame(tick);
     };
-    const tick = (at) => {
+    const tick = (now) => {
       if (state !== "ride" && state !== "wait") return;
-      const dt = Math.min(0.1, Math.max(0, at - last) / 1000); last = at;
+      const dt = Math.min(0.1, Math.max(0, now - last) / 1000), [y0, y1] = place(at); last = now;
       if (state === "ride") {
         // a lift starts softly, keeps its speed, and brakes softly
         t += dt;
         const k = Math.min(1, t / span), e = 0.2, v = 1 / (1 - e);
         const way = k < e ? (v * k * k) / (2 * e) : k > 1 - e ? 1 - (v * (1 - k) ** 2) / (2 * e) : v * (k - e / 2);
-        scrollTo({ top: from + (goal(to) - from) * way, behavior: "instant" });
+        scrollTo({ top: from + (y0 - from) * way, behavior: "instant" });
         if (k === 1) {
-          ring(to); ride();
-          cabin.animate([{ transform: "none" }, { transform: "translateY(5px)" }, { transform: "none" }], { duration: 260 });
-          if (to === stops.length - 1) return show("off");
+          ride();
+          if (at.rings) {
+            ring(at.floor);
+            cabin.animate([{ transform: "none" }, { transform: "translateY(5px)" }, { transform: "none" }], { duration: 260 });
+          }
+          if (at.floor === stops.length - 1) return show("off");
           if (only) return show("stopped");
           show("wait"); present();
         }
       } else {
-        const c = clip(), long = dwell();
+        const c = clip();
+        if (c === film) long = dwell();
         if (c === film && c.readyState < 3 && slow < 5) slow += dt; else t += dt;   // a clip that is still loading does not lose its time
         if (c === trailer) trailer.volume = Math.max(0, Math.min(1, (long - t) / 1.5));
-        led.style.setProperty("--wait", Math.min(100, (t / long) * 100) + "%");
+        // a tall piece: a moment at its top, then down at reading speed, and a moment at its end
+        if (y1 > y0) scrollTo({ top: y0 + (y1 - y0) * Math.max(0, Math.min(1, (t - 2) / Math.max(1, long - 4))), behavior: "instant" });
+        const gone = Math.min(1, t / long);
+        door(at.kind === "film" ? (part + gone) / channels.length : gone);
         if (t >= long) {
-          if (keys[to].hash !== "#debait" || part === channels.length - 1) return go();
+          if (at.kind !== "film" || part === channels.length - 1) return go(next());
           part++; present();
         }
       }
@@ -125,19 +162,31 @@
       waiting = state === "wait"; hush(); show("stopped");
     };
     const on = () => {
-      if (calm) { const i = stops.findIndex((s, k) => goal(k) > scrollY + 8); if (i >= 0) scrollTo({ top: goal(i) }); return; }
+      if (calm) { const s = next(); if (s) scrollTo({ top: place(s)[0] }); return; }
       wake(); bell(5, 0);
-      if (state === "stopped" && waiting && Math.abs(goal(to) - scrollY) < 40) {   // the same stop goes on where it was
+      const [y0, y1] = waiting ? place(at) : [0, 0];
+      if (state === "stopped" && waiting && scrollY > y0 - 40 && scrollY < y1 + 40) {   // the same stop goes on where it was
+        if (y1 > y0) t = 2 + Math.max(0, Math.min(1, (scrollY - y0) / (y1 - y0))) * Math.max(1, long - 4);
         show("wait"); if (clip() === trailer) trailer.play().catch(() => {});
         last = performance.now(); requestAnimationFrame(tick);
-      } else go();
+      } else go(next());
     };
-    $("ride").addEventListener("click", (e) => { if (!calm) { e.preventDefault(); state = "off"; on(); led.focus({ preventScroll: true }); } });
-    led.addEventListener("click", () => (state === "ride" || state === "wait" ? halt() : on()));
+    $("ride").addEventListener("click", (e) => { if (!calm) { e.preventDefault(); state = "off"; on(); stopBtn.focus({ preventScroll: true }); } });
+    stopBtn.addEventListener("click", () => (state === "ride" || state === "wait" ? halt() : on()));
+    soundBtn.addEventListener("click", () => {
+      sound = !sound;
+      panel.dataset.sound = sound ? "on" : "off";
+      soundBtn.querySelector("span").textContent = sound ? "Sound on" : "Sound off";
+      soundBtn.setAttribute("aria-label", sound ? "The sound is on. Turn it off" : "The sound is off. Turn it on");
+      if (sound) wake();
+      if (out) out.gain.value = sound ? 1 : 0;
+      if (state === "wait" && at.kind === "trailer") trailer.muted = !sound;
+      bell(5, 0);
+    });
     keys.forEach((a, i) => a.addEventListener("click", (e) => {
       if (state !== "ride" && state !== "wait") return;
       e.preventDefault();
-      if (state === "wait" && i === to) halt(); else go(i, true);
+      if (state === "wait" && i === at.floor) halt(); else go(plan().find((s) => s.floor === i), true);
     }));
     const outside = (e) => { if (!panel.contains(e.target)) halt(); };
     addEventListener("wheel", halt, { passive: true });
