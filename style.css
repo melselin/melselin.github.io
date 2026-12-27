@@ -259,7 +259,7 @@ main{position:relative}
   .slab{height:60px;border-width:8px}
   h2{font-size:40px}h3{font-size:30px}
   .roof{min-height:0;padding-top:20px}.works{right:-24px;bottom:auto;top:36px;width:828px;height:390px}
-  .sign{padding:22px 16px 20px;border-width:6px;margin-top:216px;max-width:none;width:auto}.sign h1{font-size:50px}.legs{height:56px}
+  .sign{padding:22px 16px 20px;border-width:6px;margin-top:216px;max-width:none;width:auto}.sign h1{font-size:min(50px,calc((100vw - 116px)/5.65))}.legs{height:56px}
   .show{grid-template-columns:minmax(0,1fr)}.sheet{width:210px}.screen,.frame,.term{border-width:6px}.term,.maze canvas{border-bottom-width:16px}
   .cast div,.quests li,.board dl div{grid-template-columns:minmax(0,1fr)}.board{border-width:8px}.board h3{font-size:30px}.board dt{font-size:60px}.board .sum{font-size:20px}.names h3{font-size:40px}.names li{padding:12px 10px}.names li b{font-size:20px}
   .talk,.talk.r{grid-template-columns:minmax(0,1fr)}.talk .px{width:156px;height:auto;order:0!important;justify-self:start!important;margin-left:8px}.talk .px+.box{margin:0}.talk.r .px{width:104px}
