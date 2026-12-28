@@ -47,17 +47,17 @@
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:36px 0 28px}
 .two h3{font-size:30px;color:var(--duck);margin-bottom:8px}
 
-.faults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:28px 0}
-.faults>div{padding:22px 0;border-top:4px solid #cfc4aa}
-.faults dt{font:400 30px/1.05 "Mouli Pixel",monospace;color:var(--red);margin-bottom:8px;text-wrap:balance}
-.faults dd{margin:0;max-width:52ch}
+.window{display:block;margin-top:28px;max-width:860px;border:12px solid #4a5468;background:#0c1018}
+.window img{width:100%;height:auto}
+.window:hover,.window:focus-visible{border-color:var(--red)}
+.dark h3{color:var(--red)}
 .rent .cpp .tag{background:#0000000f}
 
 @media(max-width:900px){.counter{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){
-  .fleet,.faults,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .faults,.two{grid-template-columns:minmax(0,1fr)}
-  .counter,.track{border-width:8px}
+  .fleet,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .counter,.track,.window{border-width:8px}
   .days{gap:4px}.days button{min-height:58px;font-size:11px}
   .lanes ol{grid-template-rows:repeat(4,96px)}.lanes>div{padding-inline:8px}.lanes li{padding:8px;border-left-width:5px}
 }

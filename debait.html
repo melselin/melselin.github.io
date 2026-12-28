@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>debait: Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How debait works: AI characters debate your question live, show their sources and get checked. With a mockup to try.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/debait.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/debait-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/debait.html">
+<meta property="og:title" content="debait">
+<meta property="og:description" content="AI characters debate your question live. How it works, and a mockup to try.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="42.css?v=2">
+<link rel="stylesheet" href="debait.css?v=1">
+</head>
+<body class="files theatre">
+<a class="skip" href="#mockup">Skip to the mockup</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="./">Back to the building</a> <a class="btn b" href="debait-fr.html" hreflang="fr" lang="fr">Français</a></p>
+    <h1><img src="img/debait-logo.svg" width="320" height="80" alt="debait"></h1>
+    <p class="lead">You ask a question. Characters played by an AI argue about it in front of you, and they have to show where their facts come from.</p>
+    <p>This was our final project at 42 Luxembourg. Five of us built it, and it was validated with bonus in December 2026. I led the front end.</p>
+  </div>
+  <div class="crowd" aria-hidden="true"></div>
+</header>
+<main>
+
+<section class="room night" id="mockup"><div class="wrap">
+  <h2>Take a seat</h2>
+  <p class="lead">The real debait needs a server and two graphics cards. This mockup only needs your browser.</p>
+  <div class="seat">
+    <a class="screen" href="debait-demo/index.html?lang=en"><img src="img/debait-mockup-en.webp" width="1280" height="720" alt="The mockup: a cat moderator on a dark stage, with three robot debaters around it"></a>
+    <div>
+      <h3>The same as the real one</h3>
+      <p>The interface: the stage, the messenger view, the history, the themes, and the button to ask for the floor.</p>
+      <h3>Only for show</h3>
+      <p>There is one question, and the characters follow a script prepared in advance. The sources they show are real pages, and one mistake is left in on purpose, so that you can see a fact-check.</p>
+      <p class="acts"><a class="btn" href="debait-demo/index.html?lang=en">Open the mockup</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="room velvet" id="debate"><div class="wrap">
+  <h2>How a debate goes</h2>
+  <ol class="order">
+    <li><h3>The question</h3><p>You write it, choose who sits at the table, and set the time. You can take one of the four seats yourself.</p></li>
+    <li><h3>The reading</h3><p>Before anybody speaks, the characters search the web. You see which sites they open, one by one.</p></li>
+    <li><h3>The floor</h3><p>A moderator decides who speaks. The words appear at reading speed, and the sources sit inside the sentences.</p></li>
+    <li><h3>The check</h3><p>A claim can be compared with the sources they collected. The verdict appears on the stage.</p></li>
+    <li><h3>Your turn</h3><p>If you have a seat, you can ask for the floor. The moderator gives it to you, and the others wait.</p></li>
+    <li><h3>The curtain</h3><p>The moderator sums up. Afterwards you can watch the debate again, or share it with the community.</p></li>
+  </ol>
+</div></section>
+
+<section class="room night" id="backstage"><div class="wrap">
+  <h2>Backstage</h2>
+  <p class="lead">Each part runs in a container of its own, and only one door leads outside.</p>
+  <div class="plan">
+    <p class="you"><b>Your browser</b></p>
+    <p class="gate"><b>NGINX</b> The only door, over HTTPS</p>
+    <p><b>Next.js</b> The pages</p>
+    <p><b>NestJS</b> The API: accounts, friends, debates</p>
+    <p><b>PostgreSQL</b> Everything that was said</p>
+    <p class="cast2"><b>The debate engine, in Python</b> <span>Moderator</span> <span>Debater</span> <span>Debater</span> <span>Debater</span></p>
+  </div>
+  <div class="two">
+    <div><h3>Every character is its own program</h3><p>They cannot read each other's thoughts. They ask the moderator for the floor, and it says yes or no. Debaters may only read the database, and only the moderator writes in it.</p></div>
+    <div><h3>The AI runs on our own machine</h3><p>The language model is open and sits on two graphics cards that we start ourselves. Only the web search asks an outside service.</p></div>
+  </div>
+</div></section>
+
+<section class="room cpp" id="part"><div class="wrap">
+  <h2>My part</h2>
+  <dl class="credits">
+    <div><dt>The stage</dt><dd>The live debate, from the light on whoever speaks to the pace of the words, and the replay of finished debates.</dd></div>
+    <div><dt>14 themes</dt><dd>You choose one colour, and every button, border and background follows it.</dd></div>
+    <div><dt>The design system</dt><dd>15 components that the whole team could reuse, with a page that shows all of them.</dd></div>
+    <div><dt>Friends and messages</dt><dd>Requests, who is online, direct messages, mute and block, from the screen down to the database.</dd></div>
+    <div><dt>Ask the archive</dt><dd>Ask something, and get an answer built from everything said in past debates, with the name of whoever said it.</dd></div>
+    <div><dt>The community</dt><dd>Shared debates and characters, and a search with filters, sorting and pages.</dd></div>
+    <div><dt>The tests</dt><dd>Every scenario runs in three browser engines and on a phone screen. A single error in the console makes it fail.</dd></div>
+    <div><dt>Starting it</dt><dd>The containers and HTTPS. One command starts all of it.</dd></div>
+  </dl>
+  <p>My four teammates built the debate engine and the fact-checking, the accounts and signing in, and the translations.</p>
+  <p class="tag">Next.js, React, TypeScript, Tailwind CSS, NestJS, PostgreSQL, Prisma, Python, Docker, NGINX, Playwright.</p>
+</div></section>
+
+<section class="room people2"><div class="wrap">
+  <h2>More to see</h2>
+  <p class="acts"><a class="btn" href="./#debait">Watch the real one on video</a> <a class="btn" href="42.html">42 projects in detail</a> <a class="btn b" href="rent-a-car.html">Rent a car</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">Write to me</a></p>
+</div><div class="ground"></div></section>
+</main>
+</body>
+</html>

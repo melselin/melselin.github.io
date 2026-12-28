@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>debait: Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Comment marche debait : des personnages IA débattent de votre question en direct, citent leurs sources et sont vérifiés. Avec une maquette à essayer.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/debait.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/debait-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/debait-fr.html">
+<meta property="og:title" content="debait">
+<meta property="og:description" content="Des personnages IA débattent de votre question en direct. Comment ça marche, et une maquette à essayer.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="42.css?v=2">
+<link rel="stylesheet" href="debait.css?v=1">
+</head>
+<body class="files theatre">
+<a class="skip" href="#mockup">Aller à la maquette</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="debait.html" hreflang="en" lang="en">English</a></p>
+    <h1><img src="img/debait-logo.svg" width="320" height="80" alt="debait"></h1>
+    <p class="lead">Vous posez une question. Des personnages joués par une IA en débattent devant vous, et ils doivent montrer d’où viennent leurs faits.</p>
+    <p>C’était notre projet final à 42 Luxembourg. Nous l’avons construit à cinq, et il a été validé avec bonus en décembre 2026. J’ai dirigé le front-end.</p>
+  </div>
+  <div class="crowd" aria-hidden="true"></div>
+</header>
+<main>
+
+<section class="room night" id="mockup"><div class="wrap">
+  <h2>Prenez place</h2>
+  <p class="lead">Le vrai debait a besoin d’un serveur et de deux cartes graphiques. Cette maquette n’a besoin que de votre navigateur.</p>
+  <div class="seat">
+    <a class="screen" href="debait-demo/index.html?lang=fr"><img src="img/debait-mockup-fr.webp" width="1280" height="720" alt="La maquette : un chat modérateur sur une scène sombre, entouré de trois robots"></a>
+    <div>
+      <h3>Comme le vrai</h3>
+      <p>L’interface : la scène, la vue messagerie, l’historique, les thèmes et le bouton pour demander la parole.</p>
+      <h3>Pour la démonstration</h3>
+      <p>Il n’y a qu’une question, et les personnages suivent un texte préparé à l’avance. Les sources sont de vraies pages, et une erreur y est laissée exprès pour vous montrer une vérification.</p>
+      <p class="acts"><a class="btn" href="debait-demo/index.html?lang=fr">Ouvrir la maquette</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="room velvet" id="debate"><div class="wrap">
+  <h2>Le déroulé d’un débat</h2>
+  <ol class="order">
+    <li><h3>La question</h3><p>Vous l’écrivez, vous choisissez qui s’assoit à la table et vous réglez la durée. Vous pouvez prendre vous-même une des quatre places.</p></li>
+    <li><h3>La lecture</h3><p>Avant de parler, les personnages cherchent sur le web. Vous voyez les sites qu’ils ouvrent, un par un.</p></li>
+    <li><h3>La parole</h3><p>Un modérateur décide qui parle. Les mots apparaissent à la vitesse de lecture, et les sources sont dans les phrases.</p></li>
+    <li><h3>La vérification</h3><p>Une affirmation peut être comparée aux sources réunies. Le verdict s’affiche sur la scène.</p></li>
+    <li><h3>À vous</h3><p>Si vous avez une place, vous pouvez demander la parole. Le modérateur vous la donne, et les autres attendent.</p></li>
+    <li><h3>Le rideau</h3><p>Le modérateur conclut. Ensuite, vous pouvez revoir le débat ou le partager avec la communauté.</p></li>
+  </ol>
+</div></section>
+
+<section class="room night" id="backstage"><div class="wrap">
+  <h2>En coulisses</h2>
+  <p class="lead">Chaque partie tourne dans son propre conteneur, et une seule porte donne sur l’extérieur.</p>
+  <div class="plan">
+    <p class="you"><b>Votre navigateur</b></p>
+    <p class="gate"><b>NGINX</b> La seule porte, en HTTPS</p>
+    <p><b>Next.js</b> Les pages</p>
+    <p><b>NestJS</b> L’API : comptes, amis, débats</p>
+    <p><b>PostgreSQL</b> Tout ce qui a été dit</p>
+    <p class="cast2"><b>Le moteur de débat, en Python</b> <span>Modérateur</span> <span>Débatteur</span> <span>Débatteur</span> <span>Débatteur</span></p>
+  </div>
+  <div class="two">
+    <div><h3>Chaque personnage est un programme</h3><p>Aucun ne lit dans les pensées des autres. Ils demandent la parole au modérateur, qui accepte ou refuse. Les débatteurs peuvent seulement lire la base de données, et seul le modérateur y écrit.</p></div>
+    <div><h3>L’IA tourne sur notre machine</h3><p>Le modèle de langage est ouvert et tourne sur deux cartes graphiques que nous lançons nous-mêmes. Seule la recherche web passe par un service extérieur.</p></div>
+  </div>
+</div></section>
+
+<section class="room cpp" id="part"><div class="wrap">
+  <h2>Ma part</h2>
+  <dl class="credits">
+    <div><dt>La scène</dt><dd>Le débat en direct, de la lumière sur la personne qui parle au rythme des mots, et la rediffusion des débats terminés.</dd></div>
+    <div><dt>14 thèmes</dt><dd>Vous choisissez une couleur, et chaque bouton, bordure et fond la suit.</dd></div>
+    <div><dt>Le design system</dt><dd>15 composants que toute l’équipe pouvait réutiliser, et une page qui les montre tous.</dd></div>
+    <div><dt>Amis et messages</dt><dd>Les demandes, qui est en ligne, les messages privés, le mode muet et le blocage, de l’écran à la base de données.</dd></div>
+    <div><dt>Interroger l’archive</dt><dd>Posez une question et recevez une réponse tirée de tout ce qui a été dit dans les débats passés, avec le nom de son auteur.</dd></div>
+    <div><dt>La communauté</dt><dd>Des débats et des personnages partagés, et une recherche avec filtres, tri et pages.</dd></div>
+    <div><dt>Les tests</dt><dd>Chaque scénario tourne sur trois moteurs de navigateur et sur un écran de téléphone. Une seule erreur dans la console le fait échouer.</dd></div>
+    <div><dt>Le lancement</dt><dd>Les conteneurs et le HTTPS. Une seule commande lance le tout.</dd></div>
+  </dl>
+  <p>Mes quatre coéquipiers ont construit le moteur de débat et la vérification des faits, les comptes et la connexion, et les traductions.</p>
+  <p class="tag">Next.js, React, TypeScript, Tailwind CSS, NestJS, PostgreSQL, Prisma, Python, Docker, NGINX, Playwright.</p>
+</div></section>
+
+<section class="room people2"><div class="wrap">
+  <h2>À voir aussi</h2>
+  <p class="acts"><a class="btn" href="fr.html#debait">Voir le vrai en vidéo</a> <a class="btn" href="42-fr.html">Les projets 42 en détail</a> <a class="btn b" href="rent-a-car-fr.html">Location de voitures</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
+</div><div class="ground"></div></section>
+</main>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Location de voitures: Melisa Selin Welfringer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="L’API d’une société de location de voitures, en Java et Spring Boot. Réservez une voiture et voyez comment elle évite de la louer à deux personnes.">
+<meta name="description" content="Une société de location en Java, Spring Boot et React. Réservez une voiture et voyez comment elle évite de la louer à deux personnes.">
 <link rel="alternate" hreflang="en" href="https://melselin.github.io/rent-a-car.html">
 <link rel="alternate" hreflang="fr" href="https://melselin.github.io/rent-a-car-fr.html">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="42.css?v=2">
-<link rel="stylesheet" href="rent-a-car.css?v=1">
+<link rel="stylesheet" href="rent-a-car.css?v=2">
 </head>
 <body class="files rent">
 <a class="skip" href="#book">Aller au comptoir</a>
@@ -28,9 +28,9 @@
   <div class="wrap">
     <p class="ways"><a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="rent-a-car.html" hreflang="en" lang="en">English</a></p>
     <h1>Location de voitures</h1>
-    <p class="lead">L’API d’une société de location. Les clients cherchent une voiture libre à leurs dates et la réservent, et l’équipe s’occupe du parc.</p>
-    <p>J’ai écrit la première version pendant une formation Java à Istanbul, à l’hiver 2023. En décembre 2026, je l’ai démontée et reconstruite.</p>
-    <p class="acts"><a class="btn" href="https://github.com/melselin/rent-a-car-api">Lire le code sur GitHub</a></p>
+    <p class="lead">Une société de location, du site web à la base de données. Les clients cherchent une voiture libre à leurs dates et la réservent, et l’équipe s’occupe du parc.</p>
+    <p>Tout a commencé pendant une formation Java et React à Istanbul, à l’hiver 2023. En décembre 2026, je l’ai reconstruite.</p>
+    <p class="acts"><a class="btn" href="https://github.com/melselin/rent-a-car-api">Lire le code sur GitHub</a> <a class="btn b" href="#garage">Voir le site, une maquette</a></p>
   </div>
   <div class="street" aria-hidden="true"><img class="px" src="img/px/car.png" width="224" height="120" alt=""></div>
 </header>
@@ -69,22 +69,21 @@
 </div></section>
 
 <section class="room cpp" id="garage"><div class="wrap">
-  <h2>Au garage</h2>
-  <p class="lead">J’ai relu mon ancien code comme si c’était celui de quelqu’un d’autre. Voici les pannes que j’ai trouvées, et ce que j’en ai fait.</p>
-  <dl class="faults">
-    <div><dt>Chaque voiture avait la mauvaise marque</dt><dd>Une nouvelle voiture cherchait sa marque et sa couleur avec son propre numéro. La voiture 5 recevait toujours la marque 5. Maintenant, la demande indique les deux.</dd></div>
-    <div><dt>Une voiture ne pouvait pas garder sa plaque</dt><dd>Pour changer le prix, il fallait aussi changer la plaque, car celle de la voiture elle-même comptait comme déjà prise. Maintenant, seules les autres voitures comptent.</dd></div>
-    <div><dt>La connexion ne menait nulle part</dt><dd>Avec un jeton valide, le filtre s’arrêtait sans transmettre la demande, et la réponse aurait été vide. Maintenant il la transmet toujours, et les règles décident qui peut entrer.</dd></div>
-    <div><dt>Les clients comptaient les jours</dt><dd>La durée venait du client, et personne ne la comparait aux dates. Maintenant, le serveur compte les jours et calcule le prix.</dd></div>
-    <div><dt>La clé était sous le paillasson</dt><dd>La clé qui signe les jetons était écrite dans le code. Maintenant, chaque secret vient de l’extérieur, et l’application ne démarre pas sans eux.</dd></div>
-    <div><dt>Elle ne démarrait plus</dt><dd>J’avais ajouté la connexion à la toute fin, et le projet ne compilait plus. Maintenant, GitHub le compile, lance 30 tests avec un vrai PostgreSQL et réserve une voiture après chaque modification.</dd></div>
-  </dl>
-  <p class="tag">Java 21, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, Docker, JUnit, Testcontainers, GitHub Actions.</p>
+  <h2>Le site</h2>
+  <p class="lead">Les clients ne voient jamais une API : il y a donc un site devant. En voici une maquette. Vous pouvez choisir des dates, louer une voiture et annuler, mais les voitures sont des exemples et rien n’est réservé.</p>
+  <a class="window" href="rent-a-car-demo/index.html?lang=fr"><img src="img/rent-web.webp" width="1264" height="711" loading="lazy" alt="La maquette du site : une liste de voitures, leurs prix et des filtres par marque et par modèle"></a>
+  <p class="acts"><a class="btn" href="rent-a-car-demo/index.html?lang=fr">Ouvrir la maquette</a></p>
+  <div class="two dark">
+    <div><h3>Nous étions quatre</h3><p>Le site vient de la même formation. J’ai fait ses versions anglaise et turque, et travaillé sur l’en-tête, le pied de page, l’inscription et les pages d’administration. Les noms de toute l’équipe sont sur GitHub.</p></div>
+    <div><h3>Une seule maison</h3><p>En décembre 2026, je l’ai adapté à la nouvelle API et j’ai réuni les deux dans un seul dépôt. Une seule commande lance le site, l’API et la base de données.</p></div>
+  </div>
+  <p>Après chaque modification, GitHub lance 30 tests avec un vrai PostgreSQL, puis ouvre un navigateur, inscrit une cliente et loue une voiture.</p>
+  <p class="tag">Java 21, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, React, Redux, Vite, Docker, JUnit, Testcontainers, Playwright, GitHub Actions.</p>
 </div></section>
 
 <section class="room people2"><div class="wrap">
   <h2>À voir aussi</h2>
-  <p class="acts"><a class="btn" href="42-fr.html">Les projets 42 en détail</a> <a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
+  <p class="acts"><a class="btn" href="debait-fr.html">debait</a> <a class="btn" href="42-fr.html">Les projets 42 en détail</a> <a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
 </div><div class="ground"></div></section>
 </main>
 <script src="rent-a-car.js?v=1"></script>

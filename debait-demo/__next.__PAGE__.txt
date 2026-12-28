@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:I[48359,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js","/debait-demo/_next/static/chunks/024-cy_khn8q5.js","/debait-demo/_next/static/chunks/1gzd39lnqf8f1.js"],"default"]
+3:I[97367,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[97367,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"ViewportBoundary"]
+9:I[97367,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"MetadataBoundary"]
+a:I[27201,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"IconMark"]
+c:I[47503,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+d:I[32442,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+e:I[36693,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+f:I[76074,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+10:I[64284,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+11:I[39756,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+12:I[37457,["/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","/debait-demo/_next/static/chunks/1_jtdeegmovdo.js"],"default"]
+:HL["/debait-demo/_next/static/chunks/2g7bjqy0keh81.css","style"]
+:HL["/debait-demo/_next/static/chunks/2m6csvwfmrobw.css","style"]
+:HL["/debait-demo/_next/static/chunks/0z2i0y_8z7hb5.css","style"]
+7:X
+0:{"buildId":"CZ7PiJx3AFKBPVopke1lZ","data":[{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/debait-demo/_next/static/chunks/2g7bjqy0keh81.css","precedence":"next"}],["$","script","script-0",{"src":"/debait-demo/_next/static/chunks/024-cy_khn8q5.js","async":true}],["$","script","script-1",{"src":"/debait-demo/_next/static/chunks/1gzd39lnqf8f1.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"debait, mockup"}],["$","meta","1",{"name":"description","content":"A mockup of debait's interface, made by the debait team"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/debait-demo/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$La","4",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@b","staleTime":"$7","varyParams":null},{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/debait-demo/_next/static/chunks/2m6csvwfmrobw.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/debait-demo/_next/static/chunks/0z2i0y_8z7hb5.css","precedence":"next"}],["$","script","script-0",{"src":"/debait-demo/_next/static/chunks/3yxhr2xz4787_.js","async":true}],["$","script","script-1",{"src":"/debait-demo/_next/static/chunks/1_jtdeegmovdo.js","async":true}]],["$","html",null,{"lang":"en","className":"plus_jakarta_sans_2ae83ad8-module__t0mrfW__variable source_serif_4_4be7fc1c-module__YVInbG__variable h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col plus_jakarta_sans_2ae83ad8-module__t0mrfW__className","children":[["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{"parallelRouterKey":"children","template":["$","$L12",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}],"isPartial":"$@13","staleTime":"$7","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+5:null
+7:300
+15:true
+7:C
+14:0
+b:"$undefined"
+13:"$undefined"
+6:"$undefined"
