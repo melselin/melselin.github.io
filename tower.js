@@ -1,6 +1,7 @@
 // The lift, the cinema's remote, the clips, and small web copies of two 42 projects.
 {
   const $ = (id) => document.getElementById(id);
+  const say = (en, fr) => (document.documentElement.lang === "fr" ? fr : en);   // fr.html uses the same scripts
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const air = {};   // the sound of the building: one button in the lift turns all of it off
 
@@ -112,7 +113,7 @@
     const show = (s) => {
       state = s; panel.dataset.state = s;
       const moving = s === "ride" || s === "wait";
-      stopBtn.title = moving ? "Stop the lift" : s === "stopped" ? "Go on down" : "Ride the lift down, floor by floor";
+      stopBtn.title = moving ? say("Stop the lift", "Arrêter l’ascenseur") : s === "stopped" ? say("Go on down", "Continuer à descendre") : say("Ride the lift down, floor by floor", "Descendre en ascenseur, étage par étage");
       stopBtn.setAttribute("aria-label", stopBtn.title);
       door(s === "ride" ? 1 : 0);
     };
@@ -198,7 +199,7 @@
     soundBtn.addEventListener("click", () => {
       sound = !sound;
       panel.dataset.sound = sound ? "on" : "off";
-      soundBtn.title = sound ? "The sound is on. Turn it off" : "The sound is off. Turn it on";
+      soundBtn.title = sound ? say("The sound is on. Turn it off", "Le son est activé. Le couper") : say("The sound is off. Turn it on", "Le son est coupé. L’activer");
       soundBtn.setAttribute("aria-label", soundBtn.title);
       if (sound) wake();
       if (out) out.gain.value = sound ? 1 : 0;
@@ -283,8 +284,8 @@
     const fall = (down) => {
       lost = down; fell = 0; glow = 1;
       if (!down) quiet();
-      if (down) { me.x = 2.5; me.y = 3.5; me.a = 0; hunter.x = 7.5; hunter.y = 3.5; words = ["Welcome to the Backrooms.", "Look for the purple door."]; }
-      else { me.x = 1.6; me.y = 3.5; me.a = 0; words = ["You found the way out.", "The duck says goodbye."]; }
+      if (down) { me.x = 2.5; me.y = 3.5; me.a = 0; hunter.x = 7.5; hunter.y = 3.5; words = say(["Welcome to the Backrooms.", "Look for the purple door."], ["Bienvenue dans les Backrooms.", "Cherchez la porte violette."]); }
+      else { me.x = 1.6; me.y = 3.5; me.a = 0; words = say(["You found the way out.", "The duck says goodbye."], ["Vous avez trouvé la sortie.", "Le canard vous dit au revoir."]); }
       hint.textContent = down ? words.join(" ") : words[0] + " " + help;
     };
     // the duck is in there too: always somewhere near, always coming, never saying a word
@@ -427,7 +428,7 @@
   // ---- minishell: words, quotes, variables and pipes, on a pretend disk
   {
     const disk = { "/home/guest": ["duck.txt", "projects"], "/home/guest/projects": ["cub3D", "debait", "int++", "webserv"] };
-    const files = { "/home/guest/duck.txt": "Explain your code to the duck.\nThe duck already knows." };
+    const files = { "/home/guest/duck.txt": say("Explain your code to the duck.\nThe duck already knows.", "Expliquez votre code au canard.\nLe canard sait déjà.") };
     const env = { USER: "guest", HOME: "/home/guest", PWD: "/home/guest", SHELL: "minishell" };
     const out = $("out"), cmd = $("cmd"), past = [];
     let at = 0, code = 0;
@@ -455,19 +456,20 @@
       return q ? null : list;
     };
     const fail = (t) => { code = 1; return "minishell: " + t; };
+    const NO_DIR = say("No such directory", "Aucun dossier de ce nom"), NO_FILE = say("No such file", "Aucun fichier de ce nom");
     const run = {
-      help: () => "echo  cd  pwd  ls  cat  env  export  unset  wc  clear  exit  nya\nPipes, quotes and $VARIABLES work too:  echo \"hi $USER\" | wc",
+      help: () => "echo  cd  pwd  ls  cat  env  export  unset  wc  clear  exit  nya\n" + say("Pipes, quotes and $VARIABLES work too:  echo \"hi $USER\" | wc", "Les pipes, les guillemets et les $VARIABLES marchent aussi :  echo \"salut $USER\" | wc"),
       echo: (a) => (a[0] === "-n" ? a.slice(1) : a).join(" "),
       pwd: () => env.PWD,
-      cd: ([p]) => { const d = path(p); if (!disk[d]) return fail(`cd: ${p}: No such directory`); env.PWD = d; return ""; },
-      ls: ([p]) => { const d = path(p ?? "."); return disk[d] ? disk[d].join("  ") : fail(`ls: ${p}: No such directory`); },
-      cat: ([p], given) => (p ? files[path(p)] ?? fail(`cat: ${p}: No such file`) : given),
+      cd: ([p]) => { const d = path(p); if (!disk[d]) return fail(`cd: ${p}: ${NO_DIR}`); env.PWD = d; return ""; },
+      ls: ([p]) => { const d = path(p ?? "."); return disk[d] ? disk[d].join("  ") : fail(`ls: ${p}: ${NO_DIR}`); },
+      cat: ([p], given) => (p ? files[path(p)] ?? fail(`cat: ${p}: ${NO_FILE}`) : given),
       env: () => Object.entries(env).map((e) => e.join("=")).join("\n"),
-      export: (a) => { for (const x of a) { const m = x.match(/^([A-Za-z_]\w*)=(.*)$/s); if (!m) return fail(`export: '${x}': write it as NAME=value`); env[m[1]] = m[2]; } return ""; },
+      export: (a) => { for (const x of a) { const m = x.match(/^([A-Za-z_]\w*)=(.*)$/s); if (!m) return fail(say(`export: '${x}': write it as NAME=value`, `export: '${x}': à écrire sous la forme NOM=valeur`)); env[m[1]] = m[2]; } return ""; },
       unset: (a) => { for (const n of a) if (n !== "PWD" && n !== "HOME") delete env[n]; return ""; },
-      wc: (a, given) => { const t = a[0] ? files[path(a[0])] : given; return t === undefined ? fail(`wc: ${a[0]}: No such file`) : `${t ? t.split("\n").length : 0} lines  ${t.split(/\s+/).filter(Boolean).length} words  ${t.length} letters`; },
-      nya: () => "Meow",
-      exit: () => "There is no exit. The lift is on the left.",
+      wc: (a, given) => { const t = a[0] ? files[path(a[0])] : given; return t === undefined ? fail(`wc: ${a[0]}: ${NO_FILE}`) : `${t ? t.split("\n").length : 0} ${say("lines", "lignes")}  ${t.split(/\s+/).filter(Boolean).length} ${say("words", "mots")}  ${t.length} ${say("letters", "lettres")}`; },
+      nya: () => say("Meow", "Miaou"),
+      exit: () => say("There is no exit. The lift is on the left.", "Il n’y a pas de sortie. L’ascenseur est à gauche."),
     };
     const enter = () => {
       const line = cmd.value;
@@ -477,13 +479,13 @@
       if (line.trim() === "clear") { out.textContent = ""; return; }
       const list = words(line);
       let text = "";
-      if (!list) text = fail("a quote is still open");
-      else if (list.length > 1 && list.some((l) => !l.length)) text = fail("syntax error near '|'");
+      if (!list) text = fail(say("a quote is still open", "un guillemet est resté ouvert"));
+      else if (list.length > 1 && list.some((l) => !l.length)) text = fail(say("syntax error near '|'", "erreur de syntaxe près de '|'"));
       else for (const [name, ...args] of list) {
         if (name === undefined) break;
         code = 0;
         if (Object.hasOwn(run, name)) text = run[name](args, text) ?? "";
-        else { text = `minishell: ${name}: command not found`; code = 127; }
+        else { text = `minishell: ${name}: ${say("command not found", "commande introuvable")}`; code = 127; }
       }
       if (text) out.append(text + "\n");
       $("ps").textContent = env.PWD.replace(env.HOME, "~") + " $";

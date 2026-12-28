@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Melisa Selin Welfringer : applications web et jeux, de l’interface à la base de données. Étudiante à 42 Luxembourg, avec une expérience en design graphique.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/fr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Melisa Selin Welfringer : applications web et jeux">
+<meta property="og:description" content="Un petit immeuble que l’on descend en ascenseur : un débat avec l’IA, un jeu narratif jouable, un labyrinthe en 3D et plus encore.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une enseigne en pixel art au nom de Melisa Selin Welfringer, devant d’anciens hauts-fourneaux au coucher du soleil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17336b">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<a class="skip" href="#debait">Aller directement aux projets</a>
+<main>
+<div class="shaft"></div>
+<div class="rail"><div class="lift">
+  <div class="cabin"><img class="px" src="img/px/mouli.png" width="96" height="148" alt="Mouli, l’héroïne de mon jeu, avec un chapeau canard, dans l’ascenseur"><i class="door"></i><i class="door r"></i></div>
+  <nav class="panel" aria-label="Ascenseur : choisir un étage">
+    <p class="led" id="led" aria-hidden="true">Toit</p>
+    <div class="ctl">
+      <button type="button" id="liftStop" title="Descendre en ascenseur, étage par étage" aria-label="Descendre en ascenseur, étage par étage"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M6 2h4v6h4v2h-2v2h-2v2H6v-2H4v-2H2V8h4z"/><path class="halt" d="M3 3h10v10H3z"/></svg></button>
+      <button type="button" id="liftSound" title="Le son est activé. Le couper" aria-label="Le son est activé. Le couper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/><path class="wave" d="M10 6h1v4h-1zM12 4h1v1h1v6h-1v1h-1v-1h1V5h-1z"/><path class="cross" d="M1 1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v-1H8V9H7V8H6V7H5V6H4V5H3V4H2V3H1z"/></svg></button>
+    </div>
+    <div class="keys">
+      <a href="#roof" aria-current="true"><b>R</b><span>Toit</span></a>
+      <a href="#debait"><b>5</b><span>debait</span></a>
+      <a href="#int"><b>4</b><span>INT++</span></a>
+      <a href="#school"><b>3</b><span>Projets 42</span></a>
+      <a href="#about"><b>0</b><span>À propos</span></a>
+      <a href="#jam"><b>-1</b><span>Dice Crawler</span></a>
+      <a href="#contact"><b>-2</b><span>Contact</span></a>
+    </div>
+  </nav>
+</div></div>
+
+<header class="floor roof" id="roof">
+  <a class="btn b lang" href="./" hreflang="en" lang="en">English</a>
+  <div class="works" role="img" aria-label="Dessin en pixel art des anciens hauts-fourneaux de Belval, tiré de mon jeu"></div>
+  <div class="sign">
+    <h1><span>Melisa</span> <span>Selin</span> <span>Welfringer</span></h1>
+    <p class="lead">Je crée des applications web et des jeux, et je dessine aussi pour eux.</p>
+    <p>Étudiante à 42 Luxembourg, avec une expérience en design graphique, je cherche un stage dans les applications web et les jeux à partir de janvier 2027.</p>
+    <p class="acts"><a class="btn" id="ride" href="#debait">Descendre</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
+  </div>
+  <div class="legs"></div>
+  <img class="px cat" src="img/px/cat.png" width="60" height="46" alt="">
+</header>
+
+<section class="floor cinema" id="debait">
+<b class="no pix" aria-hidden="true">5</b>
+<div class="slab"></div>
+<div class="in">
+  <div class="top">
+    <h2><img class="logo" src="img/debait-logo.svg" alt="debait"></h2>
+    <p class="lead">Un débat avec l’IA en plein milieu, jusque dans son nom (« AI », en anglais). Posez une question, choisissez qui s’assoit à la table et regardez les personnages en débattre en direct. Ils doivent citer leurs sources, et le modérateur vérifie les faits.</p>
+  </div>
+  <div class="show">
+    <div>
+      <div class="screen">
+        <video id="film" class="loop" src="video/debait-live.mp4" poster="img/debait-live.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Capture vidéo de debait, sans son"></video>
+        <img id="still" src="img/debait-stage.webp" width="1280" height="720" loading="lazy" hidden alt="La scène du débat : un chat modérateur ouvre la discussion, entouré de Socrate, Nietzsche et Ada">
+      </div>
+      <div class="remote" role="group" aria-label="Ce que montre l’écran">
+        <button type="button" aria-pressed="true" data-film="live" data-cap="Deux personnages se répondent. Leurs sources apparaissent dans le texte pendant qu’ils parlent.">Le débat</button>
+        <button type="button" aria-pressed="false" data-film="ask" data-cap="Écrivez une question, réglez la durée, choisissez les participants, et c’est parti.">Le lancer</button>
+        <button type="button" aria-pressed="false" data-film="" data-cap="La scène. Un chat veille à l’ordre, et vous pouvez aussi demander la parole.">La scène</button>
+      </div>
+      <p class="cap" id="cap" aria-live="polite">Deux personnages se répondent. Leurs sources apparaissent dans le texte pendant qu’ils parlent.</p>
+    </div>
+    <figure class="sheet"><img src="img/debait-mobile.webp" width="432" height="880" loading="lazy" alt="La page d’accueil de debait sur un téléphone"></figure>
+  </div>
+</div>
+<div class="crowd" aria-hidden="true"></div>
+<div class="aisle"><div class="in">
+  <div class="programme">
+    <div><h3>Au programme ce soir</h3><p style="margin-top:14px">Projet final à 42, réalisé par une équipe de cinq et validé avec bonus en décembre 2026. Une version publique arrive bientôt.</p></div>
+    <dl class="cast">
+      <div><dt>L’interface</dt><dd>J’ai dirigé le front-end : la scène du débat en direct, les profils, les pages de la communauté et les thèmes animés. Un design system de 15 composants réutilisables leur donne à tous le même style.</dd></div>
+      <div><dt>En coulisses</dt><dd>J’ai suivi certaines fonctionnalités jusqu’à la base de données : les demandes d’amis, les messages privés et une recherche avec filtres, tri et pagination.</dd></div>
+      <div><dt>Sécurité</dt><dd>Les requêtes à l’IA sont limitées, le site fonctionne en HTTPS, et des tests automatisés tournent sur trois moteurs de navigateur et sur un écran mobile.</dd></div>
+      <div><dt>Réalisé avec</dt><dd>Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, Docker.</dd></div>
+    </dl>
+  </div>
+</div></div>
+</section>
+
+<section class="floor game" id="int">
+<b class="no pix" aria-hidden="true">4</b>
+<div class="slab"></div>
+<div class="hall"><div class="in">
+  <div class="neon"><h2>INT++;</h2><p class="lead">Un jeu narratif sur une école de code qui cache un secret. On l’explore, on se fait des amis, on fait des choix qu’il faut ensuite assumer, et on apprend en chemin à écrire du vrai C.</p>
+    <p class="acts"><a class="btn" href="play/">Jouer au premier chapitre</a><span>Dans le navigateur, environ 15 minutes, en anglais. Un clavier est nécessaire.</span></p></div>
+  <div class="tv">
+    <figure class="frame film"><video src="video/int-trailer.mp4" poster="img/game-video.webp" width="1152" height="648" controls playsinline preload="none" aria-label="Bande-annonce d’INT++, 42 secondes en musique et sans paroles : l’écran titre, une promenade dans l’école, une discussion avec Georges du service informatique, un exercice de C qui passe son test, deux mini-jeux, la ville, le parc, la bibliothèque et une nuit de neige"></video><figcaption>42 secondes d’INT++, avec sa propre musique</figcaption></figure>
+    <figure class="frame wood"><img src="img/hero.webp" width="1500" height="1026" loading="lazy" alt="Mon illustration de titre pour INT++ : une fille avec un canard jaune sur la tête et un t-shirt noir uni, devant un mur de code binaire"><figcaption>Mon illustration de titre pour le jeu</figcaption></figure>
+  </div>
+  <div class="talk"><img class="px" src="img/px/p-mouli.png" width="312" height="368" alt="Mouli, une fille avec un chapeau canard jaune">
+    <div class="box"><h3 class="who">Mouli</h3>
+      <p>Salut, moi c’est Mouli. Oui, c’est bien un canard que j’ai sur la tête.</p>
+      <p>Les programmeurs gardent un canard en plastique à côté du clavier. Quand quelque chose ne marche pas, ils lui expliquent leur code, ligne par ligne, et quelque part au milieu d’une phrase, ils trouvent l’erreur tout seuls. Le canard, lui, ne dit jamais un mot.</p>
+      <p>Donc ce n’est pas un chapeau. C’est un outil de débogage.</p></div></div>
+  <div class="board"><h3>Un nom, quatre sens</h3>
+    <dl>
+      <div><dt>int</dt><dd><b>En C, un nombre entier.</b> C’est aussi le mot à l’entrée : tout programme de débutant commence par <code>int main(void)</code>.</dd></div>
+      <div><dt lang="lb">Int</dt><dd><b>En luxembourgeois, un canard.</b> Le jeu se passe au Luxembourg, et le canard est sur la tête de Mouli.</dd></div>
+      <div><dt>INT</dt><dd><b>Dans les jeux de rôle, l’intelligence.</b> C’est le chiffre qui augmente sur la fiche de personnage quand on apprend.</dd></div>
+      <div><dt>++</dt><dd><b>En C, « ajouter un ».</b> Pas un grand bond, juste un pas de plus qu’hier.</dd></div>
+    </dl>
+    <p class="sum">Le tout ensemble : un peu plus intelligent chaque jour, avec l’aide d’un canard.</p>
+  </div>
+  <div class="views">
+    <figure class="frame"><img src="img/game-town.webp" width="1280" height="720" loading="lazy" alt="Ville en pixel art vue du dessus : une école en briques rouges avec une tour ronde, une bibliothèque, un large escalier, des arbres et d’anciens hauts-fourneaux tout en haut"><figcaption>La ville autour de l’école. Les anciens hauts-fourneaux sont tout en haut</figcaption></figure>
+    <figure class="frame wood"><img src="img/game-class.webp" width="1024" height="576" loading="lazy" alt="Hall d’école en pixel art avec une enseigne au néon universe_IT, des casiers, des bancs, des fontaines à eau sous un tableau de grande vague avec un canard en plastique, une fille au chapeau canard, un facteur, un chat et d’autres étudiants"><figcaption>Le hall d’entrée. Ici, chacun a ses habitudes et quelque chose à raconter</figcaption></figure>
+  </div>
+  <div class="talk r"><img class="px" src="img/px/p-georges.png" width="208" height="368" alt="Georges, un homme aux cheveux gris et à la moustache, dont la chemise porte une invite de terminal">
+    <div class="box"><h3 class="who">Georges (informatique)</h3>
+      <p>Vous connaissez cette ville si vous connaissez Belval, dans le sud du Luxembourg. On y fabriquait de l’acier. Aujourd’hui, on étudie et on travaille entre les hauts-fourneaux, et ils sont toujours debout.</p>
+      <p>Tout le jeu tient dans cette image : le vieil acier dehors, le néon et le code dedans. Nos étudiants passent devant tous les jours. Une quête demande qui travaillait là avant eux.</p></div></div>
+  <div class="merch">
+    <div class="flag"><img src="img/logo-uit.svg" width="400" height="400" alt="Logo : les lettres u, _, I et T dans un carré"></div>
+    <div class="flag" style="background:#1b1420"><img src="img/logo-power.svg" width="400" height="400" alt="Logo : un bouton marche avec IT à l’intérieur, et un petit canard jaune à la place du trait"></div>
+    <figure><img src="img/game-shirts.webp" width="984" height="272" loading="lazy" alt="Sept étudiants en pixel art côte à côte, avec des t-shirts et un sweat à capuche vert portant les deux logos"><figcaption>Les deux logos de l’école : son nom court, u_IT, et un bouton marche dont le trait est un canard.</figcaption></figure>
+  </div>
+  <div class="names">
+    <div><h3>universe<em>_IT</em></h3><p>Le nom de l’école contient trois mots anglais : university, universe et IT, l’informatique. Le tiret bas est là parce que les programmeurs ne peuvent pas mettre d’espace dans un nom.</p>
+      <p>Son slogan est « for human_IT » : la technologie, mais pour les gens. Ensuite, la blague a pris de l’ampleur. La carte d’étudiant est une ident_IT, et tous les badges du jeu se terminent de la même façon.</p></div>
+    <ul>
+      <li><b>Curios_IT</b> Trouver cinq canards en plastique</li>
+      <li><b>Affin_IT</b> Caresser le chat dix fois</li>
+      <li><b>Humil_IT</b> Présenter ses excuses à quelqu’un</li>
+      <li><b>Obscur_IT</b> Être encore à l’école après la tombée de la nuit</li>
+      <li><b>Prosper_IT</b> Économiser 404 euros</li>
+      <li><b>Matur_IT</b> Réussir les quatre examens</li>
+    </ul>
+  </div>
+  <div class="hunt">
+    <div class="note"><h3>Une chasse aux bugs tirée du jeu</h3><p>Dans cette école, les étudiants relisent le code des autres. Chacune de ces fonctions contient une ligne fausse. Le texte orange dit ce qui ne va pas. Saurez-vous trouver pourquoi ?</p><p class="score" id="score" aria-live="polite"></p></div>
+    <div class="term"><p class="sym" id="symptom"></p><ol id="code"></ol><p class="ans" id="answer" aria-live="polite"></p><button class="btn" id="next" type="button" hidden>Bug suivant</button><noscript>Ce mini-jeu a besoin de JavaScript.</noscript></div>
+  </div>
+  <div class="views">
+    <div class="quests"><h3>Ce que contient le jeu</h3><ul>
+      <li><b>Pour jouer</b><p>Des quêtes où vos choix comptent, plusieurs fins, des mini-jeux, des objets cachés à collectionner et des examens qui ouvrent le rang suivant.</p></li>
+      <li><b>Pour apprendre</b><p>Onze petits projets mènent d’un premier printf aux pointeurs et à la récursivité. Si vous codez déjà, il y a un mode défi.</p></li>
+      <li><b>Son histoire</b><p>Tout a commencé dans une petite équipe de game jam, et cette première version a été choisie pour être présentée au salon LGX à Luxexpo. Depuis, je continue seule : histoire, dessins, design et code, avec Claude comme assistant de programmation.</p></li>
+    </ul></div>
+    <figure class="frame"><img src="img/game-lesson.webp" width="1152" height="586" loading="lazy" alt="Une leçon de code : la consigne à gauche, un éditeur C avec des boutons de test et d’aide à droite"><figcaption>Une leçon : on écrit du C, on l’exécute, et un chat donne des indices. Réalisé avec Godot et GDScript, encore en développement.</figcaption></figure>
+  </div>
+</div><div class="people" aria-hidden="true"><img class="px" src="img/px/ottilie.png" width="60" height="126" alt=""><img class="px" src="img/px/vending.png" width="48" height="78" alt=""><img class="px" src="img/px/felix.png" width="54" height="126" alt=""><img class="px" src="img/px/noor.png" width="52" height="126" alt=""><img class="px" src="img/px/jukebox.png" width="56" height="96" alt=""><img class="px" src="img/px/ella.png" width="56" height="136" alt=""><img class="px" src="img/px/plant.png" width="28" height="52" alt=""></div></div>
+<div class="ground"></div>
+</section>
+
+<section class="floor lab" id="school">
+<b class="no pix" aria-hidden="true">3</b>
+<div class="slab"></div>
+<div class="in">
+  <div><h2>Ce que j’ai créé à 42</h2><p class="lead" style="margin-top:16px">42 est une école de code sans professeurs et sans cours. On reçoit un projet, ses règles et une salle pleine d’autres étudiants. Le reste, on le découvre ensemble.</p>
+    <ul class="boards">
+      <li><h3>Entre étudiants</h3><p>Les étudiants apprennent les uns des autres, et ils s’évaluent aussi entre eux. Quand mon projet est prêt, d’autres étudiants s’assoient à côté de moi. Ils lisent mon code, essaient de le casser et me demandent pourquoi je l’ai écrit ainsi.</p><p>Si je ne sais pas l’expliquer, il n’est pas validé. Un autre jour, c’est moi qui m’assois à leur place pour évaluer le projet de quelqu’un d’autre.</p><p>La personne à côté de moi change sans cesse, et cela m’a appris autant que le code : expliquer mon travail avec des mots simples, accepter la critique sans la prendre pour moi, et signaler une erreur d’une façon qui donne envie de la corriger.</p></li>
+      <li><h3>Tout à partir de zéro</h3><p>La plupart des projets prennent un outil que les programmeurs utilisent tous les jours et demandent d’écrire le sien : un serveur web, une ligne de commande, et même les fonctions de base du C.</p><p>La version toute faite est interdite. C’est comme ça qu’on apprend ce qui se passe à l’intérieur.</p></li>
+    </ul></div>
+  <article class="wide" id="webserv">
+    <h3>webserv</h3>
+      <p class="task"><b>La consigne</b> Écrire son propre serveur web. NGINX et les autres ne servent qu’à comparer.</p>
+    <p>Un serveur web, c’est le programme à l’autre bout quand vous ouvrez une page. Le mien lit un fichier de configuration, sert des sites, reçoit des fichiers et exécute des scripts Python et PHP. Suivez une requête à travers lui :</p>
+    <div class="belt"><div class="road" aria-hidden="true"><img class="px" src="img/px/duck.png" width="122" height="90" alt=""></div>
+      <ol>
+        <li><span class="rk"><img class="px" src="img/px/panel.png" width="114" height="50" alt=""></span><b>Écouter</b><p>Une seule boucle surveille toutes les connexions avec epoll, donc un visiteur lent ne bloque jamais les autres.</p></li>
+        <li><span class="rk"><img class="px" src="img/px/rack2.png" width="56" height="96" alt=""></span><b>Lire</b><p>Les requêtes arrivent en morceaux. Ils restent dans un tampon jusqu’au dernier octet.</p></li>
+        <li><span class="rk"><img class="px" src="img/px/desk-blue.png" width="128" height="56" alt=""></span><b>Choisir</b><p>Le bon site et la bonne route sont choisis, avec leurs propres limites, méthodes et redirections.</p></li>
+        <li><span class="rk"><img class="px" src="img/px/desk-orange.png" width="128" height="56" alt=""></span><b>Servir</b><p>Un fichier, le contenu d’un dossier, une page d’erreur, ou le résultat d’un script qui a cinq secondes pour finir.</p></li>
+      </ol></div>
+    <p class="tag">C++98, epoll, sockets POSIX. À trois, 2026 : je me suis chargée de la couche réseau. Il reconnaît aussi les visiteurs grâce aux cookies et aux sessions, et refuse les chemins qui essaient de sortir du dossier du site.</p>
+  </article>
+  <article class="work" id="cub3d">
+    <div class="maze"><canvas id="maze" width="640" height="360" tabindex="0" role="img" aria-label="Un petit labyrinthe en 3D dans les salles de l’école de mon jeu, avec des portes coulissantes, un chat et des canards en plastique géants. Utilisez les flèches du clavier ou les boutons ci-dessous pour marcher."></canvas>
+      <div class="pad"><button type="button" data-k="ArrowLeft" aria-label="Tourner à gauche">&lt;</button><button type="button" data-k="ArrowUp" aria-label="Avancer">^</button><button type="button" data-k="ArrowDown" aria-label="Reculer">v</button><button type="button" data-k="ArrowRight" aria-label="Tourner à droite">&gt;</button><span id="mazeHint" role="status">Promenez-vous avec les boutons, ou cliquez sur le labyrinthe et utilisez les flèches du clavier. L’un des murs n’est pas réel.</span></div></div>
+    <div><h3>cub3D</h3>
+      <p class="task"><b>La consigne</b> Afficher un monde en 3D avec seulement une petite bibliothèque qui ouvre une fenêtre et la remplit de pixels.</p>
+      <p>Un labyrinthe en 3D sans moteur de jeu. La carte est plate, un simple fichier texte de uns et de zéros. Pour chacune des 1920 colonnes de l’écran, un rayon la traverse jusqu’à toucher un mur. Les murs proches sont dessinés hauts, les murs lointains petits, et l’œil fait le reste.</p>
+      <p>Le labyrinthe ici est une petite copie web, habillée avec les dessins de mon jeu INT++. Les portes coulissent, la carte est ronde, et les canards en plastique vous suivent quand vous approchez.</p>
+      <p>L’original est écrit en C. Il a les mêmes portes coulissantes et la même carte ronde, d’autres personnages qui vous suivent, et vos deux mains à l’écran.</p>
+      <p class="tag">C, MiniLibX. À deux, 2025, avec bonus : j’ai écrit la vue 3D, les déplacements et les extras. Mon binôme a écrit la vérification des cartes.</p></div>
+  </article>
+  <article class="work flip" id="minishell">
+    <div><h3>minishell</h3>
+      <p class="task"><b>La consigne</b> Écrire sa propre ligne de commande, la fenêtre noire où tapent les programmeurs.</p>
+      <p>Une petite version de bash. On tape une commande, et le shell la découpe en mots, respecte les guillemets, remplace les variables et lance les programmes. Les pipes relient un programme au suivant, et les redirections envoient le texte dans un fichier ou le lisent depuis un fichier.</p>
+      <p>Il a ses propres <code>cd</code>, <code>echo</code>, <code>env</code>, <code>export</code>, <code>unset</code>, <code>pwd</code> et <code>exit</code>. Il a aussi <code>nya</code>, qui n’était pas dans la consigne. Essayez-le dans cette copie web.</p>
+      <p class="tag">C, readline, processus Unix. À deux, 2025. Parmi mes parties : les commandes intégrées, les signaux et les redirections.</p></div>
+    <div class="term shell" id="shell"><output id="out" for="cmd">minishell, copie web. Tapez "help" pour voir ce qu’il connaît.
+</output><label><span id="ps">~ $</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tapez une commande"></label></div>
+  </article>
+  <article class="work" id="inception">
+    <ol class="stack"><li><b>NGINX</b> la seule entrée, en HTTPS</li><li><b>WordPress</b> démarre quand la base de données est prête</li><li><b>MariaDB</b> ses données restent sur le disque</li><li><b>Bonus</b> un petit site statique</li></ol>
+    <div><h3>Inception</h3>
+      <p class="task"><b>La consigne</b> Mettre en place un site complet à partir de systèmes Debian nus. Les images toutes faites sont interdites.</p>
+      <p>Un site web et tout ce qu’il y a derrière, dans quatre conteneurs que j’ai configurés un par un. NGINX est la seule porte vers le site WordPress, en HTTPS avec TLS 1.2 ou 1.3.</p>
+      <p>Ils s’attendent les uns les autres : WordPress démarre quand la base de données se déclare prête, et NGINX quand WordPress l’est. On reconstruit les conteneurs, et les données sont toujours là.</p>
+      <p class="tag">Docker Compose, NGINX, WordPress, MariaDB. Seule, 2026.</p></div>
+  </article>
+  <div class="wide"><h3>Dans les casiers</h3>
+    <ul class="lockers">
+      <li><h3>Modules C++</h3><p>Dix séries d’exercices, des premières classes aux templates et aux conteneurs standard, avec une calculatrice en notation polonaise inverse.</p><i>C++98</i></li>
+      <li><h3>Philosophers</h3><p>Chaque philosophe est un thread et chaque fourchette un verrou. Tout le monde doit manger à temps, et personne ne peut prendre une fourchette déjà prise.</p><i>C, threads</i></li>
+      <li><h3>push_swap</h3><p>Trie des nombres avec deux piles et très peu de mouvements autorisés. Il calcule toujours le prochain coup le moins cher.</p><i>C</i></li>
+      <li><h3>so_long</h3><p>Un petit jeu de tuiles en 2D avec un ennemi, et une vérification qui refuse les cartes invalides.</p><i>C, MiniLibX</i></li>
+      <li><h3>minitalk</h3><p>Deux programmes qui discutent avec seulement deux signaux : chaque lettre devient huit zéros et uns, tous confirmés un par un.</p><i>C, signaux</i></li>
+      <li><h3>libft</h3><p>Le premier projet : réécrire les fonctions de base du C, puis printf et un lecteur de lignes. Mes projets C suivants reposent dessus.</p><i>C</i></li>
+    </ul></div>
+</div>
+<div class="people" aria-hidden="true"><img class="px" src="img/px/ava.png" width="70" height="116" alt=""><img class="px" src="img/px/bean.png" width="90" height="70" alt=""><img class="px" src="img/px/theo.png" width="56" height="126" alt=""><img class="px" src="img/px/cooler.png" width="34" height="50" alt=""><img class="px" src="img/px/bean-o.png" width="90" height="70" alt=""><img class="px" src="img/px/jamal.png" width="54" height="132" alt=""><img class="px" src="img/px/rack.png" width="56" height="92" alt=""></div>
+<div class="ground"></div>
+</section>
+
+<section class="floor desk" id="about">
+<b class="no pix" aria-hidden="true">0</b>
+<div class="slab"></div>
+<div class="in">
+  <div class="badge"><h2>ident<em>_IT</em></h2>
+    <div class="card"><img src="img/ident-portrait.webp" width="600" height="800" loading="lazy" alt="Portrait de Melisa">
+      <div><p class="lead">J’ai étudié la culture et la littérature américaines, travaillé comme graphiste, puis je suis passée au code. C’est pourquoi trois choses comptent autant pour moi : comment une chose fonctionne, à quoi elle ressemble et quelle histoire elle raconte.</p>
+      <p>J’habite en France, près de la frontière luxembourgeoise. J’ai terminé le tronc commun de 42 en décembre 2026 avec 25 projets validés, dont 9 avec bonus.</p></div>
+      <dl><div><dt>Langues</dt><dd>Turc (langue maternelle), anglais (C2), français (B1), japonais (N5)</dd></div>
+        <div><dt>Outils de design</dt><dd>Figma, Photoshop, Illustrator, InDesign</dd></div>
+        <div><dt>Études</dt><dd>42 Luxembourg, depuis 2024<br>B.A. Culture et littérature américaines, université Dokuz Eylül, Izmir</dd></div>
+        <div><dt>Certificats</dt><dd>Développeuse full stack Java et React, Istanbul Kodluyor<br>12 cours au Digital Learning Hub Luxembourg, la plupart en sécurité</dd></div></dl></div>
+    <div class="bars" aria-hidden="true"></div></div>
+</div>
+<div class="people"><img class="px" src="img/px/shelf.png" width="64" height="96" alt=""><img class="px" src="img/px/oakley.png" width="48" height="136" alt=""><img class="px" src="img/px/armchair.png" width="56" height="60" alt=""><img class="px" src="img/px/tree.png" width="32" height="60" alt=""><div class="parked"><img class="px" src="img/px/car.png" width="112" height="60" alt=""><p class="small" style="padding-bottom:6px">Garée dehors : <b>Rent a Car</b>, une application full stack de location de voitures<br>réalisée en 2023 – 2024, avec React, Java et PostgreSQL.</p></div></div>
+<div class="ground"></div>
+</section>
+
+<section class="floor cave" id="jam">
+<b class="no pix" aria-hidden="true">-1</b>
+<div class="in">
+  <div class="boss"><div><h2>Dice Crawler</h2>
+      <p class="lead">Un dungeon crawler dont le héros rampe vraiment : un scarabée chevalier se bat dans une grotte pleine d’insectes, un lancer de dé à la fois.</p>
+      <p>Créé en équipe pour la 42 GameJam 2026. Il a terminé troisième et a été choisi pour être présenté au salon LGX à Luxexpo.</p>
+      <p>J’étais du côté des graphismes. Le scarabée en armure, notre personnage principal, et l’illustration de couverture sont de moi. Pour le reste des dessins, nous nous sommes partagé le travail à deux, entre amis.</p></div>
+    <img src="img/jam-knight.webp" width="640" height="815" loading="lazy" alt="Mon illustration : un scarabée en armure dorée assis, bras croisés, sur un dé sombre géant"></div>
+  <div class="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V25H75V62H40V82H82V100" fill="none" stroke="#f0cf4a" stroke-width="8" vector-effect="non-scaling-stroke"/></svg>
+    <figure><img src="img/jam-map.webp" width="1200" height="670" loading="lazy" alt="Une carte de grotte avec une ligne jaune qui traverse quatre salles de combat rouges allumées ; les salles encore fermées sont grises"><figcaption>La carte, avec le chemin déjà parcouru allumé</figcaption></figure>
+    <figure><img src="img/jam-dice.webp" width="1200" height="670" loading="lazy" alt="Le chevalier face à un papillon bleu. En bas, deux boutons, Loaded Dice et Steady Dice, le second allumé en orange"><figcaption>Le choix du dé contre le papillon</figcaption></figure>
+    <figure><img src="img/jam-swing.webp" width="1200" height="670" loading="lazy" alt="Le chevalier frappe avec un fléau un scarabée noir à cornes posé sur une boule sculptée ; le dé entre eux affiche 3"><figcaption>Le dé affiche trois, et le chevalier attaque</figcaption></figure>
+    <figure><img src="img/jam-boss.webp" width="1200" height="670" loading="lazy" alt="Un combat sur la paroi sombre d’une grotte : le scarabée doré fait tourner un fléau, un dé rouge affiche 2, et une énorme araignée orange attend dans sa toile"><figcaption>Le boss du dernier étage</figcaption></figure></div>
+  <ul class="rules">
+    <li><span class="die" aria-hidden="true"><s></s><s></s><s></s><s></s><i></i><s></s><s></s><s></s><s></s></span><div><h3>Chaque tour est un pari</h3><p>On choisit un sort et un dé, puis on lance. Douze dés faussent les chances : l’un frappe plus fort quand il vous reste peu de vie, un autre double ses dégâts quand on répète un nombre.</p></div></li>
+    <li><span class="die" aria-hidden="true"><s></s><s></s><i></i><s></s><s></s><s></s><i></i><s></s><s></s></span><div><h3>Une nouvelle grotte à chaque fois</h3><p>La carte s’étend depuis le centre et change à chaque partie. Combats, repos et surprises mènent au boss du dernier étage.</p></div></li>
+    <li><span class="die" aria-hidden="true"><s></s><s></s><i></i><s></s><i></i><s></s><i></i><s></s><s></s></span><div><h3>L’équipe</h3><p>Des programmeurs et des artistes sur un même projet Unity en C#, avec une date limite. Mes dessins devaient être prêts à intégrer dans le jeu, jusqu’à chaque image de l’attaque.</p></div></li>
+  </ul>
+</div>
+</section>
+<footer class="lake" id="contact"><div class="water">
+  <img class="px float" src="img/px/duck-orbit.png" width="258" height="180" alt="Un canard jaune qui flotte dans un anneau vert, l’emblème de l’école de mon jeu">
+  <h2>Les canards en plastique ne répondent jamais.<br>Moi, si.</h2>
+  <p class="mail"><a href="mailto:melisaselinmusellim@gmail.com">melisaselinmusellim<wbr>@gmail.com</a></p>
+  <p><a class="btn" href="https://github.com/melselin">GitHub</a> <a class="btn b" href="https://www.linkedin.com/in/melisa-selin-welfringer">LinkedIn</a> <a class="btn b" href="#roof">Remonter sur le toit</a></p>
+</div></footer>
+</main>
+<script src="bughunt.js?v=2"></script>
+<script src="tower.js?v=14"></script>
+</body>
+</html>

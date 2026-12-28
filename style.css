@@ -74,6 +74,7 @@ main{position:relative}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 18px 0;background:var(--duck);color:var(--ink);font:400 20px/1 "Mouli Pixel",monospace;text-decoration:none;border:0;box-shadow:inset 0 -6px #d99a00}
 .btn:hover{background:#fff;box-shadow:inset 0 -6px #b9b9c4}.btn.b{background:#5a6b86;color:#fff;box-shadow:inset 0 -6px #3a4860}.btn.b:hover{background:#7488a8}
 .legs{position:relative;height:88px;margin:0 calc(var(--gut) + 40px);width:min(560px,70%);border:solid #4a3f52;border-width:0 12px;background:linear-gradient(to top right,transparent 48%,#4a3f52 48% 52%,transparent 52%),linear-gradient(to top left,transparent 48%,#4a3f52 48% 52%,transparent 52%)}
+.roof .lang{position:absolute;z-index:2;top:20px;right:var(--gut)}
 .roof .cat{position:absolute;bottom:0;right:28%}
 
 /* 5: the debate, as a cinema */
