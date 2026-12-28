@@ -30,6 +30,7 @@
 .room .task{display:block;max-width:60ch;line-height:1.55}
 .room .task b{display:block;margin-bottom:2px}
 .room .tag{background:#00000040;max-width:none}
+.code{margin-top:10px}.code a{display:inline-block;padding:6px 0}
 
 .demo{background:#0c1018;border:12px solid #4a5468;max-width:680px}
 .demo canvas{width:100%;height:auto}

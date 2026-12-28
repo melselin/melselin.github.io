@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="42.css?v=1">
+<link rel="stylesheet" href="42.css?v=2">
 </head>
 <body class="files">
 <a class="skip" href="#web">Skip to the projects</a>
@@ -62,7 +62,7 @@
   </article>
 
   <article id="webserv">
-    <header><h3>webserv</h3><p>September 2026<br>Team of three</p><p class="plus">With bonus</p></header>
+    <header><h3>webserv</h3><p>September 2026<br>Team of three</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/web/webserv" aria-label="Code of webserv on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Write a web server in C++ that a real browser can use.</p>
       <p>One loop serves everybody. It asks the system, through epoll, which connections are ready, does a small piece of work for each, and never waits for a single visitor. Requests can arrive in pieces, and long answers leave in pieces too.</p>
@@ -77,7 +77,7 @@
   </article>
 
   <article id="inception">
-    <header><h3>Inception</h3><p>June 2026<br>On my own</p><p class="plus">With bonus</p></header>
+    <header><h3>Inception</h3><p>June 2026<br>On my own</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/web/inception" aria-label="Code of Inception on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Set up a WordPress site and everything it needs, in containers built from bare Debian.</p>
       <p>NGINX, WordPress and the MariaDB database each live in their own container, on a private network. Only NGINX can be reached from outside, over HTTPS with TLS 1.2 or 1.3.</p>
@@ -103,7 +103,7 @@
   <h2>Games</h2>
 
   <article id="cub3d">
-    <header><h3>cub3D</h3><p>September 2025<br>Team of two</p><p class="plus">With bonus</p></header>
+    <header><h3>cub3D</h3><p>September 2025<br>Team of two</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/games/cub3d" aria-label="Code of cub3D on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Show a maze in 3D, the way the first shooters of the 90s did.</p>
       <p>There is no 3D model anywhere, only a flat map in a text file. For each of the 1920 columns of the screen, a ray crosses the map square by square until it hits a wall. The distance decides how tall that column is drawn.</p>
@@ -121,7 +121,7 @@
   </article>
 
   <article id="solong">
-    <header><h3>so_long</h3><p>March 2025<br>On my own</p><p class="plus">With bonus</p></header>
+    <header><h3>so_long</h3><p>March 2025<br>On my own</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/games/so_long" aria-label="Code of so_long on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Make a small 2D game: collect everything, then find the exit.</p>
       <p>The levels are text files, one letter for each tile. Before the game opens, it checks the map: closed walls, one player, one exit, no unknown letters. Then it floods the map from the player's position, like water, to make sure the exit and every object can be reached. I kept a folder of thirteen broken maps to test this.</p>
@@ -136,7 +136,7 @@
   <h2>Inside the system</h2>
 
   <article id="minishell">
-    <header><h3>minishell</h3><p>June 2025<br>Team of two</p></header>
+    <header><h3>minishell</h3><p>June 2025<br>Team of two</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/minishell" aria-label="Code of minishell on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Write a command line that behaves like bash.</p>
       <p>The shell reads a line and cuts it into pieces: commands, words, quotes, pipes, arrows. It replaces the variables, then starts each program in a process of its own and connects them, so that the output of one becomes the input of the next.</p>
@@ -152,7 +152,7 @@
   </article>
 
   <article id="philosophers">
-    <header><h3>Philosophers</h3><p>May 2025<br>On my own</p></header>
+    <header><h3>Philosophers</h3><p>May 2025<br>On my own</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/philosophers" aria-label="Code of Philosophers on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Philosophers sit around a table. To eat, each one needs two forks, but there are only as many forks as philosophers. Nobody may starve.</p>
       <p>It is a classic puzzle about programs that do several things at once. In mine, every philosopher is a thread and every fork a lock. If all of them reached for a fork at the same moment, everybody would hold one and wait forever, so every second philosopher starts a little later. One more thread watches the clock and notices when somebody has waited too long.</p>
@@ -164,7 +164,7 @@
   </article>
 
   <article id="minitalk">
-    <header><h3>minitalk</h3><p>February 2025<br>On my own</p><p class="plus">With bonus</p></header>
+    <header><h3>minitalk</h3><p>February 2025<br>On my own</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/minitalk" aria-label="Code of minitalk on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Send a text from one program to another, using only two signals.</p>
       <p>A signal carries no message. It is more like a tap on the shoulder, and there are only two kinds of tap to use. So one means 0, the other means 1, and eight of them make a letter.</p>
@@ -190,7 +190,7 @@
   <h2>First steps in C</h2>
 
   <article id="pushswap">
-    <header><h3>push_swap</h3><p>March 2025<br>On my own</p></header>
+    <header><h3>push_swap</h3><p>March 2025<br>On my own</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/push_swap" aria-label="Code of push_swap on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Sort numbers with two stacks and eleven allowed moves, in as few moves as possible.</p>
       <p>You can only swap the two top numbers, push one to the other stack, or turn a stack around. My program moves everything to the second stack except three numbers, which are easy to sort. Then it brings the others back. Before every step it works out, for each number, how many turns it would take to put it in the right place, and picks the cheapest one. When both stacks have to turn the same way, it turns them together and saves a move.</p>
@@ -201,7 +201,7 @@
   </article>
 
   <article id="gnl">
-    <header><h3>get_next_line</h3><p>December 2024<br>On my own</p><p class="plus">With bonus</p></header>
+    <header><h3>get_next_line</h3><p>December 2024<br>On my own</p><p class="plus">With bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/get_next_line" aria-label="Code of get_next_line on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Write a function that returns one line of a file each time you call it.</p>
       <p>A file is read in blocks, and a block hardly ever ends where a line does. The function has to give back exactly one line and remember the rest for the next call.</p>
@@ -212,7 +212,7 @@
   </article>
 
   <article id="printf">
-    <header><h3>ft_printf</h3><p>December 2024<br>On my own</p></header>
+    <header><h3>ft_printf</h3><p>December 2024<br>On my own</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/ft_printf" aria-label="Code of ft_printf on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Rewrite printf, the function C uses to print text.</p>
       <p>printf accepts any number of values. It walks through the text, and at every % it takes the next value and prints it in the requested form. Mine handles letters, text, whole numbers, hexadecimal numbers and memory addresses.</p>
@@ -221,7 +221,7 @@
   </article>
 
   <article id="libft">
-    <header><h3>Libft</h3><p>November 2024<br>On my own</p></header>
+    <header><h3>Libft</h3><p>November 2024<br>On my own</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/libft" aria-label="Code of Libft on GitHub">Code on GitHub</a></p></header>
     <div>
       <p class="task"><b>The task</b> Build your own toolbox: the basic functions of C, written again from zero.</p>
       <p>34 functions that measure, copy, compare, search and cut text, turn text into numbers and back, and manage memory. printf and get_next_line moved in later, and most of my other C projects use this library.</p>
@@ -234,16 +234,16 @@
   <h2>C++</h2>
   <p class="lead">Ten modules of short exercises, from July 2025 to September 2026, all in C++98. Each one is about one idea of object-oriented programming.</p>
   <ol class="mods" start="0">
-    <li><b>00</b><div><h3>Classes</h3><p>A phone book that keeps eight contacts and replaces the oldest one.</p></div></li>
-    <li><b>01</b><div><h3>Memory and references</h3><p>Hordes of zombies, and Harl, a customer who complains at four levels.</p></div></li>
-    <li><b>02</b><div><h3>Operators</h3><p>A number type of my own, with a fixed number of digits after the point, that can be added, compared and multiplied.</p></div></li>
-    <li><b>03</b><div><h3>Inheritance</h3><p>A family of small robots. The last one inherits from two parents at once.</p></div></li>
-    <li><b>04</b><div><h3>Polymorphism</h3><p>Cats and dogs that make the right sound, each with a brain that has to be copied properly.</p></div></li>
-    <li><b>05</b><div><h3>Exceptions</h3><p>An office of bureaucrats who may only sign the forms their rank allows, and an intern who fills them in.</p></div></li>
-    <li><b>06</b><div><h3>Conversions</h3><p>One text turned into a letter, a whole number and a decimal, and objects that have to be recognised at run time.</p></div></li>
-    <li><b>07</b><div><h3>Templates</h3><p>Functions and an array that work with any type.</p></div></li>
-    <li><b>08</b><div><h3>Containers and iterators</h3><p>A stack you can walk through, and a class that finds the shortest and longest distance between numbers.</p></div></li>
-    <li><b>09</b><div><h3>Choosing a container</h3><p>Bitcoin prices by date, a calculator for reverse Polish notation, and a merge-insertion sort that runs on two containers.</p></div></li>
+    <li><b>00</b><div><h3>Classes</h3><p>A phone book that keeps eight contacts and replaces the oldest one.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp00" aria-label="Code of module 00 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>01</b><div><h3>Memory and references</h3><p>Hordes of zombies, and Harl, a customer who complains at four levels.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp01" aria-label="Code of module 01 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>02</b><div><h3>Operators</h3><p>A number type of my own, with a fixed number of digits after the point, that can be added, compared and multiplied.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp02" aria-label="Code of module 02 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>03</b><div><h3>Inheritance</h3><p>A family of small robots. The last one inherits from two parents at once.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp03" aria-label="Code of module 03 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>04</b><div><h3>Polymorphism</h3><p>Cats and dogs that make the right sound, each with a brain that has to be copied properly.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp04" aria-label="Code of module 04 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>05</b><div><h3>Exceptions</h3><p>An office of bureaucrats who may only sign the forms their rank allows, and an intern who fills them in.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp05" aria-label="Code of module 05 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>06</b><div><h3>Conversions</h3><p>One text turned into a letter, a whole number and a decimal, and objects that have to be recognised at run time.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp06" aria-label="Code of module 06 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>07</b><div><h3>Templates</h3><p>Functions and an array that work with any type.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp07" aria-label="Code of module 07 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>08</b><div><h3>Containers and iterators</h3><p>A stack you can walk through, and a class that finds the shortest and longest distance between numbers.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp08" aria-label="Code of module 08 on GitHub">Code on GitHub</a></p></div></li>
+    <li><b>09</b><div><h3>Choosing a container</h3><p>Bitcoin prices by date, a calculator for reverse Polish notation, and a merge-insertion sort that runs on two containers.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp09" aria-label="Code of module 09 on GitHub">Code on GitHub</a></p></div></li>
   </ol>
 </div></section>
 

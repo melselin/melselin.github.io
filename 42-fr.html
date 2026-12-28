@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="42.css?v=1">
+<link rel="stylesheet" href="42.css?v=2">
 </head>
 <body class="files">
 <a class="skip" href="#web">Aller directement aux projets</a>
@@ -62,7 +62,7 @@
   </article>
 
   <article id="webserv">
-    <header><h3>webserv</h3><p>Septembre 2026<br>Équipe de trois</p><p class="plus">Avec bonus</p></header>
+    <header><h3>webserv</h3><p>Septembre 2026<br>Équipe de trois</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/web/webserv" aria-label="Code de webserv sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Écrire en C++ un serveur web qu’un vrai navigateur peut utiliser.</p>
       <p>Une seule boucle sert tout le monde. Grâce à epoll, elle demande au système quelles connexions sont prêtes, fait un petit bout de travail pour chacune et n’attend jamais un visiteur en particulier. Les requêtes peuvent arriver en morceaux, et les longues réponses partent aussi en morceaux.</p>
@@ -77,7 +77,7 @@
   </article>
 
   <article id="inception">
-    <header><h3>Inception</h3><p>Juin 2026<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <header><h3>Inception</h3><p>Juin 2026<br>Seule</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/web/inception" aria-label="Code de Inception sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Mettre en place un site WordPress et tout ce qu’il lui faut, dans des conteneurs construits à partir d’une Debian nue.</p>
       <p>NGINX, WordPress et la base de données MariaDB vivent chacun dans leur conteneur, sur un réseau privé. Seul NGINX est accessible de l’extérieur, en HTTPS avec TLS 1.2 ou 1.3.</p>
@@ -103,7 +103,7 @@
   <h2>Jeux</h2>
 
   <article id="cub3d">
-    <header><h3>cub3D</h3><p>Septembre 2025<br>Équipe de deux</p><p class="plus">Avec bonus</p></header>
+    <header><h3>cub3D</h3><p>Septembre 2025<br>Équipe de deux</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/games/cub3d" aria-label="Code de cub3D sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Afficher un labyrinthe en 3D, à la manière des premiers jeux de tir des années 90.</p>
       <p>Il n’y a aucun modèle 3D, seulement une carte plate dans un fichier texte. Pour chacune des 1920 colonnes de l’écran, un rayon traverse la carte case par case jusqu’à toucher un mur. La distance décide de la hauteur de la colonne.</p>
@@ -121,7 +121,7 @@
   </article>
 
   <article id="solong">
-    <header><h3>so_long</h3><p>Mars 2025<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <header><h3>so_long</h3><p>Mars 2025<br>Seule</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/games/so_long" aria-label="Code de so_long sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Créer un petit jeu en 2D : tout ramasser, puis trouver la sortie.</p>
       <p>Les niveaux sont des fichiers texte, une lettre par case. Avant de s’ouvrir, le jeu vérifie la carte : des murs fermés, un seul joueur, une seule sortie, aucune lettre inconnue. Puis il inonde la carte depuis la position du joueur, comme de l’eau, pour s’assurer que la sortie et tous les objets sont accessibles. J’avais un dossier de treize cartes cassées pour le tester.</p>
@@ -136,7 +136,7 @@
   <h2>Au cœur du système</h2>
 
   <article id="minishell">
-    <header><h3>minishell</h3><p>Juin 2025<br>Équipe de deux</p></header>
+    <header><h3>minishell</h3><p>Juin 2025<br>Équipe de deux</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/minishell" aria-label="Code de minishell sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Écrire une ligne de commande qui se comporte comme bash.</p>
       <p>Le shell lit une ligne et la découpe en morceaux : commandes, mots, guillemets, pipes, flèches. Il remplace les variables, puis lance chaque programme dans son propre processus et les relie, pour que la sortie de l’un devienne l’entrée du suivant.</p>
@@ -152,7 +152,7 @@
   </article>
 
   <article id="philosophers">
-    <header><h3>Philosophers</h3><p>Mai 2025<br>Seule</p></header>
+    <header><h3>Philosophers</h3><p>Mai 2025<br>Seule</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/philosophers" aria-label="Code de Philosophers sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Des philosophes sont assis autour d’une table. Pour manger, il faut deux fourchettes, mais il n’y en a qu’une par philosophe. Personne ne doit mourir de faim.</p>
       <p>C’est un problème classique sur les programmes qui font plusieurs choses à la fois. Dans le mien, chaque philosophe est un thread et chaque fourchette un verrou. Si tous tendaient la main au même moment, chacun tiendrait une fourchette et attendrait pour toujours : un philosophe sur deux commence donc un peu plus tard. Un thread de plus surveille l’heure et remarque quand quelqu’un a attendu trop longtemps.</p>
@@ -164,7 +164,7 @@
   </article>
 
   <article id="minitalk">
-    <header><h3>minitalk</h3><p>Février 2025<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <header><h3>minitalk</h3><p>Février 2025<br>Seule</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/unix/minitalk" aria-label="Code de minitalk sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Envoyer un texte d’un programme à un autre, avec seulement deux signaux.</p>
       <p>Un signal ne transporte aucun message. C’est plutôt une tape sur l’épaule, et on ne dispose que de deux sortes de tapes. L’une veut donc dire 0, l’autre 1, et il en faut huit pour faire une lettre.</p>
@@ -190,7 +190,7 @@
   <h2>Premiers pas en C</h2>
 
   <article id="pushswap">
-    <header><h3>push_swap</h3><p>Mars 2025<br>Seule</p></header>
+    <header><h3>push_swap</h3><p>Mars 2025<br>Seule</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/push_swap" aria-label="Code de push_swap sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Trier des nombres avec deux piles et onze mouvements autorisés, en utilisant le moins de mouvements possible.</p>
       <p>On peut seulement échanger les deux nombres du dessus, en pousser un sur l’autre pile, ou faire tourner une pile. Mon programme envoie tout sur la deuxième pile sauf trois nombres, faciles à trier. Puis il ramène les autres. Avant chaque étape, il calcule pour chaque nombre combien de rotations il faudrait pour le mettre à sa place, et choisit le moins cher. Quand les deux piles doivent tourner dans le même sens, il les tourne ensemble et économise un mouvement.</p>
@@ -201,7 +201,7 @@
   </article>
 
   <article id="gnl">
-    <header><h3>get_next_line</h3><p>Décembre 2024<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <header><h3>get_next_line</h3><p>Décembre 2024<br>Seule</p><p class="plus">Avec bonus</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/get_next_line" aria-label="Code de get_next_line sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Écrire une fonction qui renvoie une ligne d’un fichier à chaque appel.</p>
       <p>Un fichier se lit par blocs, et un bloc se termine rarement là où finit une ligne. La fonction doit rendre exactement une ligne et garder le reste en mémoire pour l’appel suivant.</p>
@@ -212,7 +212,7 @@
   </article>
 
   <article id="printf">
-    <header><h3>ft_printf</h3><p>Décembre 2024<br>Seule</p></header>
+    <header><h3>ft_printf</h3><p>Décembre 2024<br>Seule</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/ft_printf" aria-label="Code de ft_printf sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Réécrire printf, la fonction que le C utilise pour afficher du texte.</p>
       <p>printf accepte autant de valeurs que l’on veut. Elle parcourt le texte, et à chaque % elle prend la valeur suivante et l’affiche sous la forme demandée. La mienne gère les lettres, le texte, les nombres entiers, les nombres hexadécimaux et les adresses mémoire.</p>
@@ -221,7 +221,7 @@
   </article>
 
   <article id="libft">
-    <header><h3>Libft</h3><p>Novembre 2024<br>Seule</p></header>
+    <header><h3>Libft</h3><p>Novembre 2024<br>Seule</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/c/libft" aria-label="Code de Libft sur GitHub">Code sur GitHub</a></p></header>
     <div>
       <p class="task"><b>La consigne</b> Fabriquer sa propre boîte à outils : les fonctions de base du C, réécrites à partir de zéro.</p>
       <p>34 fonctions qui mesurent, copient, comparent, cherchent et découpent du texte, transforment du texte en nombres et inversement, et gèrent la mémoire. printf et get_next_line l’ont rejointe plus tard, et la plupart de mes autres projets en C utilisent cette bibliothèque.</p>
@@ -234,16 +234,16 @@
   <h2>C++</h2>
   <p class="lead">Dix modules d’exercices courts, de juillet 2025 à septembre 2026, tous en C++98. Chacun porte sur une idée de la programmation orientée objet.</p>
   <ol class="mods" start="0">
-    <li><b>00</b><div><h3>Les classes</h3><p>Un répertoire qui garde huit contacts et remplace le plus ancien.</p></div></li>
-    <li><b>01</b><div><h3>Mémoire et références</h3><p>Des hordes de zombies, et Harl, un client qui se plaint sur quatre niveaux.</p></div></li>
-    <li><b>02</b><div><h3>Les opérateurs</h3><p>Un type de nombre maison, avec un nombre fixe de chiffres après la virgule, que l’on peut additionner, comparer et multiplier.</p></div></li>
-    <li><b>03</b><div><h3>L’héritage</h3><p>Une famille de petits robots. Le dernier hérite de deux parents à la fois.</p></div></li>
-    <li><b>04</b><div><h3>Le polymorphisme</h3><p>Des chats et des chiens qui font le bon bruit, chacun avec un cerveau qu’il faut copier correctement.</p></div></li>
-    <li><b>05</b><div><h3>Les exceptions</h3><p>Un bureau de fonctionnaires qui ne signent que les formulaires permis par leur grade, et un stagiaire qui les remplit.</p></div></li>
-    <li><b>06</b><div><h3>Les conversions</h3><p>Un texte transformé en lettre, en entier et en nombre décimal, et des objets à reconnaître pendant l’exécution.</p></div></li>
-    <li><b>07</b><div><h3>Les templates</h3><p>Des fonctions et un tableau qui marchent avec n’importe quel type.</p></div></li>
-    <li><b>08</b><div><h3>Conteneurs et itérateurs</h3><p>Une pile que l’on peut parcourir, et une classe qui trouve la plus petite et la plus grande distance entre des nombres.</p></div></li>
-    <li><b>09</b><div><h3>Choisir un conteneur</h3><p>Le cours du bitcoin par date, une calculatrice en notation polonaise inverse, et un tri par fusion et insertion sur deux conteneurs.</p></div></li>
+    <li><b>00</b><div><h3>Les classes</h3><p>Un répertoire qui garde huit contacts et remplace le plus ancien.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp00" aria-label="Code du module 00 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>01</b><div><h3>Mémoire et références</h3><p>Des hordes de zombies, et Harl, un client qui se plaint sur quatre niveaux.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp01" aria-label="Code du module 01 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>02</b><div><h3>Les opérateurs</h3><p>Un type de nombre maison, avec un nombre fixe de chiffres après la virgule, que l’on peut additionner, comparer et multiplier.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp02" aria-label="Code du module 02 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>03</b><div><h3>L’héritage</h3><p>Une famille de petits robots. Le dernier hérite de deux parents à la fois.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp03" aria-label="Code du module 03 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>04</b><div><h3>Le polymorphisme</h3><p>Des chats et des chiens qui font le bon bruit, chacun avec un cerveau qu’il faut copier correctement.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp04" aria-label="Code du module 04 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>05</b><div><h3>Les exceptions</h3><p>Un bureau de fonctionnaires qui ne signent que les formulaires permis par leur grade, et un stagiaire qui les remplit.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp05" aria-label="Code du module 05 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>06</b><div><h3>Les conversions</h3><p>Un texte transformé en lettre, en entier et en nombre décimal, et des objets à reconnaître pendant l’exécution.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp06" aria-label="Code du module 06 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>07</b><div><h3>Les templates</h3><p>Des fonctions et un tableau qui marchent avec n’importe quel type.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp07" aria-label="Code du module 07 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>08</b><div><h3>Conteneurs et itérateurs</h3><p>Une pile que l’on peut parcourir, et une classe qui trouve la plus petite et la plus grande distance entre des nombres.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp08" aria-label="Code du module 08 sur GitHub">Code sur GitHub</a></p></div></li>
+    <li><b>09</b><div><h3>Choisir un conteneur</h3><p>Le cours du bitcoin par date, une calculatrice en notation polonaise inverse, et un tri par fusion et insertion sur deux conteneurs.</p><p class="code"><a href="https://github.com/melselin/42-projects/tree/main/cpp/cpp09" aria-label="Code du module 09 sur GitHub">Code sur GitHub</a></p></div></li>
   </ol>
 </div></section>
 
