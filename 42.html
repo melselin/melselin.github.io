@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>42 projects in detail: Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The 25 projects of the 42 Common Core, one by one: what each one asks for, how I built it and which part was mine.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/42.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/42-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/42.html">
+<meta property="og:title" content="42 projects in detail">
+<meta property="og:description" content="From rewriting printf to a web server and an AI debate site: every project I finished at 42 Luxembourg.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17394d">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="42.css?v=1">
+</head>
+<body class="files">
+<a class="skip" href="#web">Skip to the projects</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="./#school">Back to the building</a> <a class="btn b" href="42-fr.html" hreflang="fr" lang="fr">Français</a></p>
+    <h1>42 projects in detail</h1>
+    <p class="lead">The Common Core of 42 is 25 projects long. I finished it in December 2026, 9 of them with bonus. Here is what each one asks for, how mine works, and which part I did when it was teamwork.</p>
+    <p class="acts"><a class="btn" href="https://github.com/melselin/42-projects">Read the code on GitHub</a></p>
+    <nav class="index" aria-label="Projects">
+      <div><a href="#web">Web and servers</a><ul><li><a href="#transcendence">ft_transcendence</a> <i>bonus</i></li><li><a href="#webserv">webserv</a> <i>bonus</i></li><li><a href="#inception">Inception</a> <i>bonus</i></li><li><a href="#netpractice">NetPractice</a></li></ul></div>
+      <div><a href="#games">Games</a><ul><li><a href="#cub3d">cub3D</a> <i>bonus</i></li><li><a href="#solong">so_long</a> <i>bonus</i></li></ul></div>
+      <div><a href="#unix">Inside the system</a><ul><li><a href="#minishell">minishell</a></li><li><a href="#philosophers">Philosophers</a></li><li><a href="#minitalk">minitalk</a> <i>bonus</i></li><li><a href="#born2beroot">Born2beroot</a> <i>bonus</i></li></ul></div>
+      <div><a href="#c">First steps in C</a><ul><li><a href="#pushswap">push_swap</a></li><li><a href="#gnl">get_next_line</a> <i>bonus</i></li><li><a href="#printf">ft_printf</a></li><li><a href="#libft">Libft</a></li></ul></div>
+      <div><a href="#cpp">C++</a><ul><li><a href="#cpp">Modules 00 to 09</a></li></ul></div>
+      <div><a href="#people">Without code</a><ul><li><a href="#resume">ft_resume</a> <i>bonus</i></li></ul></div>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="room web" id="web"><div class="wrap">
+  <h2>Web and servers</h2>
+
+  <article id="transcendence">
+    <header><h3>ft_transcendence</h3><p>December 2026<br>Team of five</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Design and build a complete web application as a team.</p>
+      <p>Ours is debait. You ask a question, and AI characters debate it live. A moderator gives them the floor, they look for sources on the web, and their claims are checked against those sources. You can ask to speak as well.</p>
+      <p>The browser only ever talks to NGINX, over HTTPS. Behind it, each part runs in its own container: the pages in Next.js, the API in NestJS, the PostgreSQL database, and a Python engine in which every debater is a separate process.</p>
+      <h4>My part</h4>
+      <ul>
+        <li>I led the front end: the live debate stage, the profiles, the community pages, 14 themes, and a design system of 15 components.</li>
+        <li>Friends with online status, direct messages, and a search with filters, sorting and pages, from the screen down to the database.</li>
+        <li>“Ask the archive”, which answers a question from everything said in past debates, and quotes who said it.</li>
+        <li>End-to-end tests in three browser engines and on a mobile screen.</li>
+      </ul>
+      <p class="tag">Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, Docker, Playwright. <a href="./#debait">Watch it on the 5th floor</a></p>
+    </div>
+  </article>
+
+  <article id="webserv">
+    <header><h3>webserv</h3><p>September 2026<br>Team of three</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Write a web server in C++ that a real browser can use.</p>
+      <p>One loop serves everybody. It asks the system, through epoll, which connections are ready, does a small piece of work for each, and never waits for a single visitor. Requests can arrive in pieces, and long answers leave in pieces too.</p>
+      <p>Python and PHP scripts run in processes of their own, and the same loop watches their output. A slow script does not hold up the other visitors, and after five seconds it is stopped.</p>
+      <p>A configuration file in the style of NGINX describes the sites: ports, folders, allowed methods, upload limits, redirects and error pages. One server can host several sites at once.</p>
+      <h4>My part</h4>
+      <p>The network layer: opening the ports, the epoll loop, and reading and writing without ever blocking.</p>
+      <h4>Bonus</h4>
+      <p>Cookies and sessions, and a second scripting language.</p>
+      <p class="tag">C++98, epoll, POSIX sockets, CGI. About 4,900 lines.</p>
+    </div>
+  </article>
+
+  <article id="inception">
+    <header><h3>Inception</h3><p>June 2026<br>On my own</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Set up a WordPress site and everything it needs, in containers built from bare Debian.</p>
+      <p>NGINX, WordPress and the MariaDB database each live in their own container, on a private network. Only NGINX can be reached from outside, over HTTPS with TLS 1.2 or 1.3.</p>
+      <p>The order matters. The database reports when it is healthy, only then does WordPress start, and NGINX comes last. On the first start, WordPress installs and configures itself.</p>
+      <p>Posts and settings are kept outside the containers, so all of them can be thrown away and rebuilt without losing anything. Passwords stay in a file that never goes into Git.</p>
+      <h4>Bonus</h4>
+      <p>A small static site in a container of its own.</p>
+      <p class="tag">Docker Compose, NGINX, WordPress, PHP-FPM, MariaDB, Bash.</p>
+    </div>
+  </article>
+
+  <article id="netpractice">
+    <header><h3>NetPractice</h3><p>October 2025<br>On my own</p></header>
+    <div>
+      <p class="task"><b>The task</b> Repair ten small networks that do not work.</p>
+      <p>Each level shows computers, switches and routers that cannot reach each other. You find out why and correct the addresses, the subnet masks, the gateways and the routes until every message arrives. Each level is harder than the last.</p>
+      <p class="tag">TCP/IP, subnets, routing.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room games" id="games"><div class="wrap">
+  <h2>Games</h2>
+
+  <article id="cub3d">
+    <header><h3>cub3D</h3><p>September 2025<br>Team of two</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Show a maze in 3D, the way the first shooters of the 90s did.</p>
+      <p>There is no 3D model anywhere, only a flat map in a text file. For each of the 1920 columns of the screen, a ray crosses the map square by square until it hits a wall. The distance decides how tall that column is drawn.</p>
+      <h4>My part</h4>
+      <p>The 3D view, the movement and everything in the bonus. My partner checked that the maps are valid.</p>
+      <h4>Bonus</h4>
+      <ul>
+        <li>Doors that slide into the wall. A ray passes through the part that is already open.</li>
+        <li>Characters who walk in circles, and follow you when you come closer than three squares.</li>
+        <li>A round map, and your own two hands on the screen.</li>
+        <li>Under the map, a debt that never stops growing, with interest. That was not in the task.</li>
+      </ul>
+      <p class="tag">C, MiniLibX. <a href="./#cub3d">Walk through the web copy on the 3rd floor</a></p>
+    </div>
+  </article>
+
+  <article id="solong">
+    <header><h3>so_long</h3><p>March 2025<br>On my own</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Make a small 2D game: collect everything, then find the exit.</p>
+      <p>The levels are text files, one letter for each tile. Before the game opens, it checks the map: closed walls, one player, one exit, no unknown letters. Then it floods the map from the player's position, like water, to make sure the exit and every object can be reached. I kept a folder of thirteen broken maps to test this.</p>
+      <h4>Bonus</h4>
+      <p>Enemies that wander about and end the game when they touch you, characters with a walking animation in four directions, and a move counter on the screen.</p>
+      <p class="tag">C, MiniLibX.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room unix" id="unix"><div class="wrap">
+  <h2>Inside the system</h2>
+
+  <article id="minishell">
+    <header><h3>minishell</h3><p>June 2025<br>Team of two</p></header>
+    <div>
+      <p class="task"><b>The task</b> Write a command line that behaves like bash.</p>
+      <p>The shell reads a line and cuts it into pieces: commands, words, quotes, pipes, arrows. It replaces the variables, then starts each program in a process of its own and connects them, so that the output of one becomes the input of the next.</p>
+      <h4>My part</h4>
+      <ul>
+        <li>The built-in commands: cd, echo, env, export, unset, pwd.</li>
+        <li>Reading from files and writing to them, including text typed on the spot with &lt;&lt;.</li>
+        <li>The signals: Ctrl-C has to stop the program, but not the shell.</li>
+        <li>And nya, which answers “Meow”.</li>
+      </ul>
+      <p class="tag">C, readline, processes, pipes, signals. <a href="./#minishell">Type in the web copy on the 3rd floor</a></p>
+    </div>
+  </article>
+
+  <article id="philosophers">
+    <header><h3>Philosophers</h3><p>May 2025<br>On my own</p></header>
+    <div>
+      <p class="task"><b>The task</b> Philosophers sit around a table. To eat, each one needs two forks, but there are only as many forks as philosophers. Nobody may starve.</p>
+      <p>It is a classic puzzle about programs that do several things at once. In mine, every philosopher is a thread and every fork a lock. If all of them reached for a fork at the same moment, everybody would hold one and wait forever, so every second philosopher starts a little later. One more thread watches the clock and notices when somebody has waited too long.</p>
+      <div class="demo" id="table"><canvas width="640" height="400" role="img" aria-label="Five philosophers around a table. Their colour shows whether they eat, sleep or wait for a fork."></canvas>
+        <div class="bar"><button class="btn" type="button" data-go>Start</button><label>Can go without food for <input type="range" min="400" max="1000" step="50" value="800"> <output>800 ms</output></label></div>
+        <p class="say" role="status">Eating and sleeping take 200 ms each. The demo runs ten times slower. How low can you go before somebody starves?</p></div>
+      <p class="tag">C, threads, mutexes.</p>
+    </div>
+  </article>
+
+  <article id="minitalk">
+    <header><h3>minitalk</h3><p>February 2025<br>On my own</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Send a text from one program to another, using only two signals.</p>
+      <p>A signal carries no message. It is more like a tap on the shoulder, and there are only two kinds of tap to use. So one means 0, the other means 1, and eight of them make a letter.</p>
+      <h4>Bonus</h4>
+      <p>The receiver confirms every single one, and the sender waits for that before it goes on. That way nothing gets lost.</p>
+      <div class="demo" id="talk"><form class="bar"><label>Your message <input type="text" maxlength="12" value="Meow" autocomplete="off" spellcheck="false"></label><button class="btn">Send</button></form>
+        <div class="bits" aria-hidden="true"></div><p class="got">Received: <output></output></p></div>
+      <p class="tag">C, UNIX signals.</p>
+    </div>
+  </article>
+
+  <article id="born2beroot">
+    <header><h3>Born2beroot</h3><p>December 2024<br>On my own</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Set up a Linux server in a virtual machine, by hand and with strict rules.</p>
+      <p>There is no desktop, only a command line. You divide the disk into encrypted parts, create users and groups, set rules for passwords and for who may act as administrator, close every port you do not need, and connect from outside over SSH. A script reports the state of the machine every ten minutes.</p>
+      <p class="tag">Linux, virtual machine, SSH, firewall, Bash.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room c" id="c"><div class="wrap">
+  <h2>First steps in C</h2>
+
+  <article id="pushswap">
+    <header><h3>push_swap</h3><p>March 2025<br>On my own</p></header>
+    <div>
+      <p class="task"><b>The task</b> Sort numbers with two stacks and eleven allowed moves, in as few moves as possible.</p>
+      <p>You can only swap the two top numbers, push one to the other stack, or turn a stack around. My program moves everything to the second stack except three numbers, which are easy to sort. Then it brings the others back. Before every step it works out, for each number, how many turns it would take to put it in the right place, and picks the cheapest one. When both stacks have to turn the same way, it turns them together and saves a move.</p>
+      <div class="demo" id="stacks"><canvas width="640" height="320" role="img" aria-label="Two stacks of coloured bars, sorted step by step"></canvas>
+        <div class="bar"><button class="btn" type="button" data-go>Sort</button><button class="btn b" type="button" data-mix>New numbers</button><p class="say" role="status"></p></div></div>
+      <p class="tag">C, linked lists, algorithms.</p>
+    </div>
+  </article>
+
+  <article id="gnl">
+    <header><h3>get_next_line</h3><p>December 2024<br>On my own</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Write a function that returns one line of a file each time you call it.</p>
+      <p>A file is read in blocks, and a block hardly ever ends where a line does. The function has to give back exactly one line and remember the rest for the next call.</p>
+      <h4>Bonus</h4>
+      <p>It can read several files in turn without mixing them up.</p>
+      <p class="tag">C, files, memory.</p>
+    </div>
+  </article>
+
+  <article id="printf">
+    <header><h3>ft_printf</h3><p>December 2024<br>On my own</p></header>
+    <div>
+      <p class="task"><b>The task</b> Rewrite printf, the function C uses to print text.</p>
+      <p>printf accepts any number of values. It walks through the text, and at every % it takes the next value and prints it in the requested form. Mine handles letters, text, whole numbers, hexadecimal numbers and memory addresses.</p>
+      <p class="tag">C, variadic functions.</p>
+    </div>
+  </article>
+
+  <article id="libft">
+    <header><h3>Libft</h3><p>November 2024<br>On my own</p></header>
+    <div>
+      <p class="task"><b>The task</b> Build your own toolbox: the basic functions of C, written again from zero.</p>
+      <p>34 functions that measure, copy, compare, search and cut text, turn text into numbers and back, and manage memory. printf and get_next_line moved in later, and most of my other C projects use this library.</p>
+      <p class="tag">C, Makefile.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room cpp" id="cpp"><div class="wrap">
+  <h2>C++</h2>
+  <p class="lead">Ten modules of short exercises, from July 2025 to September 2026, all in C++98. Each one is about one idea of object-oriented programming.</p>
+  <ol class="mods" start="0">
+    <li><b>00</b><div><h3>Classes</h3><p>A phone book that keeps eight contacts and replaces the oldest one.</p></div></li>
+    <li><b>01</b><div><h3>Memory and references</h3><p>Hordes of zombies, and Harl, a customer who complains at four levels.</p></div></li>
+    <li><b>02</b><div><h3>Operators</h3><p>A number type of my own, with a fixed number of digits after the point, that can be added, compared and multiplied.</p></div></li>
+    <li><b>03</b><div><h3>Inheritance</h3><p>A family of small robots. The last one inherits from two parents at once.</p></div></li>
+    <li><b>04</b><div><h3>Polymorphism</h3><p>Cats and dogs that make the right sound, each with a brain that has to be copied properly.</p></div></li>
+    <li><b>05</b><div><h3>Exceptions</h3><p>An office of bureaucrats who may only sign the forms their rank allows, and an intern who fills them in.</p></div></li>
+    <li><b>06</b><div><h3>Conversions</h3><p>One text turned into a letter, a whole number and a decimal, and objects that have to be recognised at run time.</p></div></li>
+    <li><b>07</b><div><h3>Templates</h3><p>Functions and an array that work with any type.</p></div></li>
+    <li><b>08</b><div><h3>Containers and iterators</h3><p>A stack you can walk through, and a class that finds the shortest and longest distance between numbers.</p></div></li>
+    <li><b>09</b><div><h3>Choosing a container</h3><p>Bitcoin prices by date, a calculator for reverse Polish notation, and a merge-insertion sort that runs on two containers.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="room people2" id="people"><div class="wrap">
+  <h2>Without code</h2>
+  <article id="resume">
+    <header><h3>ft_resume</h3><p>November 2026<br>In pairs</p><p class="plus">With bonus</p></header>
+    <div>
+      <p class="task"><b>The task</b> Interview another student, let them interview you, and help each other write an honest CV.</p>
+      <p>It is easier to see what somebody else is good at than to say it about yourself. That is the point of the exercise.</p>
+    </div>
+  </article>
+  <article id="exams">
+    <header><h3>Exams</h3><p>2025 – 2026</p></header>
+    <div><p>Five exams come on top of the projects. You sit them alone, without the internet and without your own earlier code.</p></div>
+  </article>
+  <p class="acts"><a class="btn" href="./#school">Back to the building</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">Write to me</a></p>
+</div><div class="people" aria-hidden="true"><img class="px" src="img/px/ava.png" width="70" height="116" alt=""><img class="px" src="img/px/bean.png" width="90" height="70" alt=""><img class="px" src="img/px/theo.png" width="56" height="126" alt=""><img class="px" src="img/px/duck.png" width="122" height="90" alt=""><img class="px" src="img/px/jamal.png" width="54" height="132" alt=""><img class="px" src="img/px/rack.png" width="56" height="92" alt=""></div>
+<div class="ground"></div></section>
+</main>
+<script src="42.js?v=1"></script>
+</body>
+</html>

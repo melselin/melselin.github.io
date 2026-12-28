@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les projets 42 en détail : Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Les 25 projets du tronc commun de 42, un par un : ce que chacun demande, comment je l’ai réalisé et quelle partie est de moi.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/42.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/42-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/42-fr.html">
+<meta property="og:title" content="Les projets 42 en détail">
+<meta property="og:description" content="De la réécriture de printf à un serveur web et un site de débats avec l’IA : tous les projets que j’ai terminés à 42 Luxembourg.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17394d">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="42.css?v=1">
+</head>
+<body class="files">
+<a class="skip" href="#web">Aller directement aux projets</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="fr.html#school">Retour à l’immeuble</a> <a class="btn b" href="42.html" hreflang="en" lang="en">English</a></p>
+    <h1>Les projets 42 en détail</h1>
+    <p class="lead">Le tronc commun de 42 compte 25 projets. Je l’ai terminé en décembre 2026, dont 9 projets avec bonus. Voici ce que chacun demande, comment le mien fonctionne, et quelle partie j’ai faite quand c’était un travail d’équipe.</p>
+    <p class="acts"><a class="btn" href="https://github.com/melselin/42-projects">Lire le code sur GitHub</a></p>
+    <nav class="index" aria-label="Projets">
+      <div><a href="#web">Web et serveurs</a><ul><li><a href="#transcendence">ft_transcendence</a> <i>bonus</i></li><li><a href="#webserv">webserv</a> <i>bonus</i></li><li><a href="#inception">Inception</a> <i>bonus</i></li><li><a href="#netpractice">NetPractice</a></li></ul></div>
+      <div><a href="#games">Jeux</a><ul><li><a href="#cub3d">cub3D</a> <i>bonus</i></li><li><a href="#solong">so_long</a> <i>bonus</i></li></ul></div>
+      <div><a href="#unix">Au cœur du système</a><ul><li><a href="#minishell">minishell</a></li><li><a href="#philosophers">Philosophers</a></li><li><a href="#minitalk">minitalk</a> <i>bonus</i></li><li><a href="#born2beroot">Born2beroot</a> <i>bonus</i></li></ul></div>
+      <div><a href="#c">Premiers pas en C</a><ul><li><a href="#pushswap">push_swap</a></li><li><a href="#gnl">get_next_line</a> <i>bonus</i></li><li><a href="#printf">ft_printf</a></li><li><a href="#libft">Libft</a></li></ul></div>
+      <div><a href="#cpp">C++</a><ul><li><a href="#cpp">Modules 00 à 09</a></li></ul></div>
+      <div><a href="#people">Sans code</a><ul><li><a href="#resume">ft_resume</a> <i>bonus</i></li></ul></div>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="room web" id="web"><div class="wrap">
+  <h2>Web et serveurs</h2>
+
+  <article id="transcendence">
+    <header><h3>ft_transcendence</h3><p>Décembre 2026<br>Équipe de cinq</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Concevoir et réaliser une application web complète en équipe.</p>
+      <p>La nôtre s’appelle debait. On pose une question, et des personnages joués par l’IA en débattent en direct. Un modérateur leur donne la parole, ils cherchent des sources sur le web, et leurs affirmations sont comparées à ces sources. On peut aussi demander la parole.</p>
+      <p>Le navigateur ne parle qu’à NGINX, en HTTPS. Derrière, chaque partie tourne dans son propre conteneur : les pages en Next.js, l’API en NestJS, la base de données PostgreSQL, et un moteur en Python où chaque participant est un processus séparé.</p>
+      <h4>Ma partie</h4>
+      <ul>
+        <li>J’ai dirigé le front-end : la scène du débat en direct, les profils, les pages de la communauté, 14 thèmes et un design system de 15 composants.</li>
+        <li>Les amis avec leur statut en ligne, les messages privés et une recherche avec filtres, tri et pagination, de l’écran jusqu’à la base de données.</li>
+        <li>« Ask the archive », qui répond à une question à partir de tout ce qui a été dit dans les débats passés, en citant qui l’a dit.</li>
+        <li>Des tests de bout en bout sur trois moteurs de navigateur et sur un écran mobile.</li>
+      </ul>
+      <p class="tag">Next.js, React, TypeScript, NestJS, PostgreSQL, Prisma, Docker, Playwright. <a href="fr.html#debait">À voir au 5e étage</a></p>
+    </div>
+  </article>
+
+  <article id="webserv">
+    <header><h3>webserv</h3><p>Septembre 2026<br>Équipe de trois</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Écrire en C++ un serveur web qu’un vrai navigateur peut utiliser.</p>
+      <p>Une seule boucle sert tout le monde. Grâce à epoll, elle demande au système quelles connexions sont prêtes, fait un petit bout de travail pour chacune et n’attend jamais un visiteur en particulier. Les requêtes peuvent arriver en morceaux, et les longues réponses partent aussi en morceaux.</p>
+      <p>Les scripts Python et PHP tournent dans leurs propres processus, et la même boucle surveille leur sortie. Un script lent ne retarde pas les autres visiteurs, et au bout de cinq secondes il est arrêté.</p>
+      <p>Un fichier de configuration dans le style de NGINX décrit les sites : ports, dossiers, méthodes autorisées, limites d’envoi, redirections et pages d’erreur. Un même serveur peut héberger plusieurs sites à la fois.</p>
+      <h4>Ma partie</h4>
+      <p>La couche réseau : l’ouverture des ports, la boucle epoll, la lecture et l’écriture sans jamais bloquer.</p>
+      <h4>Bonus</h4>
+      <p>Les cookies et les sessions, et un deuxième langage de script.</p>
+      <p class="tag">C++98, epoll, sockets POSIX, CGI. Environ 4 900 lignes.</p>
+    </div>
+  </article>
+
+  <article id="inception">
+    <header><h3>Inception</h3><p>Juin 2026<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Mettre en place un site WordPress et tout ce qu’il lui faut, dans des conteneurs construits à partir d’une Debian nue.</p>
+      <p>NGINX, WordPress et la base de données MariaDB vivent chacun dans leur conteneur, sur un réseau privé. Seul NGINX est accessible de l’extérieur, en HTTPS avec TLS 1.2 ou 1.3.</p>
+      <p>L’ordre compte. La base de données signale quand elle est prête, WordPress ne démarre qu’à ce moment-là, et NGINX arrive en dernier. Au premier démarrage, WordPress s’installe et se configure tout seul.</p>
+      <p>Les articles et les réglages sont gardés hors des conteneurs : on peut tous les jeter et les reconstruire sans rien perdre. Les mots de passe restent dans un fichier qui ne va jamais dans Git.</p>
+      <h4>Bonus</h4>
+      <p>Un petit site statique dans son propre conteneur.</p>
+      <p class="tag">Docker Compose, NGINX, WordPress, PHP-FPM, MariaDB, Bash.</p>
+    </div>
+  </article>
+
+  <article id="netpractice">
+    <header><h3>NetPractice</h3><p>Octobre 2025<br>Seule</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Réparer dix petits réseaux qui ne fonctionnent pas.</p>
+      <p>Chaque niveau montre des ordinateurs, des commutateurs et des routeurs qui n’arrivent pas à se joindre. Il faut trouver pourquoi et corriger les adresses, les masques de sous-réseau, les passerelles et les routes jusqu’à ce que chaque message arrive. Chaque niveau est plus difficile que le précédent.</p>
+      <p class="tag">TCP/IP, sous-réseaux, routage.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room games" id="games"><div class="wrap">
+  <h2>Jeux</h2>
+
+  <article id="cub3d">
+    <header><h3>cub3D</h3><p>Septembre 2025<br>Équipe de deux</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Afficher un labyrinthe en 3D, à la manière des premiers jeux de tir des années 90.</p>
+      <p>Il n’y a aucun modèle 3D, seulement une carte plate dans un fichier texte. Pour chacune des 1920 colonnes de l’écran, un rayon traverse la carte case par case jusqu’à toucher un mur. La distance décide de la hauteur de la colonne.</p>
+      <h4>Ma partie</h4>
+      <p>La vue 3D, les déplacements et tout le bonus. Mon binôme vérifiait que les cartes sont valides.</p>
+      <h4>Bonus</h4>
+      <ul>
+        <li>Des portes qui coulissent dans le mur. Un rayon passe par la partie déjà ouverte.</li>
+        <li>Des personnages qui marchent en rond, et qui vous suivent quand vous êtes à moins de trois cases.</li>
+        <li>Une carte ronde, et vos deux mains à l’écran.</li>
+        <li>Sous la carte, une dette qui ne cesse d’augmenter, avec les intérêts. Ce n’était pas dans la consigne.</li>
+      </ul>
+      <p class="tag">C, MiniLibX. <a href="fr.html#cub3d">Se promener dans la copie web au 3e étage</a></p>
+    </div>
+  </article>
+
+  <article id="solong">
+    <header><h3>so_long</h3><p>Mars 2025<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Créer un petit jeu en 2D : tout ramasser, puis trouver la sortie.</p>
+      <p>Les niveaux sont des fichiers texte, une lettre par case. Avant de s’ouvrir, le jeu vérifie la carte : des murs fermés, un seul joueur, une seule sortie, aucune lettre inconnue. Puis il inonde la carte depuis la position du joueur, comme de l’eau, pour s’assurer que la sortie et tous les objets sont accessibles. J’avais un dossier de treize cartes cassées pour le tester.</p>
+      <h4>Bonus</h4>
+      <p>Des ennemis qui se promènent et terminent la partie s’ils vous touchent, des personnages animés dans quatre directions, et un compteur de pas à l’écran.</p>
+      <p class="tag">C, MiniLibX.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room unix" id="unix"><div class="wrap">
+  <h2>Au cœur du système</h2>
+
+  <article id="minishell">
+    <header><h3>minishell</h3><p>Juin 2025<br>Équipe de deux</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Écrire une ligne de commande qui se comporte comme bash.</p>
+      <p>Le shell lit une ligne et la découpe en morceaux : commandes, mots, guillemets, pipes, flèches. Il remplace les variables, puis lance chaque programme dans son propre processus et les relie, pour que la sortie de l’un devienne l’entrée du suivant.</p>
+      <h4>Ma partie</h4>
+      <ul>
+        <li>Les commandes intégrées : cd, echo, env, export, unset, pwd.</li>
+        <li>La lecture et l’écriture dans des fichiers, y compris le texte tapé sur place avec &lt;&lt;.</li>
+        <li>Les signaux : Ctrl-C doit arrêter le programme, mais pas le shell.</li>
+        <li>Et nya, qui répond « Meow ».</li>
+      </ul>
+      <p class="tag">C, readline, processus, pipes, signaux. <a href="fr.html#minishell">Essayer la copie web au 3e étage</a></p>
+    </div>
+  </article>
+
+  <article id="philosophers">
+    <header><h3>Philosophers</h3><p>Mai 2025<br>Seule</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Des philosophes sont assis autour d’une table. Pour manger, il faut deux fourchettes, mais il n’y en a qu’une par philosophe. Personne ne doit mourir de faim.</p>
+      <p>C’est un problème classique sur les programmes qui font plusieurs choses à la fois. Dans le mien, chaque philosophe est un thread et chaque fourchette un verrou. Si tous tendaient la main au même moment, chacun tiendrait une fourchette et attendrait pour toujours : un philosophe sur deux commence donc un peu plus tard. Un thread de plus surveille l’heure et remarque quand quelqu’un a attendu trop longtemps.</p>
+      <div class="demo" id="table"><canvas width="640" height="400" role="img" aria-label="Cinq philosophes autour d’une table. Leur couleur montre s’ils mangent, dorment ou attendent une fourchette."></canvas>
+        <div class="bar"><button class="btn" type="button" data-go>Lancer</button><label>Peut rester sans manger <input type="range" min="400" max="1000" step="50" value="800"> <output>800 ms</output></label></div>
+        <p class="say" role="status">Manger et dormir prennent 200 ms chacun. La démo tourne dix fois plus lentement. Jusqu’où pouvez-vous descendre avant que quelqu’un meure de faim ?</p></div>
+      <p class="tag">C, threads, mutex.</p>
+    </div>
+  </article>
+
+  <article id="minitalk">
+    <header><h3>minitalk</h3><p>Février 2025<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Envoyer un texte d’un programme à un autre, avec seulement deux signaux.</p>
+      <p>Un signal ne transporte aucun message. C’est plutôt une tape sur l’épaule, et on ne dispose que de deux sortes de tapes. L’une veut donc dire 0, l’autre 1, et il en faut huit pour faire une lettre.</p>
+      <h4>Bonus</h4>
+      <p>Le receveur confirme chaque signal, et l’expéditeur attend cette confirmation avant de continuer. Ainsi, rien ne se perd.</p>
+      <div class="demo" id="talk"><form class="bar"><label>Votre message <input type="text" maxlength="12" value="Meow" autocomplete="off" spellcheck="false"></label><button class="btn">Envoyer</button></form>
+        <div class="bits" aria-hidden="true"></div><p class="got">Reçu : <output></output></p></div>
+      <p class="tag">C, signaux UNIX.</p>
+    </div>
+  </article>
+
+  <article id="born2beroot">
+    <header><h3>Born2beroot</h3><p>Décembre 2024<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Installer un serveur Linux dans une machine virtuelle, à la main et avec des règles strictes.</p>
+      <p>Il n’y a pas de bureau, seulement une ligne de commande. On découpe le disque en parties chiffrées, on crée des utilisateurs et des groupes, on fixe des règles pour les mots de passe et pour les droits d’administrateur, on ferme tous les ports inutiles, et on se connecte de l’extérieur en SSH. Un script affiche l’état de la machine toutes les dix minutes.</p>
+      <p class="tag">Linux, machine virtuelle, SSH, pare-feu, Bash.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room c" id="c"><div class="wrap">
+  <h2>Premiers pas en C</h2>
+
+  <article id="pushswap">
+    <header><h3>push_swap</h3><p>Mars 2025<br>Seule</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Trier des nombres avec deux piles et onze mouvements autorisés, en utilisant le moins de mouvements possible.</p>
+      <p>On peut seulement échanger les deux nombres du dessus, en pousser un sur l’autre pile, ou faire tourner une pile. Mon programme envoie tout sur la deuxième pile sauf trois nombres, faciles à trier. Puis il ramène les autres. Avant chaque étape, il calcule pour chaque nombre combien de rotations il faudrait pour le mettre à sa place, et choisit le moins cher. Quand les deux piles doivent tourner dans le même sens, il les tourne ensemble et économise un mouvement.</p>
+      <div class="demo" id="stacks"><canvas width="640" height="320" role="img" aria-label="Deux piles de barres colorées, triées étape par étape"></canvas>
+        <div class="bar"><button class="btn" type="button" data-go>Trier</button><button class="btn b" type="button" data-mix>Nouveaux nombres</button><p class="say" role="status"></p></div></div>
+      <p class="tag">C, listes chaînées, algorithmes.</p>
+    </div>
+  </article>
+
+  <article id="gnl">
+    <header><h3>get_next_line</h3><p>Décembre 2024<br>Seule</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Écrire une fonction qui renvoie une ligne d’un fichier à chaque appel.</p>
+      <p>Un fichier se lit par blocs, et un bloc se termine rarement là où finit une ligne. La fonction doit rendre exactement une ligne et garder le reste en mémoire pour l’appel suivant.</p>
+      <h4>Bonus</h4>
+      <p>Elle peut lire plusieurs fichiers en alternance sans les mélanger.</p>
+      <p class="tag">C, fichiers, mémoire.</p>
+    </div>
+  </article>
+
+  <article id="printf">
+    <header><h3>ft_printf</h3><p>Décembre 2024<br>Seule</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Réécrire printf, la fonction que le C utilise pour afficher du texte.</p>
+      <p>printf accepte autant de valeurs que l’on veut. Elle parcourt le texte, et à chaque % elle prend la valeur suivante et l’affiche sous la forme demandée. La mienne gère les lettres, le texte, les nombres entiers, les nombres hexadécimaux et les adresses mémoire.</p>
+      <p class="tag">C, fonctions variadiques.</p>
+    </div>
+  </article>
+
+  <article id="libft">
+    <header><h3>Libft</h3><p>Novembre 2024<br>Seule</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Fabriquer sa propre boîte à outils : les fonctions de base du C, réécrites à partir de zéro.</p>
+      <p>34 fonctions qui mesurent, copient, comparent, cherchent et découpent du texte, transforment du texte en nombres et inversement, et gèrent la mémoire. printf et get_next_line l’ont rejointe plus tard, et la plupart de mes autres projets en C utilisent cette bibliothèque.</p>
+      <p class="tag">C, Makefile.</p>
+    </div>
+  </article>
+</div></section>
+
+<section class="room cpp" id="cpp"><div class="wrap">
+  <h2>C++</h2>
+  <p class="lead">Dix modules d’exercices courts, de juillet 2025 à septembre 2026, tous en C++98. Chacun porte sur une idée de la programmation orientée objet.</p>
+  <ol class="mods" start="0">
+    <li><b>00</b><div><h3>Les classes</h3><p>Un répertoire qui garde huit contacts et remplace le plus ancien.</p></div></li>
+    <li><b>01</b><div><h3>Mémoire et références</h3><p>Des hordes de zombies, et Harl, un client qui se plaint sur quatre niveaux.</p></div></li>
+    <li><b>02</b><div><h3>Les opérateurs</h3><p>Un type de nombre maison, avec un nombre fixe de chiffres après la virgule, que l’on peut additionner, comparer et multiplier.</p></div></li>
+    <li><b>03</b><div><h3>L’héritage</h3><p>Une famille de petits robots. Le dernier hérite de deux parents à la fois.</p></div></li>
+    <li><b>04</b><div><h3>Le polymorphisme</h3><p>Des chats et des chiens qui font le bon bruit, chacun avec un cerveau qu’il faut copier correctement.</p></div></li>
+    <li><b>05</b><div><h3>Les exceptions</h3><p>Un bureau de fonctionnaires qui ne signent que les formulaires permis par leur grade, et un stagiaire qui les remplit.</p></div></li>
+    <li><b>06</b><div><h3>Les conversions</h3><p>Un texte transformé en lettre, en entier et en nombre décimal, et des objets à reconnaître pendant l’exécution.</p></div></li>
+    <li><b>07</b><div><h3>Les templates</h3><p>Des fonctions et un tableau qui marchent avec n’importe quel type.</p></div></li>
+    <li><b>08</b><div><h3>Conteneurs et itérateurs</h3><p>Une pile que l’on peut parcourir, et une classe qui trouve la plus petite et la plus grande distance entre des nombres.</p></div></li>
+    <li><b>09</b><div><h3>Choisir un conteneur</h3><p>Le cours du bitcoin par date, une calculatrice en notation polonaise inverse, et un tri par fusion et insertion sur deux conteneurs.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="room people2" id="people"><div class="wrap">
+  <h2>Sans code</h2>
+  <article id="resume">
+    <header><h3>ft_resume</h3><p>Novembre 2026<br>En binôme</p><p class="plus">Avec bonus</p></header>
+    <div>
+      <p class="task"><b>La consigne</b> Interviewer un autre étudiant, se faire interviewer à son tour, et s’aider à écrire un CV honnête.</p>
+      <p>Il est plus facile de voir les points forts de quelqu’un d’autre que de parler des siens. C’est tout l’intérêt de l’exercice.</p>
+    </div>
+  </article>
+  <article id="exams">
+    <header><h3>Examens</h3><p>2025 – 2026</p></header>
+    <div><p>Cinq examens s’ajoutent aux projets. On les passe seul, sans internet et sans son ancien code.</p></div>
+  </article>
+  <p class="acts"><a class="btn" href="fr.html#school">Retour à l’immeuble</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
+</div><div class="people" aria-hidden="true"><img class="px" src="img/px/ava.png" width="70" height="116" alt=""><img class="px" src="img/px/bean.png" width="90" height="70" alt=""><img class="px" src="img/px/theo.png" width="56" height="126" alt=""><img class="px" src="img/px/duck.png" width="122" height="90" alt=""><img class="px" src="img/px/jamal.png" width="54" height="132" alt=""><img class="px" src="img/px/rack.png" width="56" height="92" alt=""></div>
+<div class="ground"></div></section>
+</main>
+<script src="42.js?v=1"></script>
+</body>
+</html>
