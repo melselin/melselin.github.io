@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rent a car: Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The API of a car rental company, in Java and Spring Boot. Try to book a car, and see how it stops two people from getting the same one.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/rent-a-car.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/rent-a-car-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/rent-a-car.html">
+<meta property="og:title" content="Rent a car">
+<meta property="og:description" content="A car rental API in Java and Spring Boot that never books the same car twice.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3140">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="42.css?v=1">
+<link rel="stylesheet" href="rent-a-car.css?v=1">
+</head>
+<body class="files rent">
+<a class="skip" href="#book">Skip to the booking desk</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="./">Back to the building</a> <a class="btn b" href="rent-a-car-fr.html" hreflang="fr" lang="fr">Français</a></p>
+    <h1>Rent a car</h1>
+    <p class="lead">The API of a car rental company. Customers look for a car that is free on their dates and book it, and the staff looks after the fleet.</p>
+    <p>I wrote the first version at a Java bootcamp in Istanbul, in the winter of 2023. In December 2026 I took it apart and rebuilt it.</p>
+    <p class="acts"><a class="btn" href="https://github.com/melselin/rent-a-car-api">Read the code on GitHub</a></p>
+  </div>
+  <div class="street" aria-hidden="true"><img class="px" src="img/px/car.png" width="224" height="120" alt=""></div>
+</header>
+<main>
+
+<section class="room desk2" id="book"><div class="wrap">
+  <h2>Book a car</h2>
+  <p class="lead">Choose a car, then click your first and your last day. You can also pick days that are taken, and see what the API says.</p>
+  <div class="counter" id="counter">
+    <div class="plan">
+      <fieldset class="fleet"><legend>The car</legend></fieldset>
+      <div class="days" role="group" aria-label="The next two weeks"></div>
+      <p class="key"><span><i class="free"></i>Free</span> <span><i class="taken"></i>Taken</span> <span><i class="mine"></i>Yours</span></p>
+      <p class="say" role="status"></p>
+      <button class="btn b" type="button" data-cancel hidden>Cancel my rental</button>
+    </div>
+    <div class="wire"><p class="sent"></p><pre class="back" tabindex="0" aria-label="The answer of the API"></pre></div>
+  </div>
+  <p class="small">This desk is a copy of the rules that runs in your browser. The real API needs a server and a database, and the code on GitHub starts both with one command.</p>
+  <noscript><p>The booking desk needs JavaScript.</p></noscript>
+</div></section>
+
+<section class="room race" id="race"><div class="wrap">
+  <h2>Two people, one car</h2>
+  <p class="lead">Anna and Ben want the same car on the same day, and click at the same moment. If the API only checks the dates before it saves, both of them see a free car.</p>
+  <div class="track" id="track">
+    <div class="bar"><button class="btn" type="button" data-run="0">Only check the dates</button> <button class="btn" type="button" data-run="1">Lock the car first</button></div>
+    <div class="lanes"><div><h3>Anna</h3><ol></ol></div><div><h3>Ben</h3><ol></ol></div></div>
+    <p class="say" role="status">Start one of the two.</p>
+  </div>
+  <div class="two">
+    <div><h3>The first lock</h3><p>The API locks the car's row in the database before it looks at the dates. The second person waits a moment, looks again, and gets a clear answer.</p></div>
+    <div><h3>The second lock</h3><p>The table refuses overlapping dates by itself. Even a mistake in my code could not rent the same car twice.</p></div>
+  </div>
+  <p>One of the tests sends twenty bookings for the same car at once. One gets the car, and nineteen are told that it is taken.</p>
+</div></section>
+
+<section class="room cpp" id="garage"><div class="wrap">
+  <h2>In the garage</h2>
+  <p class="lead">I went back to my old code and read it like somebody else's. These are the faults I found, and what I did about them.</p>
+  <dl class="faults">
+    <div><dt>Every car had the wrong brand</dt><dd>A new car looked up its brand and its colour with its own number. Car 5 always got brand 5. Now the request names both.</dd></div>
+    <div><dt>A car could not keep its plate</dt><dd>To change the price, you had to change the plate as well, because the car's own plate counted as taken. Now only other cars count.</dd></div>
+    <div><dt>Signing in led nowhere</dt><dd>With a valid token, the filter stopped and never passed the request on, so the answer would have been empty. Now it always passes it on, and the rules decide who may enter.</dd></div>
+    <div><dt>Customers counted the days</dt><dd>The length of a rental came from the customer, and nobody compared it with the dates. Now the server counts the days and works out the price.</dd></div>
+    <div><dt>The key was under the doormat</dt><dd>The key that signs the tokens was written in the code. Now every secret comes from outside, and the application does not start without them.</dd></div>
+    <div><dt>It no longer started</dt><dd>I had added signing in at the very end, and the project stopped compiling. Now GitHub builds it, runs 30 tests against a real PostgreSQL, and books a car after every change.</dd></div>
+  </dl>
+  <p class="tag">Java 21, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, Docker, JUnit, Testcontainers, GitHub Actions.</p>
+</div></section>
+
+<section class="room people2"><div class="wrap">
+  <h2>More to see</h2>
+  <p class="acts"><a class="btn" href="42.html">42 projects in detail</a> <a class="btn b" href="./">Back to the building</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">Write to me</a></p>
+</div><div class="ground"></div></section>
+</main>
+<script src="rent-a-car.js?v=1"></script>
+</body>
+</html>

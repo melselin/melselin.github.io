@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Location de voitures: Melisa Selin Welfringer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="L’API d’une société de location de voitures, en Java et Spring Boot. Réservez une voiture et voyez comment elle évite de la louer à deux personnes.">
+<link rel="alternate" hreflang="en" href="https://melselin.github.io/rent-a-car.html">
+<link rel="alternate" hreflang="fr" href="https://melselin.github.io/rent-a-car-fr.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melselin.github.io/rent-a-car-fr.html">
+<meta property="og:title" content="Location de voitures">
+<meta property="og:description" content="Une API de location en Java et Spring Boot qui ne loue jamais deux fois la même voiture.">
+<meta property="og:image" content="https://melselin.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3140">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/mouli-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="42.css?v=1">
+<link rel="stylesheet" href="rent-a-car.css?v=1">
+</head>
+<body class="files rent">
+<a class="skip" href="#book">Aller au comptoir</a>
+<header class="hall42">
+  <div class="wrap">
+    <p class="ways"><a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="rent-a-car.html" hreflang="en" lang="en">English</a></p>
+    <h1>Location de voitures</h1>
+    <p class="lead">L’API d’une société de location. Les clients cherchent une voiture libre à leurs dates et la réservent, et l’équipe s’occupe du parc.</p>
+    <p>J’ai écrit la première version pendant une formation Java à Istanbul, à l’hiver 2023. En décembre 2026, je l’ai démontée et reconstruite.</p>
+    <p class="acts"><a class="btn" href="https://github.com/melselin/rent-a-car-api">Lire le code sur GitHub</a></p>
+  </div>
+  <div class="street" aria-hidden="true"><img class="px" src="img/px/car.png" width="224" height="120" alt=""></div>
+</header>
+<main>
+
+<section class="room desk2" id="book"><div class="wrap">
+  <h2>Réservez une voiture</h2>
+  <p class="lead">Choisissez une voiture, puis cliquez sur le premier et le dernier jour. Vous pouvez aussi choisir des jours déjà pris, pour voir ce que répond l’API.</p>
+  <div class="counter" id="counter">
+    <div class="plan">
+      <fieldset class="fleet"><legend>La voiture</legend></fieldset>
+      <div class="days" role="group" aria-label="Les deux prochaines semaines"></div>
+      <p class="key"><span><i class="free"></i>Libre</span> <span><i class="taken"></i>Pris</span> <span><i class="mine"></i>À vous</span></p>
+      <p class="say" role="status"></p>
+      <button class="btn b" type="button" data-cancel hidden>Annuler ma location</button>
+    </div>
+    <div class="wire"><p class="sent"></p><pre class="back" tabindex="0" aria-label="La réponse de l’API"></pre></div>
+  </div>
+  <p class="small">Ce comptoir est une copie des règles qui tourne dans votre navigateur. La vraie API a besoin d’un serveur et d’une base de données : le code sur GitHub lance les deux avec une seule commande.</p>
+  <noscript><p>Le comptoir a besoin de JavaScript.</p></noscript>
+</div></section>
+
+<section class="room race" id="race"><div class="wrap">
+  <h2>Deux personnes, une voiture</h2>
+  <p class="lead">Anna et Ben veulent la même voiture le même jour, et cliquent au même moment. Si l’API vérifie seulement les dates avant d’enregistrer, tous les deux voient une voiture libre.</p>
+  <div class="track" id="track">
+    <div class="bar"><button class="btn" type="button" data-run="0">Vérifier seulement</button> <button class="btn" type="button" data-run="1">Verrouiller d’abord</button></div>
+    <div class="lanes"><div><h3>Anna</h3><ol></ol></div><div><h3>Ben</h3><ol></ol></div></div>
+    <p class="say" role="status">Lancez l’un des deux.</p>
+  </div>
+  <div class="two">
+    <div><h3>Le premier verrou</h3><p>L’API verrouille la ligne de la voiture dans la base avant de regarder les dates. La deuxième personne attend un instant, regarde à son tour et reçoit une réponse claire.</p></div>
+    <div><h3>Le second verrou</h3><p>La table refuse elle-même les dates qui se chevauchent. Même une erreur dans mon code ne pourrait pas louer deux fois la même voiture.</p></div>
+  </div>
+  <p>Un des tests envoie vingt réservations en même temps pour la même voiture. Une seule l’obtient, et les dix-neuf autres apprennent qu’elle est prise.</p>
+</div></section>
+
+<section class="room cpp" id="garage"><div class="wrap">
+  <h2>Au garage</h2>
+  <p class="lead">J’ai relu mon ancien code comme si c’était celui de quelqu’un d’autre. Voici les pannes que j’ai trouvées, et ce que j’en ai fait.</p>
+  <dl class="faults">
+    <div><dt>Chaque voiture avait la mauvaise marque</dt><dd>Une nouvelle voiture cherchait sa marque et sa couleur avec son propre numéro. La voiture 5 recevait toujours la marque 5. Maintenant, la demande indique les deux.</dd></div>
+    <div><dt>Une voiture ne pouvait pas garder sa plaque</dt><dd>Pour changer le prix, il fallait aussi changer la plaque, car celle de la voiture elle-même comptait comme déjà prise. Maintenant, seules les autres voitures comptent.</dd></div>
+    <div><dt>La connexion ne menait nulle part</dt><dd>Avec un jeton valide, le filtre s’arrêtait sans transmettre la demande, et la réponse aurait été vide. Maintenant il la transmet toujours, et les règles décident qui peut entrer.</dd></div>
+    <div><dt>Les clients comptaient les jours</dt><dd>La durée venait du client, et personne ne la comparait aux dates. Maintenant, le serveur compte les jours et calcule le prix.</dd></div>
+    <div><dt>La clé était sous le paillasson</dt><dd>La clé qui signe les jetons était écrite dans le code. Maintenant, chaque secret vient de l’extérieur, et l’application ne démarre pas sans eux.</dd></div>
+    <div><dt>Elle ne démarrait plus</dt><dd>J’avais ajouté la connexion à la toute fin, et le projet ne compilait plus. Maintenant, GitHub le compile, lance 30 tests avec un vrai PostgreSQL et réserve une voiture après chaque modification.</dd></div>
+  </dl>
+  <p class="tag">Java 21, Spring Boot, Spring Security, JWT, PostgreSQL, Flyway, Docker, JUnit, Testcontainers, GitHub Actions.</p>
+</div></section>
+
+<section class="room people2"><div class="wrap">
+  <h2>À voir aussi</h2>
+  <p class="acts"><a class="btn" href="42-fr.html">Les projets 42 en détail</a> <a class="btn b" href="fr.html">Retour à l’immeuble</a> <a class="btn b" href="mailto:melisaselinmusellim@gmail.com">M’écrire</a></p>
+</div><div class="ground"></div></section>
+</main>
+<script src="rent-a-car.js?v=1"></script>
+</body>
+</html>
